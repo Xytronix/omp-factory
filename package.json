@@ -1,0 +1,43 @@
+{
+	"name": "omp-factory",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "UNOFFICIAL: Factory Droid subscription provider (factory-droid) for omp. Factory may block third-party clients; using it can put the Factory account at risk.",
+	"keywords": [
+		"omp",
+		"omp-extension",
+		"unofficial",
+		"factory-droid"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/Xytronix/omp-factory",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Xytronix/omp-factory.git"
+	},
+	"omp": {
+		"extensions": [
+			"./src/index.ts"
+		]
+	},
+	"scripts": {
+		"check": "tsc --noEmit -p tsconfig.json",
+		"generate:registry": "bun scripts/generate-registry.ts",
+		"test": "bun test"
+	},
+	"peerDependencies": {
+		"@oh-my-pi/pi-ai": ">=19.8.2",
+		"@oh-my-pi/pi-catalog": ">=19.8.2",
+		"@oh-my-pi/pi-coding-agent": ">=19.8.2",
+		"@oh-my-pi/pi-utils": ">=19.8.2"
+	},
+	"devDependencies": {
+		"@oh-my-pi/pi-ai": "19.8.2",
+		"@oh-my-pi/pi-catalog": "19.8.2",
+		"@oh-my-pi/pi-coding-agent": "19.8.2",
+		"@oh-my-pi/pi-utils": "19.8.2",
+		"@types/bun": "^1.4.5",
+		"typescript": "^7.0.2"
+	}
+}

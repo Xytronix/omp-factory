@@ -1,0 +1,8524 @@
+{
+	"clientVersion": "1.7.1",
+	"requests": [
+		{
+			"anthropicThinking": "adaptive-summarized",
+			"anthropicToolStreamingBeta": true
+		},
+		{
+			"anthropicThinking": "adaptive-summarized"
+		},
+		{
+			"anthropicThinking": "adaptive",
+			"anthropicToolStreamingBeta": true
+		},
+		{
+			"anthropicThinking": "adaptive"
+		},
+		{
+			"anthropicThinking": "budget-effort",
+			"anthropicToolStreamingBeta": true
+		},
+		{
+			"anthropicThinking": "budget-interleaved",
+			"anthropicToolStreamingBeta": true
+		},
+		{
+			"openaiPlatformHeader": "org-bHuLtG1fGmYk5YaOihAAXFBw",
+			"responsesCacheRetention": true,
+			"responsesVerbosity": "low",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": true,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"responsesCacheRetention": false,
+			"responsesVerbosity": "low",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": true,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"openaiPlatformHeader": "org-bHuLtG1fGmYk5YaOihAAXFBw",
+			"responsesCacheRetention": false,
+			"responsesVerbosity": "low",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": true,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"openaiPlatformHeader": "org-bHuLtG1fGmYk5YaOihAAXFBw",
+			"responsesCacheRetention": true,
+			"responsesVerbosity": "low",
+			"responsesServiceTier": "ultrafast",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": true,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"openaiPlatformHeader": "org-bHuLtG1fGmYk5YaOihAAXFBw",
+			"responsesCacheRetention": true,
+			"responsesVerbosity": "low",
+			"responsesServiceTier": "priority",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": true,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"openaiPlatformHeader": "org-bHuLtG1fGmYk5YaOihAAXFBw",
+			"responsesCacheRetention": false,
+			"responsesVerbosity": "low",
+			"responsesServiceTier": "priority",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": true,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"openaiPlatformHeader": "org-bHuLtG1fGmYk5YaOihAAXFBw",
+			"responsesCacheRetention": false,
+			"responsesVerbosity": "low",
+			"responsesParallelToolCalls": true,
+			"responsesSafetyIdentifier": false,
+			"responsesToolChoiceAuto": true
+		},
+		{
+			"routingSessionLock": true,
+			"googleThinking": "level"
+		},
+		{
+			"routingSessionLock": true,
+			"googleThinking": "level-medium",
+			"googleOmitSampling": true,
+			"googlePinMaxOutputTokens": true,
+			"googleNativeReplay": true
+		},
+		{
+			"routingSessionLock": true,
+			"googleThinking": "level-medium"
+		},
+		{
+			"completionsReasoningMode": "effort",
+			"completionsReasoningHistory": "preserved"
+		},
+		{
+			"completionsReasoningMode": "effort",
+			"completionsReasoningHistory": "omit"
+		},
+		{
+			"completionsReasoningMode": "opt-in",
+			"completionsReasoningHistory": "omit"
+		},
+		{
+			"routingSessionLock": true
+		},
+		{
+			"completionsReasoningMode": "effort",
+			"completionsReasoningHistory": "omit",
+			"completionsAllowMissingThinking": true
+		},
+		{
+			"completionsReasoningMode": "effort",
+			"completionsReasoningHistory": "interleaved"
+		},
+		{
+			"completionsReasoningMode": "forced-on",
+			"completionsReasoningHistory": "omit"
+		},
+		{
+			"responsesCacheRetention": false,
+			"responsesParallelToolCalls": true,
+			"routingSessionLock": true
+		},
+		{
+			"anthropicThinking": "budget-effort"
+		}
+	],
+	"compats": [
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "adaptive",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "adaptive",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "adaptive",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": false,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "adaptive",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"fastMode": true,
+			"disabledThinking": "adaptive",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": false,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"fastMode": true,
+			"disabledThinking": "disabled",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": false,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "disabled",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": true,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "between-tools",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false,
+			"betweenToolsEffort": "high"
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": true,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "between-tools",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false,
+			"betweenToolsEffort": "high"
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": true,
+			"supportsForcedToolChoice": false,
+			"supportsSamplingParams": false,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "between-tools",
+			"effortBeta": true,
+			"extendedCacheTtlBeta": false,
+			"betweenToolsEffort": "high"
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": true,
+			"supportsLongCacheRetention": true,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": true,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": true,
+			"supportsSteering": true,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": true,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": false,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "omit",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": true,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": true,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": false,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "none-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": true,
+			"supportsSteering": true,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": true,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": false,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "none-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": true,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": false,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "none-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": false,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": false,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "omit",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": false,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": false,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "none-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": false,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": false,
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"neutralizeDeepseekSpecialTokens": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": false,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": true,
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"neutralizeDeepseekSpecialTokens": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": false,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {
+				"minimal": "low",
+				"medium": "high",
+				"xhigh": "max",
+				"max": "max"
+			},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": true,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": true,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": false,
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"toolSchemaFlavor": "moonshot-mfjs",
+			"neutralizeDeepseekSpecialTokens": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false,
+			"streamRevision": "possible"
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": false,
+			"stripImageInput": false,
+			"reasoningEffortMap": {},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": true,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": true,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": true,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": false,
+			"requiresReasoningContentForToolCalls": true,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"syntheticReasoningContentFallback": " ",
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"neutralizeDeepseekSpecialTokens": true,
+			"streamMarkupHealingPattern": "dsml",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": true,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": false,
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"neutralizeDeepseekSpecialTokens": true,
+			"streamMarkupHealingPattern": "dsml",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": true,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": false,
+			"requiresReasoningContentForToolCalls": true,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"syntheticReasoningContentFallback": " ",
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"neutralizeDeepseekSpecialTokens": true,
+			"streamMarkupHealingPattern": "dsml",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": true,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false
+		},
+		{
+			"supportsStore": false,
+			"supportsDeveloperRole": false,
+			"supportsMultipleSystemMessages": false,
+			"supportsReasoningEffort": true,
+			"supportsReasoningParams": true,
+			"reasoningOpaqueReplay": false,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"reasoningEffortMap": {},
+			"supportsUsageInStreaming": true,
+			"alwaysSendMaxTokens": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"maxTokensField": "max_tokens",
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "lowest-effort",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"reasoningContentField": "reasoning_content",
+			"mistralReasoningContentParts": false,
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": false,
+			"replayReasoningContent": true,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresAssistantContentForToolCalls": false,
+			"supportsPromptCacheBreakpoints": false,
+			"isOpenRouterHost": false,
+			"wireModelIdMode": "raw",
+			"isVercelGatewayHost": false,
+			"supportsStrictMode": false,
+			"toolStrictMode": "mixed",
+			"neutralizeDeepseekSpecialTokens": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": true,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false,
+			"dropThinkingWhenReasoningEffort": false,
+			"nativeKimiK3Reasoning": false,
+			"zaiReasoningEffortDialect": false,
+			"zaiPreservedThinking": false,
+			"clampOutputToModelMax": true,
+			"stripImageInput": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"supportsPromptCacheKey": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": false,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": false,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"minimal": "low"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "omit",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": false,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": false,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"minimal": "low",
+				"xhigh": "high",
+				"max": "high"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "omit",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		},
+		{
+			"officialEndpoint": false,
+			"signingEndpoint": false,
+			"supportsContextManagement": true,
+			"supportsServerCompaction": false,
+			"supportsMessageThreads": false,
+			"firstPartyProvider": false,
+			"honorsClaudeCodeBetaKillSwitch": false,
+			"supportsOutputEffort": true,
+			"disableStrictTools": true,
+			"disableAdaptiveThinking": false,
+			"allowAnthropicHeaderOverrides": false,
+			"supportsEagerToolInputStreaming": false,
+			"supportsLongCacheRetention": false,
+			"supportsMidConversationSystem": false,
+			"supportsTurnScopedSystem": false,
+			"supportsMidConversationToolChanges": false,
+			"supportsPerMessageEffort": false,
+			"supportsThinkingDisplayUpdates": false,
+			"supportsThinkingBindingControls": false,
+			"supportsBetweenToolsThinking": false,
+			"supportsForcedToolChoice": true,
+			"supportsSamplingParams": true,
+			"requiresToolResultId": false,
+			"requiresThinkingEnabled": false,
+			"requiresThinkingPresence": false,
+			"replayUnsignedThinking": true,
+			"escapeBuiltinToolNames": false,
+			"injectClaudeCodeInstruction": true,
+			"stripImageInput": false,
+			"stripThinkingHistory": true,
+			"disabledThinking": "omit",
+			"effortBeta": false,
+			"extendedCacheTtlBeta": false
+		},
+		{
+			"supportsDeveloperRole": false,
+			"supportsStrictMode": true,
+			"supportsReasoningEffort": true,
+			"supportsLongPromptCacheRetention": false,
+			"supportsPromptCacheBreakpoints": false,
+			"strictResponsesPairing": false,
+			"supportsImageDetailOriginal": false,
+			"supportsReasoningSummary": true,
+			"supportsAllTurnsReasoningContext": false,
+			"supportsConfigurationUpdate": false,
+			"supportsSteering": false,
+			"uncachedInstructions": false,
+			"supportsAdditionalTools": false,
+			"requiresReasoningOffJuiceInstruction": false,
+			"stripImageInput": false,
+			"reasoningEffortMap": {
+				"max": "max"
+			},
+			"supportsReasoningParams": true,
+			"supportsSamplingParams": true,
+			"samplingParameters": [
+				"temperature",
+				"top_p"
+			],
+			"supportsPenaltyAndStopParams": true,
+			"thinkingFormat": "openai",
+			"reasoningDisableMode": "omit",
+			"omitReasoningEffort": false,
+			"includeEncryptedReasoning": true,
+			"filterReasoningHistory": false,
+			"disableReasoningOnForcedToolChoice": false,
+			"disableReasoningOnToolChoice": false,
+			"disableReasoningWithTools": false,
+			"supportsToolChoice": true,
+			"supportsForcedToolChoice": true,
+			"supportsNamedToolChoice": true,
+			"reasoningContentField": "reasoning_content",
+			"requiresReasoningContentForToolCalls": false,
+			"requiresReasoningContentForAllAssistantTurns": false,
+			"allowsSyntheticReasoningContentForToolCalls": true,
+			"replayReasoningContent": false,
+			"qwenPreserveThinking": false,
+			"qwenTemplateReasoningEffort": false,
+			"requiresThinkingAsText": false,
+			"requiresMistralToolIds": false,
+			"requiresToolResultName": false,
+			"requiresAssistantAfterToolResult": false,
+			"foldUserAfterToolResult": false,
+			"wrapToolResultJson": false,
+			"splitToolCalls": false,
+			"requiresAssistantContentForToolCalls": false,
+			"isOpenRouterHost": false,
+			"isVercelGatewayHost": false,
+			"wireModelIdMode": "raw",
+			"alwaysSendMaxTokens": false,
+			"clampOutputToModelMax": false,
+			"supportsObfuscationOptOut": false,
+			"storeResponses": false,
+			"connectionBoundNativeHistory": false,
+			"officialEndpoint": false,
+			"harmonyLeakMitigation": false,
+			"rejectRootObjectUnion": false,
+			"retryWithoutStrictOnGrammarError": false,
+			"streamMarkupHealingPattern": "thinking",
+			"reasoningDeltasMayBeCumulative": false,
+			"emptyLengthFinishIsContextError": false,
+			"usesOpenAIToolCallIdLimit": false
+		}
+	],
+	"thinkings": [
+		{
+			"mode": "anthropic-adaptive",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"supportsDisplay": true,
+			"requiresEffort": true,
+			"defaultLevel": "high",
+			"prefixBinding": true
+		},
+		{
+			"mode": "anthropic-adaptive",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"supportsDisplay": true,
+			"requiresEffort": false,
+			"defaultLevel": "high",
+			"prefixBinding": true
+		},
+		{
+			"mode": "anthropic-adaptive",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"supportsDisplay": true,
+			"requiresEffort": false,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "anthropic-adaptive",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"supportsDisplay": true,
+			"requiresEffort": true,
+			"defaultLevel": "medium",
+			"prefixBinding": true
+		},
+		{
+			"mode": "anthropic-adaptive",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"max"
+			],
+			"supportsDisplay": false,
+			"requiresEffort": false,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "anthropic-budget-effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high"
+			],
+			"supportsDisplay": false,
+			"requiresEffort": false,
+			"effortBudgets": {
+				"low": 4096,
+				"medium": 12288,
+				"high": 24576
+			}
+		},
+		{
+			"mode": "budget",
+			"efforts": [
+				"low",
+				"medium",
+				"high"
+			],
+			"supportsDisplay": false,
+			"requiresEffort": false,
+			"effortBudgets": {
+				"low": 4096,
+				"medium": 12288,
+				"high": 24576
+			}
+		},
+		{
+			"mode": "anthropic-adaptive",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"supportsDisplay": true,
+			"requiresEffort": false,
+			"defaultLevel": "medium",
+			"prefixBinding": true
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "medium",
+			"effortMap": {
+				"max": "max"
+			}
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "medium",
+			"effortMap": {
+				"max": "max"
+			}
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "medium"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"medium",
+				"high",
+				"xhigh"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "medium"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "low"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"minimal",
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"high"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"high",
+				"max"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"high",
+				"max"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "max"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"high",
+				"max"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"high",
+				"max"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "max",
+			"effortMap": {
+				"max": "max"
+			}
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"high",
+				"max"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "high",
+			"effortMap": {
+				"max": "max"
+			}
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"xhigh"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "xhigh"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high",
+				"xhigh",
+				"max"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"high",
+				"max"
+			],
+			"requiresEffort": false,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"high"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "effort",
+			"efforts": [
+				"low",
+				"medium",
+				"high"
+			],
+			"requiresEffort": true,
+			"defaultLevel": "high"
+		},
+		{
+			"mode": "anthropic-budget-effort",
+			"efforts": [
+				"high"
+			],
+			"supportsDisplay": false,
+			"requiresEffort": true,
+			"defaultLevel": "high",
+			"effortBudgets": {
+				"low": 4096,
+				"medium": 12288,
+				"high": 24576
+			}
+		}
+	],
+	"regions": [
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": []
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"vertex_anthropic"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"vertex_anthropic",
+				"bedrock_anthropic"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"vertex_anthropic",
+				"bedrock_anthropic"
+			],
+			"eu": [
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"openai"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [],
+			"eu": [
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"google"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [],
+			"eu": [
+				"mistral"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"mistral",
+				"anthropic",
+				"azure_anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"azure_openai",
+				"bedrock_openai",
+				"google",
+				"xai",
+				"snowflake",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"mistral"
+			]
+		},
+		{
+			"global": [
+				"fireworks",
+				"baseten",
+				"databricks"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"mistral"
+			]
+		},
+		{
+			"global": [
+				"baseten"
+			],
+			"us": [
+				"baseten",
+				"anthropic",
+				"vertex_anthropic",
+				"bedrock_anthropic",
+				"openai",
+				"bedrock_openai",
+				"google",
+				"xai"
+			],
+			"eu": [
+				"mistral"
+			]
+		}
+	],
+	"models": [
+		{
+			"id": "claude-fable-5.2",
+			"name": "Fable 5.2",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 10,
+				"input": 8,
+				"output": 40
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic"
+				],
+				"regionUpstreams": 0,
+				"euLimits": {},
+				"creditRates": {
+					"input": 3.2,
+					"output": 5
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "claude_fable_5_2",
+					"requiresExplicitOptIn": true
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 0,
+					"thinking": 0,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-fable-5.1",
+			"name": "Fable 5.1",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.25,
+				"cacheWrite": 12.5,
+				"input": 10,
+				"output": 50
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 1,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4,
+					"output": 5,
+					"cacheRead": 0.025
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": true
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 0,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"fallbacks": [
+						"claude-opus-5"
+					],
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 1,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 2,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-fable-5",
+			"name": "Fable 5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 1,
+				"cacheWrite": 12.5,
+				"input": 10,
+				"output": 50
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 1,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4,
+					"output": 5
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": true
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 3,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"fallbacks": [
+						"claude-opus-5"
+					],
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 4,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 5,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-5-5",
+			"name": "Opus 5.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 5,
+				"input": 4,
+				"output": 20
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic",
+					"snowflake"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.6,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 0,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"fallbacks": [
+						"claude-opus-5"
+					],
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 1,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 2,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 0,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 1,
+					"compat": 6,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-5-5-fast",
+			"name": "Opus 5.5 Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 3.2,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "claude-opus-5-5"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 7,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-5",
+			"name": "Opus 5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 6.25,
+				"input": 5,
+				"output": 25
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic",
+					"snowflake"
+				],
+				"regionUpstreams": 3,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 9,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 10,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 1,
+					"compat": 11,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-5-fast",
+			"name": "Opus 5 Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "claude-opus-5"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 12,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-4-8",
+			"name": "Opus 4.8",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 6.25,
+				"input": 5,
+				"output": 25
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic",
+					"snowflake"
+				],
+				"regionUpstreams": 3,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 9,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 10,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 1,
+					"compat": 11,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-4-8-fast",
+			"name": "Opus 4.8 Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "claude-opus-4-8"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 12,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-4-7",
+			"name": "Opus 4.7",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 6.25,
+				"input": 5,
+				"output": 25
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 3,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 9,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 10,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-4-6",
+			"name": "Opus 4.6",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 6.25,
+				"input": 5,
+				"output": 25
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"max"
+				],
+				"supportsDisplay": false,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic",
+					"snowflake"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 2,
+					"compat": 13,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 2,
+					"compat": 14,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 2,
+					"compat": 15,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 2,
+					"compat": 13,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 3,
+					"compat": 16,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-opus-4-5-20251101",
+			"name": "Opus 4.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 6.25,
+				"input": 5,
+				"output": 25
+			},
+			"contextWindow": 180000,
+			"maxTokens": 64000,
+			"thinking": {
+				"mode": "anthropic-budget-effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"supportsDisplay": false,
+				"requiresEffort": false
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 4,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": true,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 4,
+					"compat": 17,
+					"thinking": 5,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 4,
+					"compat": 18,
+					"thinking": 5,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 4,
+					"compat": 19,
+					"thinking": 5,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-sonnet-5-5",
+			"name": "Sonnet 5.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.1,
+				"cacheWrite": 2.5,
+				"input": 2,
+				"output": 10
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "claude_sonnet_5_5",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 20,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 21,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 22,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 20,
+					"thinking": 1,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-sonnet-5",
+			"name": "Sonnet 5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 2.5,
+				"input": 2,
+				"output": 10
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 5
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 9,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 10,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-sonnet-4-6",
+			"name": "Sonnet 4.6",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.3,
+				"cacheWrite": 3.75,
+				"input": 3,
+				"output": 15
+			},
+			"contextWindow": 931000,
+			"maxTokens": 64000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"max"
+				],
+				"supportsDisplay": false,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 2,
+					"compat": 13,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 2,
+					"compat": 14,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 2,
+					"compat": 15,
+					"thinking": 4,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-sonnet-4-5-20250929",
+			"name": "Sonnet 4.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.3,
+				"cacheWrite": 3.75,
+				"input": 3,
+				"output": 15
+			},
+			"contextWindow": 180000,
+			"maxTokens": 32000,
+			"thinking": {
+				"mode": "budget",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"supportsDisplay": false,
+				"requiresEffort": false
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 4,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": true,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 5,
+					"compat": 23,
+					"thinking": 6,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 5,
+					"compat": 18,
+					"thinking": 6,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 5,
+					"compat": 19,
+					"thinking": 6,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-haiku-5-5",
+			"name": "Haiku 5.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.01,
+				"cacheWrite": 0.125,
+				"input": 0.1,
+				"longContext": {
+					"cacheRead": 0.05,
+					"cacheWrite": 0.625,
+					"input": 0.5,
+					"inputThreshold": 100000,
+					"output": 2.5
+				},
+				"output": 0.5
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.04,
+					"output": 5
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "claude_haiku_5_5",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 7,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 9,
+					"thinking": 7,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 10,
+					"thinking": 7,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 8,
+					"thinking": 7,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-haiku-4-5-20251001",
+			"name": "Haiku 4.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.1,
+				"cacheWrite": 1.25,
+				"input": 1,
+				"output": 5
+			},
+			"contextWindow": 180000,
+			"maxTokens": 32000,
+			"thinking": {
+				"mode": "budget",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"supportsDisplay": false,
+				"requiresEffort": false
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic"
+				],
+				"regionUpstreams": 4,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.4
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": true,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 5,
+					"compat": 23,
+					"thinking": 6,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"vertex_anthropic": {
+					"request": 5,
+					"compat": 18,
+					"thinking": 6,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 5,
+					"compat": 19,
+					"thinking": 6,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6-astra",
+			"name": "GPT-6 Astra",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 1,
+				"cacheWrite": 12.5,
+				"input": 10,
+				"longContext": {
+					"cacheRead": 2,
+					"cacheWrite": 25,
+					"input": 20,
+					"inputThreshold": 272000,
+					"output": 75
+				},
+				"output": 50
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"snowflake",
+					"azure_openai"
+				],
+				"regionUpstreams": 0,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4,
+					"output": 5
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 24,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 25,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 7,
+					"compat": 25,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 24,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6-astra-ultrafast",
+			"name": "GPT-6 Astra Ultra Fast",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 0,
+				"euLimits": {},
+				"creditRates": {
+					"input": 24,
+					"output": 5
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "gpt_6_astra_ultrafast",
+					"requiresExplicitOptIn": true,
+					"baseVariant": "gpt-6-astra"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 9,
+					"compat": 24,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6.1-sol",
+			"name": "GPT-6.1 Sol",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"databricks"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 24,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 25,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				},
+				"databricks": {
+					"request": 7,
+					"compat": 24,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6.1-sol-ultrafast",
+			"name": "GPT-6.1 Sol Ultra Fast",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4.8,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": true,
+					"baseVariant": "gpt-6.1-sol"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 9,
+					"compat": 24,
+					"thinking": 8,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6.1-terra",
+			"name": "GPT-6.1 Terra",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.05,
+				"cacheWrite": 1.25,
+				"input": 1,
+				"longContext": {
+					"cacheRead": 0.1,
+					"cacheWrite": 2.5,
+					"input": 2,
+					"inputThreshold": 272000,
+					"output": 7.5
+				},
+				"output": 5
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.4,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "gpt_6_1_terra",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6-sol",
+			"name": "GPT-6 Sol",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 2.5,
+				"input": 2,
+				"longContext": {
+					"cacheRead": 0.4,
+					"cacheWrite": 5,
+					"input": 4,
+					"inputThreshold": 272000,
+					"output": 15
+				},
+				"output": 10
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 5
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 25,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6-sol-fast",
+			"name": "GPT-6 Sol Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.6,
+					"output": 5
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-6-sol"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6-luna",
+			"name": "GPT-6 Luna",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.01,
+				"cacheWrite": 0.125,
+				"input": 0.1,
+				"longContext": {
+					"cacheRead": 0.02,
+					"cacheWrite": 0.25,
+					"input": 0.2,
+					"inputThreshold": 272000,
+					"output": 0.75
+				},
+				"output": 0.5
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.04,
+					"output": 5
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 25,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-6-luna-fast",
+			"name": "GPT-6 Luna Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.08,
+					"output": 5
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-6-luna"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 26,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.6-sol",
+			"name": "GPT-5.6 Sol",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 6.25,
+				"input": 5,
+				"longContext": {
+					"cacheRead": 0.8,
+					"cacheWrite": 10,
+					"input": 8,
+					"inputThreshold": 272000,
+					"output": 30
+				},
+				"output": 30
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai",
+					"snowflake",
+					"databricks"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 5,
+					"effectiveRates": [
+						{
+							"effectiveFrom": 1787356800000,
+							"input": 1.6
+						},
+						{
+							"effectiveFrom": 1795305600000,
+							"input": 2
+						}
+					]
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"databricks": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.6-sol-fast",
+			"name": "GPT-5.6 Sol Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 4,
+					"output": 5,
+					"effectiveRates": [
+						{
+							"effectiveFrom": 1787356800000,
+							"input": 3.2
+						},
+						{
+							"effectiveFrom": 1795305600000,
+							"input": 4
+						}
+					]
+				},
+				"routingFamily": "openai",
+				"policyAliases": [
+					"gpt-5.6-fast"
+				],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-5.6-sol"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 11,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.6-terra",
+			"name": "GPT-5.6 Terra",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 2.5,
+				"input": 2,
+				"longContext": {
+					"cacheRead": 0.4,
+					"cacheWrite": 5,
+					"input": 4,
+					"inputThreshold": 272000,
+					"output": 18
+				},
+				"output": 12
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai",
+					"snowflake",
+					"databricks"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"databricks": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.6-luna",
+			"name": "GPT-5.6 Luna",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.02,
+				"cacheWrite": 0.25,
+				"input": 0.2,
+				"longContext": {
+					"cacheRead": 0.04,
+					"cacheWrite": 0.5,
+					"input": 0.4,
+					"inputThreshold": 272000,
+					"output": 1.8
+				},
+				"output": 1.2
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai",
+					"snowflake",
+					"databricks"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.08,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"snowflake": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				},
+				"databricks": {
+					"request": 7,
+					"compat": 27,
+					"thinking": 9,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.5",
+			"name": "GPT-5.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 0,
+				"input": 5,
+				"output": 30
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai",
+					"databricks"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 29,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"databricks": {
+					"request": 7,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.5-fast",
+			"name": "GPT-5.5 Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 5,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-5.5"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 11,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.5-pro",
+			"name": "GPT-5.5 Pro",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"input": 30,
+				"output": 180
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 12,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 28,
+					"thinking": 11,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.4",
+			"name": "GPT-5.4",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.25,
+				"cacheWrite": 0,
+				"input": 2.5,
+				"output": 15
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"bedrock_openai",
+					"azure_openai",
+					"databricks"
+				],
+				"regionUpstreams": 5,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_openai": {
+					"request": 7,
+					"compat": 29,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"databricks": {
+					"request": 7,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.4-fast",
+			"name": "GPT-5.4 Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 922000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-5.4"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 11,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.4-mini",
+			"name": "GPT-5.4 Mini",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.075,
+				"cacheWrite": 0,
+				"input": 0.75,
+				"output": 4.5
+			},
+			"contextWindow": 272000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.3,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 28,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 28,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.4-mini-fast",
+			"name": "GPT-5.4 Mini Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 272000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-5.4-mini"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 28,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 11,
+					"compat": 28,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.3-codex",
+			"name": "GPT-5.3-Codex",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.175,
+				"cacheWrite": 0,
+				"input": 1.75,
+				"output": 14
+			},
+			"contextWindow": 272000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.7
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 8,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.3-codex-fast",
+			"name": "GPT-5.3-Codex Fast Mode",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 272000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.4,
+					"output": 8
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"baseVariant": "gpt-5.3-codex"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 10,
+					"compat": 28,
+					"thinking": 10,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-5.2",
+			"name": "GPT-5.2",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.175,
+				"cacheWrite": 0,
+				"input": 1.75,
+				"output": 14
+			},
+			"contextWindow": 272000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "low"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai",
+					"azure_openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.7
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"openai": {
+					"request": 12,
+					"compat": 29,
+					"thinking": 13,
+					"toolCallNameMaxLength": 128
+				},
+				"azure_openai": {
+					"request": 12,
+					"compat": 29,
+					"thinking": 13,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "garnet-07-15",
+			"name": "Garnet 07/15 (Preview)",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "garnet_0715",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 13
+				}
+			}
+		},
+		{
+			"id": "gemini-4-neon",
+			"name": "Gemini 4 Neon",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.15,
+				"cacheWrite": 0,
+				"input": 3,
+				"output": 15,
+				"timeBased": {
+					"effectiveRates": [
+						{
+							"cacheRead": 0.15,
+							"cacheWrite": 0,
+							"effectiveFrom": -8640000000000000,
+							"input": 3,
+							"output": 15
+						},
+						{
+							"cacheRead": 0.15,
+							"cacheWrite": 3.75,
+							"effectiveFrom": 1799740800000,
+							"input": 3,
+							"output": 15
+						}
+					],
+					"offPeakMultiplier": 1,
+					"peakWindows": []
+				}
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.2,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "gemini_4_neon",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 14
+				}
+			}
+		},
+		{
+			"id": "gemini-4-hydrogen",
+			"name": "Gemini 4 Hydrogen",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.075,
+				"cacheWrite": 0,
+				"input": 1.5,
+				"output": 7.5,
+				"timeBased": {
+					"effectiveRates": [
+						{
+							"cacheRead": 0.075,
+							"cacheWrite": 0,
+							"effectiveFrom": -8640000000000000,
+							"input": 1.5,
+							"output": 7.5
+						},
+						{
+							"cacheRead": 0.075,
+							"cacheWrite": 1.875,
+							"effectiveFrom": 1799740800000,
+							"input": 1.5,
+							"output": 7.5
+						}
+					],
+					"offPeakMultiplier": 1,
+					"peakWindows": []
+				}
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 7,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "gemini_4_hydrogen",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 15
+				}
+			}
+		},
+		{
+			"id": "gemini-4-carbon",
+			"name": "Gemini 4 Carbon",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 0,
+				"input": 4,
+				"output": 20,
+				"timeBased": {
+					"effectiveRates": [
+						{
+							"cacheRead": 0.1,
+							"cacheWrite": 0,
+							"effectiveFrom": -8640000000000000,
+							"input": 2,
+							"output": 10
+						},
+						{
+							"cacheRead": 0.2,
+							"cacheWrite": 0,
+							"effectiveFrom": 1796112000000,
+							"input": 4,
+							"output": 20
+						},
+						{
+							"cacheRead": 0.2,
+							"cacheWrite": 5,
+							"effectiveFrom": 1799740800000,
+							"input": 4,
+							"output": 20
+						}
+					],
+					"offPeakMultiplier": 1,
+					"peakWindows": []
+				}
+			},
+			"contextWindow": 934464,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.6,
+					"output": 5,
+					"cacheRead": 0.05,
+					"effectiveRates": [
+						{
+							"effectiveFrom": 1794326400000,
+							"input": 0.8
+						},
+						{
+							"effectiveFrom": 1796112000000,
+							"input": 1.6
+						}
+					]
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "gemini_4_carbon",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 14
+				}
+			}
+		},
+		{
+			"id": "gemini-4-argon",
+			"name": "Gemini 4 Argon",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 0,
+				"input": 4,
+				"output": 20,
+				"timeBased": {
+					"effectiveRates": [
+						{
+							"cacheRead": 0.1,
+							"cacheWrite": 0,
+							"effectiveFrom": -8640000000000000,
+							"input": 2,
+							"output": 10
+						},
+						{
+							"cacheRead": 0.2,
+							"cacheWrite": 0,
+							"effectiveFrom": 1796112000000,
+							"input": 4,
+							"output": 20
+						},
+						{
+							"cacheRead": 0.2,
+							"cacheWrite": 5,
+							"effectiveFrom": 1799740800000,
+							"input": 4,
+							"output": 20
+						}
+					],
+					"offPeakMultiplier": 1,
+					"peakWindows": []
+				}
+			},
+			"contextWindow": 934464,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.6,
+					"output": 5,
+					"cacheRead": 0.05,
+					"effectiveRates": [
+						{
+							"effectiveFrom": 1791907200000,
+							"input": 0.8
+						},
+						{
+							"effectiveFrom": 1796112000000,
+							"input": 1.6
+						}
+					]
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "gemini_4_argon",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 14
+				}
+			}
+		},
+		{
+			"id": "gemini-3.1-pro-preview",
+			"name": "Gemini 3.1 Pro",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 0,
+				"input": 2,
+				"output": 12
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8
+				},
+				"routingFamily": "google",
+				"policyAliases": [
+					"gemini-3-pro-preview"
+				],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 15
+				}
+			}
+		},
+		{
+			"id": "gemini-3.8-flash",
+			"name": "Gemini 3.8 Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.075,
+				"cacheWrite": 0,
+				"input": 0.75,
+				"output": 3.75
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 7,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6,
+					"output": 5,
+					"effectiveRates": [
+						{
+							"effectiveFrom": 1787001019000,
+							"input": 0.3
+						},
+						{
+							"effectiveFrom": 1798790400000,
+							"input": 0.6
+						}
+					]
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 15
+				}
+			}
+		},
+		{
+			"id": "gemini-3.7-flash",
+			"name": "Gemini 3.7 Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.075,
+				"cacheWrite": 0,
+				"input": 0.75,
+				"output": 3.75
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 7,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6,
+					"output": 5,
+					"effectiveRates": [
+						{
+							"effectiveFrom": 1787001019000,
+							"input": 0.3
+						},
+						{
+							"effectiveFrom": 1798790400000,
+							"input": 0.6
+						}
+					]
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 15
+				}
+			}
+		},
+		{
+			"id": "gemini-3.6-flash",
+			"name": "Gemini 3.6 Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.075,
+				"cacheWrite": 0,
+				"input": 0.75,
+				"output": 3.75
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 7,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6,
+					"output": 5
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 13
+				}
+			}
+		},
+		{
+			"id": "gemini-3.5-flash",
+			"name": "Gemini 3.5 Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.15,
+				"cacheWrite": 0,
+				"input": 1.5,
+				"output": 9
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"minimal",
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 7,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 13
+				}
+			}
+		},
+		{
+			"id": "gemini-3-flash-preview",
+			"name": "Gemini 3 Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.05,
+				"cacheWrite": 0,
+				"input": 0.5,
+				"output": 3
+			},
+			"contextWindow": 1000000,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"minimal",
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.2
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 13
+				}
+			}
+		},
+		{
+			"id": "inkling",
+			"name": "Inkling",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.17,
+				"cacheWrite": 0,
+				"input": 1,
+				"output": 4.05
+			},
+			"contextWindow": 1007232,
+			"maxTokens": 32768,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"minimal",
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.4,
+					"output": 4.05,
+					"cacheRead": 0.17
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 30,
+					"thinking": 14,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "mistral-large-4",
+			"name": "Mistral Large 4",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 524288,
+			"maxTokens": 64000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"mistral"
+				],
+				"regionUpstreams": 8,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.544,
+					"output": 3.08,
+					"cacheRead": 0.103
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "mistral_large_4",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"mistral": {
+					"request": 17,
+					"compat": 31,
+					"thinking": 15,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "mistral-medium-3.5",
+			"name": "Mistral Medium 3.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 192000,
+			"maxTokens": 64000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"mistral"
+				],
+				"regionUpstreams": 9,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.6,
+					"output": 5
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"mistral": {
+					"request": 17,
+					"compat": 31,
+					"thinking": 15,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "glm-5.3-flash",
+			"name": "GLM-5.3-Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.03,
+				"cacheWrite": 0,
+				"input": 0.15,
+				"output": 0.5
+			},
+			"contextWindow": 917504,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten",
+					"databricks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.06,
+					"output": 3.34,
+					"cacheRead": 0.2
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 30,
+					"thinking": 16,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 16,
+					"toolCallNameMaxLength": 64
+				},
+				"databricks": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 16,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "glm-5.3",
+			"name": "GLM-5.3",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.26,
+				"cacheWrite": 0,
+				"input": 1.4,
+				"output": 4.4
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "max"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten",
+					"mistral",
+					"databricks"
+				],
+				"regionUpstreams": 10,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.56,
+					"output": 3.15
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 30,
+					"thinking": 17,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 17,
+					"toolCallNameMaxLength": 64
+				},
+				"mistral": {
+					"request": 17,
+					"compat": 31,
+					"thinking": 17,
+					"toolCallNameMaxLength": 64
+				},
+				"databricks": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 17,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "glm-5.2",
+			"name": "GLM-5.2",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.26,
+				"cacheWrite": 0,
+				"input": 1.4,
+				"output": 4.4
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten",
+					"mistral"
+				],
+				"regionUpstreams": 11,
+				"euLimits": {
+					"contextWindow": 200000,
+					"maxTokens": 65536
+				},
+				"creditRates": {
+					"input": 0.56,
+					"output": 3.15
+				},
+				"routingFamily": "factory",
+				"policyAliases": [
+					"glm-5.1"
+				],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 18,
+					"toolCallNameMaxLength": 64
+				},
+				"mistral": {
+					"request": 17,
+					"compat": 31,
+					"thinking": 18,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "glm-5.2-fast",
+			"name": "GLM-5.2 Fast",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.21,
+				"cacheWrite": 0,
+				"input": 2.1,
+				"output": 6.6
+			},
+			"contextWindow": 393216,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.84,
+					"output": 3.2
+				},
+				"routingFamily": "factory",
+				"policyAliases": [
+					"glm-5p2-fast"
+				],
+				"entitlement": {
+					"featureFlag": "glm_5_2_fast",
+					"requiresExplicitOptIn": false,
+					"baseVariant": "glm-5.2"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 18,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "kimi-k3.1-pro",
+			"name": "Kimi K3.1 Pro",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 2,
+				"input": 2,
+				"output": 10
+			},
+			"contextWindow": 868928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "max"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten",
+					"databricks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 5
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "kimi_k3_1_pro",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 32,
+					"thinking": 19,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 17,
+					"compat": 32,
+					"thinking": 19,
+					"toolCallNameMaxLength": 64
+				},
+				"databricks": {
+					"request": 17,
+					"compat": 32,
+					"thinking": 19,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "kimi-k3",
+			"name": "Kimi K3",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.3,
+				"cacheWrite": 0,
+				"input": 3,
+				"output": 15
+			},
+			"contextWindow": 196608,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten",
+					"databricks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.2,
+					"output": 5
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 32,
+					"thinking": 20,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 17,
+					"compat": 32,
+					"thinking": 20,
+					"toolCallNameMaxLength": 64
+				},
+				"databricks": {
+					"request": 17,
+					"compat": 32,
+					"thinking": 20,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "qwen3.8-max",
+			"name": "Qwen3.8 Max",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.25,
+				"cacheWrite": 0,
+				"input": 2,
+				"output": 6
+			},
+			"contextWindow": 131072,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "xhigh"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 3
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 30,
+					"thinking": 21,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "nemotron-3.5-super",
+			"name": "Nemotron 3.5 Super",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 934464,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.08,
+					"output": 2.5,
+					"cacheRead": 0.2
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "nemotron_3_5_super",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 15,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "nemotron-3-ultra",
+			"name": "Nemotron 3 Ultra",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.12,
+				"cacheWrite": 0,
+				"input": 0.6,
+				"output": 2.4
+			},
+			"contextWindow": 136464,
+			"maxTokens": 65536,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten",
+					"fireworks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.24,
+					"output": 4
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 18,
+					"compat": 30,
+					"thinking": 15,
+					"toolCallNameMaxLength": 64
+				},
+				"fireworks": {
+					"request": 16,
+					"compat": 30,
+					"thinking": 15,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "muse-spark-open",
+			"name": "Muse Spark Open",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.15,
+				"cacheWrite": 0,
+				"input": 1.25,
+				"output": 4.25
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.5,
+					"output": 3.4,
+					"cacheRead": 0.12
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "muse_spark_open",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 17,
+					"compat": 30,
+					"thinking": 22,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "muse-spark-1.2",
+			"name": "Muse Spark 1.2",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.15,
+				"cacheWrite": 0,
+				"input": 1.25,
+				"output": 4.25
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.5,
+					"output": 3.4,
+					"cacheRead": 0.12
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 16,
+					"compat": 30,
+					"thinking": 12,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "muse-spark-1.3",
+			"name": "Muse Spark 1.3",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.15,
+				"cacheWrite": 0,
+				"input": 1.25,
+				"output": 4.25
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.5,
+					"output": 3.4,
+					"cacheRead": 0.12
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"google": {
+					"request": 19,
+					"compat": 33,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "beam-1.0",
+			"name": "Beam 1.0",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1015808,
+			"maxTokens": 32768,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.52,
+					"output": 3.3077
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "beam_1_0",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 20,
+					"compat": 30,
+					"thinking": 22,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "deepseek-v4.1-flash-1017",
+			"name": "DeepSeek V4.1 Flash 1017",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.006,
+				"cacheWrite": 0,
+				"input": 0.3,
+				"output": 1.2
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten",
+					"databricks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.12,
+					"output": 4,
+					"cacheRead": 0.024
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "deepseek_v4_1_flash_1017",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 21,
+					"compat": 34,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 17,
+					"compat": 34,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				},
+				"databricks": {
+					"request": 17,
+					"compat": 35,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "deepseek-v4.1-flash",
+			"name": "DeepSeek V4.1 Flash",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.006,
+				"cacheWrite": 0,
+				"input": 0.3,
+				"output": 1.2
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten",
+					"databricks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.12,
+					"output": 4,
+					"cacheRead": 0.024
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 21,
+					"compat": 34,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 22,
+					"compat": 34,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				},
+				"databricks": {
+					"request": 17,
+					"compat": 35,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "deepseek-v4-flash-0731",
+			"name": "DeepSeek V4 Flash 0731",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.035,
+				"cacheWrite": 0,
+				"input": 0.175,
+				"output": 0.35
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.176,
+					"output": 3,
+					"cacheRead": 0.032
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"deprecationFlag": "deprecate_deepseek_v4_flash_0731",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 21,
+					"compat": 36,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 22,
+					"compat": 36,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "deepseek-v4-pro",
+			"name": "DeepSeek V4 Pro",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.003625,
+				"cacheWrite": 0,
+				"input": 0.435,
+				"output": 0.87
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks",
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.528,
+					"output": 3,
+					"cacheRead": 0.034
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"deprecationFlag": "deprecate_deepseek_v4_pro",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 21,
+					"compat": 36,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				},
+				"baseten": {
+					"request": 22,
+					"compat": 36,
+					"thinking": 23,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "minimax-m3",
+			"name": "MiniMax M3",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.06,
+				"cacheWrite": 0,
+				"input": 0.3,
+				"output": 1.2
+			},
+			"contextWindow": 448000,
+			"maxTokens": 64000,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"fireworks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.12,
+					"output": 4
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 17,
+					"compat": 37,
+					"thinking": 24,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "grok-4.7",
+			"name": "Grok 4.7",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 0,
+				"input": 2,
+				"longContext": {
+					"cacheRead": 1,
+					"cacheWrite": 0,
+					"input": 4,
+					"inputThreshold": 200000,
+					"output": 12,
+					"inputThresholdInclusive": true
+				},
+				"output": 6
+			},
+			"contextWindow": 436644,
+			"maxTokens": 63356,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"xai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 3,
+					"cacheRead": 0.25
+				},
+				"routingFamily": "xai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"xai": {
+					"request": 23,
+					"compat": 38,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "grok-4.6",
+			"name": "Grok 4.6",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.5,
+				"cacheWrite": 0,
+				"input": 2,
+				"longContext": {
+					"cacheRead": 1,
+					"cacheWrite": 0,
+					"input": 4,
+					"inputThreshold": 200000,
+					"output": 12,
+					"inputThresholdInclusive": true
+				},
+				"output": 6
+			},
+			"contextWindow": 200000,
+			"maxTokens": 63356,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"xai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 3,
+					"cacheRead": 0.25
+				},
+				"routingFamily": "xai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"xai": {
+					"request": 23,
+					"compat": 38,
+					"thinking": 12,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "grok-4.5",
+			"name": "Grok 4.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.3,
+				"cacheWrite": 0,
+				"input": 2,
+				"longContext": {
+					"cacheRead": 0.6,
+					"cacheWrite": 0,
+					"input": 4,
+					"inputThreshold": 200000,
+					"output": 12,
+					"inputThresholdInclusive": true
+				},
+				"output": 6
+			},
+			"contextWindow": 200000,
+			"maxTokens": 63356,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"medium",
+					"high"
+				],
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"xai"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 3,
+					"cacheRead": 0.15
+				},
+				"routingFamily": "xai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"xai": {
+					"request": 23,
+					"compat": 39,
+					"thinking": 25,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "atlas-07-21",
+			"name": "Atlas 07/21 (Preview)",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "atlas_0721",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 23,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "aster-07-15",
+			"name": "Aster 07/15 (Preview)",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": 867000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "aster_0715",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 23,
+					"thinking": 2,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "minimax-m2.7",
+			"name": "MiniMax M2.7",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"cacheRead": 0.06,
+				"cacheWrite": 0,
+				"input": 0.3,
+				"output": 1.2
+			},
+			"contextWindow": 196600,
+			"maxTokens": 64000,
+			"thinking": {
+				"mode": "anthropic-budget-effort",
+				"efforts": [
+					"high"
+				],
+				"supportsDisplay": false,
+				"requiresEffort": true,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"fireworks"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.12,
+					"output": 4
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"fireworks": {
+					"request": 24,
+					"compat": 40,
+					"thinking": 26,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-image-2.6-sunburst",
+			"name": "GPT Image 2.6",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 41,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-image-2.6-flare",
+			"name": "GPT Image 2.6 Flare",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 41,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-image-2.5-sunburst",
+			"name": "GPT Image 2.5",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 41,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gpt-image-2.5-flare",
+			"name": "GPT Image 2.5 Flare",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "openai-responses",
+				"rotation": [
+					"openai"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 2,
+					"output": 6
+				},
+				"routingFamily": "openai",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"openai": {
+					"request": 6,
+					"compat": 41,
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gemini-3-pro-image-preview",
+			"name": "Gemini 3 Pro Image",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"high"
+				],
+				"requiresEffort": true
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 60
+				},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"google": {
+					"request": 13
+				}
+			}
+		}
+	]
+}

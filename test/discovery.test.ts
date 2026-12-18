@@ -1,0 +1,78 @@
+import { describe, expect, it } from "bun:test";
+import { PROVIDER_API } from "../src/constants";
+import { fetchAccountRoster, fetchFactoryDroidModels, SEED_MODELS, seedRoster } from "../src/discovery";
+import { FACTORY_DROID_REGISTRY, registryModel } from "../src/registry/registry";
+import { factoryFetch, workosJwt } from "./helpers";
+
+const key = (token = workosJwt({ external_org_id: "org-1", sub: "user_d" })) => ({ token, orgId: "org-1" });
+
+describe("registry", () => {
+	it("serves every model on one of Factory's four wires with a route per upstream", () => {
+		expect(FACTORY_DROID_REGISTRY.length).toBeGreaterThan(50);
+		for (const model of FACTORY_DROID_REGISTRY) {
+			expect(["openai-completions", "openai-responses", "anthropic-messages", "google-generate"]).toContain(model.policy.wire);
+			for (const upstream of model.policy.rotation) expect(model.routes[upstream]).toBeDefined();
+		}
+	});
+});
+
+describe("seed roster", () => {
+	it("hides feature-gated, opt-in and image models until an account proves access", () => {
+		const roster = seedRoster({});
+		expect(roster.routes.has("kimi-k3")).toBe(true);
+		expect(roster.routes.has("claude-haiku-5-5")).toBe(false);
+		expect(roster.routes.has("gpt-image-2.6-flare")).toBe(false);
+		expect(SEED_MODELS.every(model => model.api === PROVIDER_API)).toBe(true);
+	});
+
+	it("narrows routes and limits to an EU inference region", () => {
+		const roster = seedRoster({ region: "eu" });
+		for (const [id, route] of roster.routes) {
+			const entry = registryModel(id);
+			for (const upstream of route.rotation) expect(entry?.policy.regionUpstreams.eu).toContain(upstream);
+		}
+	});
+});
+
+describe("live roster", () => {
+	it("applies feature flags, the org model policy and policy aliases", async () => {
+		const haiku = registryModel("claude-haiku-5-5");
+		const flag = haiku?.policy.entitlement.featureFlag ?? "";
+		const roster = await fetchAccountRoster(
+			key(),
+			factoryFetch([], [], {
+				flags: { [flag]: true },
+				settings: { settings: { modelPolicy: { blockedModelIds: ["kimi-k3"] }, imageGenerationEnabled: false } },
+			}),
+		);
+		expect(roster?.routes.has("claude-haiku-5-5")).toBe(true);
+		expect(roster?.routes.has("kimi-k3")).toBe(false);
+		expect(roster?.routes.has("gpt-image-2.6-flare")).toBe(false);
+	});
+
+	it("keeps an explicitly configured empty rotation from widening", async () => {
+		const roster = await fetchAccountRoster(
+			key(),
+			factoryFetch([], [], { configs: { provider_routing: { models: { "kimi-k3": [] } } } }),
+		);
+		expect(roster?.routes.has("kimi-k3")).toBe(false);
+	});
+
+	it("returns null when the flags cannot be read", async () => {
+		const failing = (async () => new Response("down", { status: 503 })) as unknown as Parameters<typeof fetchAccountRoster>[1];
+		expect(await fetchAccountRoster(key(), failing)).toBeNull();
+	});
+
+	it("lists image models on an image api omp knows", async () => {
+		const original = globalThis.fetch;
+		globalThis.fetch = factoryFetch([], [], { settings: { settings: { imageGenerationEnabled: true } } }) as typeof fetch;
+		try {
+			const models = await fetchFactoryDroidModels(JSON.stringify(key(workosJwt({ external_org_id: "org-1", sub: "user_img" }))));
+			const image = models.find(model => model.id === "gpt-image-2.6-flare");
+			expect(image).toMatchObject({ api: "openai-images", kind: "image" });
+			expect(models.find(model => model.id === "gemini-3-pro-image-preview")).toMatchObject({ api: "google-generative-ai", kind: "image" });
+		} finally {
+			globalThis.fetch = original;
+		}
+	});
+});

@@ -1,0 +1,15 @@
+{
+	"name": "omp-factory",
+	"owner": { "name": "Xytronix" },
+	"metadata": {
+		"description": "UNOFFICIAL Factory Droid subscription provider for omp; Factory may block third-party clients"
+	},
+	"plugins": [
+		{
+			"name": "omp-factory",
+			"description": "UNOFFICIAL: factory-droid provider (WorkOS login, chat on every Factory wire, discovery, usage, image generation)",
+			"version": "0.1.0",
+			"source": "./"
+		}
+	]
+}
