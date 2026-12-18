@@ -301,12 +301,14 @@ export const SEED_MODELS: readonly ProviderModelConfig[] = (() => {
 })();
 
 /**
- * `fetchDynamicModels`: the account's live roster. When Factory cannot be
- * reached it fails, so omp keeps its last list and retries soon instead of
- * caching an unproven one.
+ * `fetchDynamicModels`: the account's live roster. Without a login, or when
+ * Factory cannot be reached, it fails, so omp keeps the offline rows and
+ * retries soon instead of caching an unproven list.
  */
 export async function fetchFactoryDroidModels(apiKey: string | undefined): Promise<readonly ProviderModelConfig[]> {
-	if (!apiKey) return SEED_MODELS;
+	// Without a login there is nothing to discover; failing keeps omp from
+	// caching the offline rows as this provider's list after a login.
+	if (!apiKey) throw new Error("No Factory Droid login; run `omp login factory-droid` to list the account's models");
 	const key = parseFactoryDroidKey(apiKey);
 	const roster = await accountRoster(key);
 	if (!roster) throw new Error("Factory feature flags could not be read; the Factory model list was not refreshed");

@@ -84,6 +84,23 @@ describe("refreshFactoryDroidToken", () => {
 		});
 	});
 
+	it("scopes a bare access token, as omp hands it to model discovery, by the recorded account", () => {
+		const access = workosJwt({ external_org_id: "org-eu", sub: "user_bare", exp });
+		factoryDroidApiKey({
+			access,
+			refresh: "",
+			expires: exp * 1000,
+			accountId: "user_bare",
+			orgId: "org-eu",
+			region: "eu",
+			inferenceRegion: "eu",
+		} as Parameters<typeof factoryDroidApiKey>[0]);
+		expect(parseFactoryDroidKey(access)).toEqual({ token: access, region: "eu", inferenceRegion: "eu", orgId: "org-eu" });
+		// Another organization's token for the same user gets none of that scope.
+		const moved = workosJwt({ external_org_id: "org-other", sub: "user_bare", exp });
+		expect(parseFactoryDroidKey(moved)).toEqual({ token: moved, orgId: "org-other" });
+	});
+
 	it("does not carry the stored residency into another organization", async () => {
 		const refreshed = await refreshFactoryDroidToken(
 			{ access: "old", refresh: "r", expires: 0, accountId: "user_move", orgId: "org-old", region: "eu" },

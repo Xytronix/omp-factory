@@ -58,6 +58,10 @@ describe("live roster", () => {
 		expect(roster?.routes.has("kimi-k3")).toBe(false);
 	});
 
+	it("fails without a login so omp does not cache the offline rows as the account's list", async () => {
+		await expect(fetchFactoryDroidModels(undefined)).rejects.toThrow("omp login factory-droid");
+	});
+
 	it("returns null when the flags cannot be read", async () => {
 		const failing = (async () => new Response("down", { status: 503 })) as unknown as Parameters<typeof fetchAccountRoster>[1];
 		expect(await fetchAccountRoster(key(), failing)).toBeNull();

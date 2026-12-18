@@ -13,7 +13,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { OAuthCredentials } from "@oh-my-pi/pi-ai/oauth/types";
 import { getAgentDir } from "@oh-my-pi/pi-utils";
-import { type AccountScope, type FactoryDroidRegion, factoryDroidOrgIdFromToken } from "./wire";
+import { type AccountScope, type FactoryDroidRegion, factoryDroidOrgIdFromToken, jwtClaims } from "./wire";
 
 /** OAuth credentials with the Factory-specific scope fields. */
 export type FactoryDroidCredentials = OAuthCredentials & {
@@ -30,6 +30,7 @@ export interface FactoryDroidKey extends AccountScope {
 
 interface AccountRecord {
 	orgId?: string;
+	region?: string;
 	inferenceRegion?: FactoryDroidRegion;
 	activeOrganizationId?: string;
 }
@@ -75,12 +76,14 @@ export function rememberAccountScope(credentials: FactoryDroidCredentials): void
 	const records = loadAccounts();
 	const record: AccountRecord = {
 		...(credentials.orgId && { orgId: credentials.orgId }),
+		...(credentials.region && { region: credentials.region }),
 		...(credentials.inferenceRegion && { inferenceRegion: credentials.inferenceRegion }),
 		...(credentials.activeOrganizationId && { activeOrganizationId: credentials.activeOrganizationId }),
 	};
 	const previous = records.get(key);
 	if (
 		previous?.orgId === record.orgId &&
+		previous?.region === record.region &&
 		previous?.inferenceRegion === record.inferenceRegion &&
 		previous?.activeOrganizationId === record.activeOrganizationId
 	) {
@@ -116,6 +119,9 @@ export function withAccountScope(credentials: FactoryDroidCredentials): FactoryD
 /** The string the host threads into every request for this credential. */
 export function factoryDroidApiKey(credentials: OAuthCredentials): string {
 	const scoped = withAccountScope(credentials);
+	// omp hands model discovery the bare access token, so the scope it needs is
+	// read back from the record (written only when it changed).
+	rememberAccountScope(scoped);
 	const key: FactoryDroidKey = {
 		token: scoped.access,
 		...(scoped.region && { region: scoped.region }),
@@ -149,6 +155,16 @@ export function parseFactoryDroidKey(raw: string): FactoryDroidKey {
 			// Not the structured form; treated as a bare bearer below.
 		}
 	}
+	// A bare WorkOS bearer takes the scope recorded for its user and organization.
+	const claims = jwtClaims(trimmed);
 	const orgId = factoryDroidOrgIdFromToken(trimmed);
-	return { token: trimmed, ...(orgId && { orgId }) };
+	const sub = typeof claims?.sub === "string" ? claims.sub : undefined;
+	const record = sub ? loadAccounts().get(sub) : undefined;
+	const recorded = record && (!record.orgId || !orgId || record.orgId === orgId) ? record : undefined;
+	return {
+		token: trimmed,
+		...(recorded?.region && { region: recorded.region }),
+		...(recorded?.inferenceRegion && { inferenceRegion: recorded.inferenceRegion }),
+		...((orgId ?? recorded?.orgId) && { orgId: orgId ?? recorded?.orgId }),
+	};
 }

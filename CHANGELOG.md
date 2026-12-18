@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The model list follows the account after `omp login factory-droid` even when omp listed models before the login: listing without a login no longer stores the offline list as the account's for two hours.
+- Model discovery uses the account's residency and inference region (EU accounts are listed from Factory's EU host with their regional models), as chat requests already did.
+
 ## 0.1.0
 
 - First release: the `factory-droid` provider for omp builds that no longer ship it. Unofficial; Factory may block third-party clients.
