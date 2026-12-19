@@ -31,6 +31,14 @@ describe("plan rate", () => {
 	});
 });
 
+describe("wire api", () => {
+	it("names the shared wire of chat rows and none for the Gemini route or image rows", () => {
+		expect(toModelConfig(registryModel("gpt-5.6-sol")!)).toMatchObject({ wireApi: "openai-responses" });
+		expect("wireApi" in toModelConfig(registryModel("gemini-3.5-flash")!)).toBe(false);
+		expect("wireApi" in toModelConfig(registryModel("gpt-image-2.6-flare")!)).toBe(false);
+	});
+});
+
 describe("seed roster", () => {
 	it("hides feature-gated, opt-in and image models until an account proves access", () => {
 		const roster = seedRoster({});
