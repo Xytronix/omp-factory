@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { fetchAccountRoster, fetchFactoryDroidModels, SEED_MODELS, seedRoster } from "../src/discovery";
+import { fetchAccountRoster, fetchFactoryDroidModels, SEED_MODELS, seedRoster, toModelConfig } from "../src/discovery";
 import { FACTORY_DROID_REGISTRY, registryModel } from "../src/registry/registry";
 import { factoryFetch, workosJwt } from "./helpers";
 
@@ -12,6 +12,22 @@ describe("registry", () => {
 			expect(["openai-completions", "openai-responses", "anthropic-messages", "google-generate"]).toContain(model.policy.wire);
 			for (const upstream of model.policy.rotation) expect(model.routes[upstream]).toBeDefined();
 		}
+	});
+});
+
+describe("plan rate", () => {
+	it("shows the Standard Credits rate and its dated changes as the plan rate", () => {
+		expect(toModelConfig(registryModel("gpt-5.6-sol")!)).toMatchObject({
+			planRate: {
+				rate: 2,
+				changes: [
+					{ effectiveFrom: 1787356800000, rate: 1.6 },
+					{ effectiveFrom: 1795305600000, rate: 2 },
+				],
+			},
+		});
+		const flash = toModelConfig(registryModel("gemini-3.5-flash")!) as { planRate?: unknown };
+		expect(flash.planRate).toEqual({ rate: 0.6 });
 	});
 });
 
