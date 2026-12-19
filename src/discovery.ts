@@ -283,6 +283,9 @@ export function toModelConfig(model: FactoryDroidRegistryModel, scope: AccountSc
 			api: model.policy.wire === "google-generate" ? "google-generative-ai" : "openai-images",
 			kind: "image" as ProviderModelConfig["kind"],
 		}),
+		// Chat rows on a shared wire send that api's requests: omp counts, budgets and warms them as it. The
+		// Gemini route's own request shape matches no built-in api. An omp without `wireApi` leaves it unread.
+		...(!model.policy.image && model.policy.wire !== "google-generate" && { wireApi: model.policy.wire }),
 		reasoning: model.thinking !== undefined,
 		...(model.thinking ? { thinking: model.thinking } : {}),
 		input: [...model.input],
