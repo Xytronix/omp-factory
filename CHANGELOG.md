@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Each model carries its Standard Credits rate, with Factory's dated rate changes, as its plan rate; omp versions that read a model's plan rate show it beside the price in the model picker (`2×`). Older omp versions ignore it.
+- Chat models name the api their requests are sent as (Anthropic Messages, OpenAI Responses or chat completions), so omp versions that read it count tokens, size image payloads and warm the prompt cache as for that api. The Gemini route and image models are unchanged.
+
 ## 0.1.2
 
 - On omp versions whose built-in `factory-droid` provider is blocked by Factory (it sends tool names Factory's usage policy refuses, as on omp 19.8.2), the extension now takes the provider over under the same id instead of staying inactive. Stored logins and `factory-droid/<model>` selectors, including a `--model` given on the command line, keep working, and omp's log records that the built-in was replaced.

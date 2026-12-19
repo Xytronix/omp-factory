@@ -40,6 +40,7 @@ omp login factory-droid
 - The model list follows your account: feature flags, the organization's model policy and its region.
 - omp's own identity line is not sent, and tools Factory's policy refuses by name (`read`, `bash`, `edit`, ...) are sent under Droid's tool names; calls come back under omp's names.
 - Image generation with Factory's GPT Image and Gemini image models, when your organization allows it.
+- Each model's Standard Credits rate appears beside its price in the model picker, on omp versions that show a plan rate.
 
 ## Development
 
