@@ -20,7 +20,11 @@ git clone https://github.com/Xytronix/omp-factory
 omp plugin install ./omp-factory
 ```
 
-Requires omp 19.8.2 or newer. If your omp already has a built-in `factory-droid` provider, the extension stays inactive and omp keeps using its own.
+Requires omp 19.8.2 or newer. Which `factory-droid` you get depends on your omp:
+
+- omp without a built-in `factory-droid` provider: the extension adds it.
+- omp whose built-in `factory-droid` is blocked (Factory refuses its requests because of the tool names it sends, as on omp 19.8.2): the extension takes over the provider under the same id. Existing `factory-droid` logins and `factory-droid/<model>` selectors keep working; omp's log records one line saying the extension replaced the built-in. On these versions `omp login factory-droid` still runs omp's own sign-in, which stores the same login the extension uses.
+- omp whose built-in `factory-droid` already sends Droid's tool names: the extension stays inactive and omp keeps using its own.
 
 ## Use
 

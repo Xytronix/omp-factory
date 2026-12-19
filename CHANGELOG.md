@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- On omp versions whose built-in `factory-droid` provider is blocked by Factory (it sends tool names Factory's usage policy refuses, as on omp 19.8.2), the extension now takes the provider over under the same id instead of staying inactive. Stored logins and `factory-droid/<model>` selectors, including a `--model` given on the command line, keep working, and omp's log records that the built-in was replaced.
+- A built-in `factory-droid` that already sends Droid's tool names is still left in place.
+
 ## 0.1.1
 
 - The model list follows the account after `omp login factory-droid` even when omp listed models before the login: listing without a login no longer stores the offline list as the account's for two hours.

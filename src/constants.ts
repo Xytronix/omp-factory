@@ -7,8 +7,19 @@ export const MIN_OMP_VERSION = "19.8.2";
 /** Provider id the extension registers; the same id omp's former built-in provider used. */
 export const PROVIDER_ID = "factory-droid";
 
-/** Extension-owned API id: built-in api names are reserved for the host. */
+/**
+ * Extension-owned API id for chat models on an omp without a built-in
+ * `factory-droid` provider: built-in api names are reserved for the host.
+ */
 export const PROVIDER_API = "factory-droid-ext";
+
+/**
+ * API id of the host's built-in `factory-droid` chat models. When the
+ * extension takes over that provider its chat models keep this api, so every
+ * consumer keyed on it behaves as for the built-in, and the provider's
+ * `stream` hook carries the requests.
+ */
+export const BUILT_IN_API = "factory-droid-agent";
 
 /** Login display name. */
 export const PROVIDER_NAME = "Factory Droid (unofficial)";

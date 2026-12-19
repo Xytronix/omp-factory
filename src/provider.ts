@@ -1,7 +1,7 @@
 /** The `registerProvider` call for factory-droid. */
 import type { OAuthCredentials } from "@oh-my-pi/pi-ai/oauth/types";
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
-import { ACCOUNT_RISK_NOTICE, PROVIDER_API, PROVIDER_ID, PROVIDER_NAME } from "./constants";
+import { ACCOUNT_RISK_NOTICE, BUILT_IN_API, PROVIDER_API, PROVIDER_ID, PROVIDER_NAME } from "./constants";
 import { factoryDroidApiKey } from "./credentials";
 import { fetchFactoryDroidModels, SEED_MODELS } from "./discovery";
 import { generateFactoryDroidImage } from "./images";
@@ -23,12 +23,20 @@ export const FACTORY_DROID_RULES: Readonly<Record<string, unknown>> = {
 	"context-window-authoritative": true,
 };
 
-export function registerFactoryDroidProvider(pi: ExtensionAPI): void {
+/**
+ * Registers factory-droid. With `replacesBuiltIn`, the host's own provider of
+ * the id is taken over: chat models keep the built-in api, whose name the host
+ * reserves, and the provider's `stream` hook carries every request to the id,
+ * including models the host resolved before the extension loaded. Otherwise
+ * the chat models use the extension's own api.
+ */
+export function registerFactoryDroidProvider(pi: ExtensionAPI, replacesBuiltIn: boolean): void {
 	pi.logger.warn(ACCOUNT_RISK_NOTICE);
 	pi.registerProvider(PROVIDER_ID, {
-		api: PROVIDER_API,
+		...(replacesBuiltIn
+			? { api: BUILT_IN_API, stream: streamFactoryDroid }
+			: { api: PROVIDER_API, streamSimple: streamFactoryDroid }),
 		baseUrl: factoryDroidApiBaseUrl(undefined),
-		streamSimple: streamFactoryDroid,
 		models: [...SEED_MODELS],
 		fetchDynamicModels: fetchFactoryDroidModels,
 		usage: factoryDroidUsageProvider,

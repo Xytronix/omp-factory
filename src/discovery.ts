@@ -9,7 +9,6 @@
 import type { ProviderModelConfig } from "@oh-my-pi/pi-coding-agent";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { isRecord } from "@oh-my-pi/pi-utils";
-import { PROVIDER_API } from "./constants";
 import { type FactoryDroidKey, parseFactoryDroidKey } from "./credentials";
 import {
 	FACTORY_DROID_REGISTRY,
@@ -278,13 +277,12 @@ export function toModelConfig(model: FactoryDroidRegistryModel, scope: AccountSc
 	return {
 		id: model.id,
 		name: model.name,
-		// Image rows ride an image api omp knows; the provider's image hook serves them.
-		...(model.policy.image
-			? {
-					api: model.policy.wire === "google-generate" ? "google-generative-ai" : "openai-images",
-					kind: "image" as ProviderModelConfig["kind"],
-				}
-			: { api: PROVIDER_API }),
+		// Image rows ride an image api omp knows; the provider's image hook serves
+		// them. Chat rows take the api the provider registers with.
+		...(model.policy.image && {
+			api: model.policy.wire === "google-generate" ? "google-generative-ai" : "openai-images",
+			kind: "image" as ProviderModelConfig["kind"],
+		}),
 		reasoning: model.thinking !== undefined,
 		...(model.thinking ? { thinking: model.thinking } : {}),
 		input: [...model.input],

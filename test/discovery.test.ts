@@ -1,5 +1,4 @@
 import { describe, expect, it } from "bun:test";
-import { PROVIDER_API } from "../src/constants";
 import { fetchAccountRoster, fetchFactoryDroidModels, SEED_MODELS, seedRoster } from "../src/discovery";
 import { FACTORY_DROID_REGISTRY, registryModel } from "../src/registry/registry";
 import { factoryFetch, workosJwt } from "./helpers";
@@ -22,7 +21,7 @@ describe("seed roster", () => {
 		expect(roster.routes.has("kimi-k3")).toBe(true);
 		expect(roster.routes.has("claude-haiku-5-5")).toBe(false);
 		expect(roster.routes.has("gpt-image-2.6-flare")).toBe(false);
-		expect(SEED_MODELS.every(model => model.api === PROVIDER_API)).toBe(true);
+		expect(SEED_MODELS.every(model => model.api === undefined)).toBe(true);
 	});
 
 	it("narrows routes and limits to an EU inference region", () => {

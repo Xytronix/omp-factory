@@ -802,7 +802,7 @@ export async function factoryDroidImageRoute(
 	};
 }
 
-/** `streamSimple` for the extension api. */
+/** The provider's request adapter: `streamSimple` of the extension api, or the `stream` hook of a taken-over built-in. */
 export function streamFactoryDroid(
 	model: Model<Api>,
 	context: Context,

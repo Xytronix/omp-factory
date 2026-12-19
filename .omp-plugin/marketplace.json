@@ -8,7 +8,7 @@
 		{
 			"name": "omp-factory",
 			"description": "UNOFFICIAL: factory-droid provider (WorkOS login, chat on every Factory wire, discovery, usage, image generation)",
-			"version": "0.1.1",
+			"version": "0.1.2",
 			"source": "./"
 		}
 	]
