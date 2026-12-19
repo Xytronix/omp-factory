@@ -102,6 +102,8 @@ export interface FactoryDroidModelPolicy {
 	defaultReasoningOff: boolean;
 	/** A `generate_image` model, served through Factory's image routes. */
 	image: boolean;
+	/** Standard Credits per token relative to the base rate (`input`), with dated changes to it. */
+	creditRates?: { input?: number; effectiveRates?: readonly { effectiveFrom: number; input?: number }[] };
 }
 
 /** List price of a model, per million tokens, with any long-context or time-based extras. */

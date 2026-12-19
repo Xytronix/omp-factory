@@ -287,9 +287,21 @@ export function toModelConfig(model: FactoryDroidRegistryModel, scope: AccountSc
 		...(model.thinking ? { thinking: model.thinking } : {}),
 		input: [...model.input],
 		cost: { ...model.cost },
+		// The Standard Credits rate the model picker shows beside the price (`2×`). An omp without
+		// `planRate` leaves the field unread.
+		...planRateOf(model),
 		contextWindow: limits.contextWindow ?? model.contextWindow,
 		maxTokens: limits.maxTokens ?? model.maxTokens,
 	};
+}
+
+/** `{ planRate }` from the registry's Standard Credits rate; empty for a model without one. */
+function planRateOf(model: FactoryDroidRegistryModel): object {
+	const credits = model.policy.creditRates;
+	if (credits?.input === undefined) return {};
+	const base = credits.input;
+	const changes = (credits.effectiveRates ?? []).map(card => ({ effectiveFrom: card.effectiveFrom, rate: card.input ?? base }));
+	return { planRate: changes.length > 0 ? { rate: base, changes } : { rate: base } };
 }
 
 /** Rows listed before any login: the offline roster of a global account. */
