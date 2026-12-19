@@ -30,7 +30,7 @@
  */
 import * as AIError from "@oh-my-pi/pi-ai/error";
 import type { AnthropicOptions } from "@oh-my-pi/pi-ai/providers/anthropic";
-import { shouldStripThinkingHistory } from "@oh-my-pi/pi-ai/providers/anthropic";
+import { shouldStripThinkingHistory } from "../compat/anthropic";
 import { createProviderErrorMessage } from "@oh-my-pi/pi-ai/providers/error-message";
 import {
 	streamAnthropic,

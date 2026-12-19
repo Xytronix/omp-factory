@@ -9,7 +9,6 @@
  */
 import * as aiError from "@oh-my-pi/pi-ai/error";
 import * as deviceCode from "@oh-my-pi/pi-ai/oauth/device-code";
-import * as anthropic from "@oh-my-pi/pi-ai/providers/anthropic";
 import * as assistantStream from "@oh-my-pi/pi-ai/providers/assistant-stream";
 import * as errorMessage from "@oh-my-pi/pi-ai/providers/error-message";
 import * as googleShared from "@oh-my-pi/pi-ai/providers/google-shared";
@@ -46,6 +45,8 @@ export const HOST_REQUIREMENTS: readonly HostRequirement[] = [
 		[
 			"ConfigurationError",
 			"GoogleApiError",
+			"isUsageLimitStatus",
+			"summarizeHtmlErrorBody",
 			"LoginCancelledError",
 			"OAuthError",
 			"ProviderHttpError",
@@ -56,21 +57,19 @@ export const HOST_REQUIREMENTS: readonly HostRequirement[] = [
 		],
 	],
 	["@oh-my-pi/pi-ai/oauth/device-code", deviceCode, ["pollOAuthDeviceCodeFlow"]],
-	["@oh-my-pi/pi-ai/providers/anthropic", anthropic, ["shouldStripThinkingHistory"]],
 	["@oh-my-pi/pi-ai/providers/assistant-stream", assistantStream, ["failStream"]],
 	["@oh-my-pi/pi-ai/providers/error-message", errorMessage, ["createProviderErrorMessage"]],
 	[
 		"@oh-my-pi/pi-ai/providers/google-shared",
 		googleShared,
 		[
-			"FunctionCallOrder",
-			"GoogleTextBlocks",
 			"SKIP_THOUGHT_SIGNATURE",
-			"extractGoogleErrorMessage",
-			"googleStreamChunkError",
+			"isThinkingPart",
 			"mapGoogleUsage",
-			"mapStopReasonString",
 			"nextToolCallId",
+			"pushBlockEndEvent",
+			"retainThoughtSignature",
+			"startTextOrThinkingBlock",
 		],
 	],
 	[

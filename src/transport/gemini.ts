@@ -3,16 +3,7 @@
  */
 import * as AIError from "@oh-my-pi/pi-ai/error";
 import { failStream } from "@oh-my-pi/pi-ai/providers/assistant-stream";
-import {
-	extractGoogleErrorMessage,
-	FunctionCallOrder,
-	GoogleTextBlocks,
-	googleStreamChunkError,
-	mapGoogleUsage,
-	mapStopReasonString,
-	nextToolCallId,
-	SKIP_THOUGHT_SIGNATURE,
-} from "@oh-my-pi/pi-ai/providers/google-shared";
+import { mapGoogleUsage, nextToolCallId, SKIP_THOUGHT_SIGNATURE } from "@oh-my-pi/pi-ai/providers/google-shared";
 import type { Content, GenerateContentResponse, Part } from "@oh-my-pi/pi-ai/providers/google-types";
 import { redactSensitiveInObject, transformMessages } from "@oh-my-pi/pi-ai/providers/transform-messages";
 import { flattenFallbackMediaBlocks } from "@oh-my-pi/pi-ai/providers/vision-guard";
@@ -42,6 +33,13 @@ import type { Effort } from "@oh-my-pi/pi-catalog/effort";
 import { clampThinkingLevelForModel } from "@oh-my-pi/pi-catalog/model-thinking";
 import { calculateCost } from "@oh-my-pi/pi-catalog/models";
 import { readSseJson } from "@oh-my-pi/pi-utils";
+import {
+	extractGoogleErrorMessage,
+	FunctionCallOrder,
+	GoogleTextBlocks,
+	googleStreamChunkError,
+	mapStopReasonString,
+} from "../compat/google-shared";
 import type { RequestPolicy } from "../registry/registry";
 import { normalizeSchemaForFactoryDroid } from "./schema-allowlist";
 import { sanitizeFactoryDroidToolName } from "./tool-names";
@@ -543,7 +541,7 @@ export function streamFactoryDroidGemini(
 			stream.push({ type: "start", partial: output });
 
 			// Factory replays signed thinking as plain text, so summaries stay as received.
-			const textBlocks = new GoogleTextBlocks(output, stream, "verbatim");
+			const textBlocks = new GoogleTextBlocks(output, stream);
 			let finishReason: string | undefined;
 			let blockReason: string | undefined;
 			const toolCallIndices: number[] = [];
