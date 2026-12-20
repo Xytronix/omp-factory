@@ -26,8 +26,9 @@ describe("wire selection", () => {
 		["claude-haiku-4-5-20251001", "https://api.factory.ai/api/llm/a/v1/messages", "anthropic", "registry_default", anthropicText("ok", "claude-haiku-4-5-20251001")],
 		["gpt-6-luna-fast", "https://api.factory.ai/api/llm/o/v1/responses", "openai", "registry_default", responsesChunks("ok")],
 		["kimi-k3", "https://api.factory.ai/api/llm/o/v1/chat/completions", "fireworks", "registry_default", completionsChunks("ok", "kimi-k3")],
-		// Factory's Gemini route locks its upstream for the session from the first turn.
-		["gemini-3.5-flash", "https://api.factory.ai/api/llm/g/v1/generate", "google", "session_lock", geminiChunks("ok")],
+		// Like every route, Gemini's first request takes the registry order; droid
+		// sends `session_lock` only once a turn has been served.
+		["gemini-3.5-flash", "https://api.factory.ai/api/llm/g/v1/generate", "google", "registry_default", geminiChunks("ok")],
 	])("%s goes to its family's route and first upstream", async (id, url, upstream, routingSource, chunks) => {
 		const captured: CapturedRequest[] = [];
 		const message = await run(factoryModel(id), hello, factoryFetch(captured, chunks));
@@ -152,5 +153,25 @@ describe("route compat the extension applies", () => {
 		const messages = captured[0].body.messages as Array<Record<string, unknown>>;
 		const replayed = messages.find(message => message.role === "assistant");
 		expect(replayed?.reasoning_content).toBe(" ");
+	});
+});
+
+describe("regional context window", () => {
+	it("serves a row whose window omp's catalog widened past the one Factory serves", async () => {
+		// omp 19.8.4's catalog rules list gpt-5.4 at 1M; Factory serves 922k.
+		const captured: CapturedRequest[] = [];
+		const model = { ...factoryModel("gpt-5.4"), contextWindow: 1_000_000 };
+		const message = await run(model, hello, factoryFetch(captured, responsesChunks("ok")));
+		expect(message.errorMessage).toBeUndefined();
+		expect(captured).toHaveLength(1);
+	});
+
+	it("refuses a row listed for a wider region than the account's", async () => {
+		const captured: CapturedRequest[] = [];
+		const message = await run(factoryModel("glm-5.2"), hello, factoryFetch(captured, completionsChunks("ok", "glm-5.2")), {
+			apiKey: JSON.stringify({ token: "t", region: "eu", inferenceRegion: "eu", orgId: "org-1" }),
+		});
+		expect(message.errorMessage).toContain("200000-token context window in eu");
+		expect(captured).toHaveLength(0);
 	});
 });

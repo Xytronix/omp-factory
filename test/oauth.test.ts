@@ -71,7 +71,8 @@ describe("refreshFactoryDroidToken", () => {
 		expect(grant?.get("client_id")).toBe(WORKOS_CLIENT_ID);
 		expect(grant?.get("organization_id")).toBe("workos_org_1");
 		expect(calls[1].url).toBe("https://api.eu.factory.ai/api/cli/whoami");
-		expect(calls[1].headers.get("x-factory-org-id")).toBe("org-1");
+		// As droid's whoami after a grant: whoami names the org, the request does not.
+		expect(calls[1].headers.get("x-factory-org-id")).toBeNull();
 		expect(refreshed).toMatchObject({ access, refresh: "refresh-2", expires: exp * 1000, orgId: "org-1", region: "eu" });
 
 		// A host that keeps only the stock OAuth fields still routes by the recorded scope.

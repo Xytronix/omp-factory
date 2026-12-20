@@ -21,6 +21,7 @@ import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { isRecord, readSseJson } from "@oh-my-pi/pi-utils";
 import { parseFactoryDroidKey } from "./credentials";
 import { hostRoot } from "./host-root";
+import { droidSdkHeaders } from "./transport/droid-wire";
 import { factoryDroidImageRoute } from "./transport/stream";
 
 /** Reference images Factory's JSON edits contract accepts per request. */
@@ -111,7 +112,7 @@ function validateReferences(model: Model<Api>, request: ImageGenerationRequest, 
 function geminiImageInstruction(identity: string, edit: boolean): string {
 	const directive = edit
 		? "Produce a single image that applies the description in the user message to the images that follow it. Treat those images as the subject to change and keep everything the description does not mention."
-		: "Produce a single image that faithfully matches the description in the user message.";
+		: 'Produce a single image that faithfully matches the description in the user message, and respond with the generated image itself, not a text description of it. Follow the description literally: render any quoted text exactly as written and only once, in the typography it describes; use any aspect ratio, orientation, or format it names (for example a 9:16 vertical poster or a 21:9 wide shot); and keep diagrams, labels, and real-world details factually accurate. Treat exclusions such as "no text" or "no watermark" as hard constraints and leave those areas clean.';
 	return `${identity} ${directive} Do not ask clarifying questions.`;
 }
 
@@ -184,17 +185,18 @@ export async function generateFactoryDroidImage(
 			const key = parseFactoryDroidKey(rawKey);
 			const route = await factoryDroidImageRoute(model, key, options.sessionId, options.fetch);
 			validateReferences(model, request, route.wire === "openai-responses" && inputImages.length > 0);
+			// Model headers stay off the wire, as on chat: droid sends only its own.
 			const headers = {
-				...model.headers,
 				...route.headers,
 				Authorization: `Bearer ${key.token}`,
 				"Content-Type": "application/json",
 			};
 			const wireModel = model.requestModelId ?? model.id;
 			if (route.wire === "google-generate") {
+				// No Accept: droid leaves Bun's `*/*` default.
 				const response = await fetchImpl(`${route.baseUrl}/generate`, {
 					method: "POST",
-					headers: { ...headers, Accept: "*/*" },
+					headers,
 					body: JSON.stringify({
 						model: wireModel,
 						// The prompt leads and the references follow it, as the system instruction says.
@@ -205,6 +207,8 @@ export async function generateFactoryDroidImage(
 							},
 						],
 						systemInstruction: { parts: [{ text: geminiImageInstruction(route.identity, inputImages.length > 0) }] },
+						// droid 1.38.0 sends this sampling on its older Gemini image model
+						// (gemini-nano-banana-2.1); its newest one drops it.
 						generationConfig: {
 							temperature: 1,
 							topP: 0.95,
@@ -256,7 +260,12 @@ export async function generateFactoryDroidImage(
 			};
 			const response = await fetchImpl(
 				`${route.baseUrl}${inputImages.length > 0 ? "/images/edits" : "/images/generations"}`,
-				{ method: "POST", headers, body: JSON.stringify(body), signal: options.signal },
+				{
+					method: "POST",
+					headers: droidSdkHeaders("openai-responses", headers),
+					body: JSON.stringify(body),
+					signal: options.signal,
+				},
 			);
 			await rejectUnlessOk(model, response);
 			let parsed: unknown;

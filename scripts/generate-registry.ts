@@ -1,11 +1,22 @@
 /**
  * Regenerates `src/registry/registry.json`, the Factory Droid model registry
  * and per-route wire policy the extension ships, from the factory-droid rules
- * of the pinned omp catalog (`@oh-my-pi/pi-catalog` devDependency, 19.8.2).
+ * of the pinned omp catalog (`@oh-my-pi/pi-catalog` devDependency, 19.8.2),
+ * corrected by what the captured droid release (`droid-release.json`) sends.
  *
  * omp builds without a built-in factory-droid provider have no such rules, so
  * the extension carries their resolved result instead of resolving rules at
  * run time. Run with `bun scripts/generate-registry.ts`.
+ *
+ * Moving to a new droid release is manual:
+ * 1. Read `VER=` from the install script (`droid-release.json#source`), download
+ *    the linux x64 archive it names and check it against its `.sha256`.
+ * 2. Run the release against a local stub (no account: `FACTORY_API_KEY` set
+ *    to a dummy key, `FACTORY_API_BASE_URL` at the stub; or a stubbed WorkOS
+ *    device login behind a hosts override) and diff its requests with
+ *    `test/fixtures/droid-<version>/`.
+ * 3. Record the release and its per-model facts in `droid-release.json`,
+ *    regenerate, and refresh the fixtures and golden tests.
  */
 import * as path from "node:path";
 import { buildModel } from "@oh-my-pi/pi-catalog/build";
@@ -16,7 +27,7 @@ import { resolveModelPolicy } from "@oh-my-pi/pi-catalog/compat/resolve";
 import { serverSideFallbackModels } from "@oh-my-pi/pi-catalog/compat/server-side-fallback";
 import { buildFactoryDroidModel } from "@oh-my-pi/pi-catalog/discovery/factory-droid";
 import type { Api, ModelSpec } from "@oh-my-pi/pi-catalog/types";
-import { FACTORY_DROID_CLIENT_VERSION } from "@oh-my-pi/pi-catalog/wire/factory-droid";
+import release from "./droid-release.json" with { type: "json" };
 
 const OUTPUT = path.join(import.meta.dir, "../src/registry/registry.json");
 
@@ -45,6 +56,17 @@ function interner(): { table: unknown[]; ref(value: unknown): number | undefined
 	};
 }
 
+/**
+ * A route's request dialect as droid sends it. droid declares
+ * `registry_default` routing on a session's first request on every route and
+ * `session_lock` only once a turn has been served, so the catalog's
+ * first-turn session lock is dropped.
+ */
+function requestPolicy(request: object): Record<string, unknown> {
+	const { routingSessionLock: _lock, ...rest } = clean(request) as Record<string, unknown>;
+	return rest;
+}
+
 const requests = interner();
 const compats = interner();
 const thinkings = interner();
@@ -57,7 +79,7 @@ const models = factoryDroidRegistry().map(entry => {
 	for (const upstream of policy.rotation) {
 		if (policy.wire === "google-generate") {
 			const resolved = resolveModelPolicy(built, { upstream });
-			routes[upstream] = clean({ request: requests.ref(clean(resolved.request)) });
+			routes[upstream] = clean({ request: requests.ref(requestPolicy(resolved.request)) });
 			continue;
 		}
 		const wireSpec = { ...built, api: policy.wire } as ModelSpec<Api>;
@@ -68,10 +90,17 @@ const models = factoryDroidRegistry().map(entry => {
 			thinking: resolved.thinking,
 		} as ModelSpec<Api>);
 		const fallbacks = serverSideFallbackModels(wireSpec, { upstream });
+		const compat = clean(inner.compat) as Record<string, unknown>;
+		if (policy.wire === "anthropic-messages") {
+			// droid sends neither context management nor its beta, and asks for
+			// thinking progress updates only on the models it lists.
+			compat.supportsContextManagement = release.anthropic.contextManagement;
+			compat.supportsThinkingDisplayUpdates = release.anthropic.thinkingDisplayUpdates.includes(spec.id);
+		}
 		const toolCallNameMaxLength = resolveCatalogPolicy(inner).toolCallNameMaxLength;
 		routes[upstream] = clean({
-			request: requests.ref(clean(resolved.request)),
-			compat: compats.ref(clean(inner.compat)),
+			request: requests.ref(requestPolicy(resolved.request)),
+			compat: compats.ref(compat),
 			thinking: thinkings.ref(inner.thinking ? clean(inner.thinking) : undefined),
 			...(inner.promptCache ? { promptCache: inner.promptCache } : {}),
 			...(fallbacks.length > 0 ? { fallbacks } : {}),
@@ -104,7 +133,7 @@ const models = factoryDroidRegistry().map(entry => {
 });
 
 const registry = {
-	clientVersion: FACTORY_DROID_CLIENT_VERSION,
+	clientVersion: release.version,
 	requests: requests.table,
 	compats: compats.table,
 	thinkings: thinkings.table,

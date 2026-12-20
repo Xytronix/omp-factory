@@ -205,7 +205,7 @@ export async function fetchAccountRoster(
 	fetchImpl: FetchImpl = fetch,
 ): Promise<AccountRoster | null> {
 	if (!key.token) return null;
-	const headers = { Authorization: `Bearer ${key.token}`, ...factoryDroidClientHeaders(key.orgId) };
+	const client = { Authorization: `Bearer ${key.token}`, ...factoryDroidClientHeaders(key.orgId) };
 	const apiBaseUrl = factoryDroidApiBaseUrl(key.region);
 	const region = resolveFactoryDroidInferenceRegion(key);
 	let flags: Record<string, boolean>;
@@ -214,8 +214,14 @@ export async function fetchAccountRoster(
 	let images: FactoryImageSettings | null;
 	try {
 		const [flagsResponse, settingsResponse] = await Promise.all([
-			fetchImpl(`${apiBaseUrl}/api/feature-flags`, { headers }),
-			fetchImpl(`${apiBaseUrl}/api/organization/managed-settings`, { headers }).catch(() => null),
+			// droid's own extras per route: flags ask for fresh routing, settings
+			// for its computer-model and MCP-proxy fields.
+			fetchImpl(`${apiBaseUrl}/api/feature-flags`, {
+				headers: { ...client, "x-provider-routing-refresh": "1" },
+			}),
+			fetchImpl(`${apiBaseUrl}/api/organization/managed-settings`, {
+				headers: { ...client, "x-factory-computer-oidc-models": "1", "x-factory-mcp-proxy": "1" },
+			}).catch(() => null),
 		]);
 		if (!flagsResponse.ok) return null;
 		const body: unknown = await flagsResponse.json();

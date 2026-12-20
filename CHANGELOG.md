@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.6
+
+- Requests now match the current droid CLI release, 1.38.0: they report client version 1.38.0, and every route sends the headers droid sends there, with the same names and capitalisation and nothing else. The Anthropic and OpenAI routes no longer carry the extra headers omp adds for other providers, or the user metadata omp passes along.
+- Chat requests carry droid's turn id, which stays the same through a turn's tool calls, and its turn trigger. The session id is a standard v4 UUID. Every route, Gemini included, reports the registry route order on a session's first request and the session lock after that.
+- Request bodies list their fields in droid's order on all four routes. Anthropic betas follow droid's order, context management is no longer requested, and the models droid asks for thinking progress updates on (Fable 5, Fable 5.1, Opus 5.5, Opus 5.5 Fast) get them.
+- On the OpenAI Responses route the system prompt is sent as the first input message, with only Droid's identity sentence left in `instructions`, as droid does. Gemini system prompt blocks are separated by a blank line.
+- Image requests carry the turn id of the chat turn that asked for them, droid's tool-call marker and its full image instruction, and no longer send the model's headers or an explicit `Accept`.
+- Login, token refresh, account discovery and usage requests send exactly the headers droid sends on each of them, with droid's user agent instead of omp's.
+- `factory-droid/gpt-5.4` works again on omp 19.8.4. That omp lists the model with a 1M context window, larger than the 922k Factory serves, and every request was refused as if the model had been listed for another region.
+
 ## 0.1.5
 
 - Every Factory request now presents the same client identity: account discovery, usage and the login identity checks send the `factory-cli` user agent and client headers that chat and image requests already sent.

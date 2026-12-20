@@ -18,7 +18,6 @@ import * as visionGuard from "@oh-my-pi/pi-ai/providers/vision-guard";
 import * as providerRegistry from "@oh-my-pi/pi-ai/registry";
 import * as usageShared from "@oh-my-pi/pi-ai/usage/shared";
 import * as abort from "@oh-my-pi/pi-ai/utils/abort";
-import * as deterministicId from "@oh-my-pi/pi-ai/utils/deterministic-id";
 import * as eventStream from "@oh-my-pi/pi-ai/utils/event-stream";
 import * as idleIterator from "@oh-my-pi/pi-ai/utils/idle-iterator";
 import * as providerResponse from "@oh-my-pi/pi-ai/utils/provider-response";
@@ -87,7 +86,6 @@ export const HOST_REQUIREMENTS: readonly HostRequirement[] = [
 		["DAY_MS", "HOUR_MS", "WEEK_MS", "parseIsoTimestamp", "throwOnUsageAuthFailure", "usageStatus"],
 	],
 	["@oh-my-pi/pi-ai/utils/abort", abort, ["createAbortSourceTracker"]],
-	["@oh-my-pi/pi-ai/utils/deterministic-id", deterministicId, ["deterministicUuid"]],
 	["@oh-my-pi/pi-ai/utils/event-stream", eventStream, ["AssistantMessageEventStream"]],
 	[
 		"@oh-my-pi/pi-ai/utils/idle-iterator",

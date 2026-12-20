@@ -35,8 +35,6 @@ export interface RequestPolicy {
 	googlePinMaxOutputTokens?: boolean;
 	/** Replay the model's own turns as the native Gemini content it streamed. */
 	googleNativeReplay?: boolean;
-	/** The route locks its upstream for the session (`x-provider-routing-source: session_lock`). */
-	routingSessionLock?: boolean;
 }
 
 /**

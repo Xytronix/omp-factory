@@ -72,6 +72,8 @@ const CLIENT = [
 	"x-factory-client",
 	"x-factory-org-id",
 	"x-factory-request-surface",
+	"x-factory-turn-id",
+	"x-factory-turn-trigger",
 	"x-provider-routing-source",
 	"x-session-id",
 ];
@@ -82,11 +84,11 @@ describe("full outgoing request", () => {
 			"anthropic-messages",
 			"claude-haiku-4-5-20251001",
 			anthropicText("ok", "claude-haiku-4-5-20251001"),
-			[...CLIENT, "accept", "accept-encoding", "anthropic-beta", "anthropic-version", "connection"],
+			[...CLIENT, "accept", "anthropic-beta", "anthropic-version"],
 		],
 		["openai-responses", "gpt-6-luna-fast", responsesChunks("ok"), [...CLIENT, "accept", "openai-platform"]],
 		["openai-completions", "kimi-k3", completionsChunks("ok", "kimi-k3"), [...CLIENT, "accept"]],
-		["google-generate", "gemini-3.5-flash", geminiChunks("ok"), [...CLIENT, "accept"]],
+		["google-generate", "gemini-3.5-flash", geminiChunks("ok"), CLIENT],
 	])("%s carries no omp identity or blocked tool name, and exactly the client's headers", async (api, id, chunks, headers) => {
 		const captured: CapturedRequest[] = [];
 		const message = await run(factoryModel(id), contextFor(id, api), factoryFetch(captured, chunks));
@@ -97,8 +99,8 @@ describe("full outgoing request", () => {
 	});
 
 	it.each([
-		["openai-responses", "gpt-image-2.6-flare", [...CLIENT, "accept", "openai-platform"]],
-		["google-generate", "gemini-3-pro-image-preview", [...CLIENT, "accept"]],
+		["openai-responses", "gpt-image-2.6-flare", [...CLIENT, "accept", "openai-platform", "x-message-call-type"]],
+		["google-generate", "gemini-3-pro-image-preview", [...CLIENT, "x-message-call-type"]],
 	])("the %s image route carries no omp identity, and exactly the client's headers", async (_api, id, headers) => {
 		const captured: CapturedRequest[] = [];
 		const chat = factoryFetch(captured, [

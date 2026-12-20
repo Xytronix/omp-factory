@@ -13,11 +13,13 @@
  *
  * - Auth: `Authorization: Bearer <WorkOS access token>` from `/login
  *   factory-droid`. Factory API keys are control-plane only and get 403 here.
- * - Identity headers: `factory-cli/<version>` user agent, `X-Client-Version`,
- *   `X-Factory-Client: cli`, `X-Factory-Request-Surface: cli_tui`,
- *   `X-Factory-Org-Id`, and v4-shaped `x-session-id` /
- *   `x-assistant-message-id` used for usage attribution; the session id is
- *   derived per omp session and account. No SDK telemetry
+ * - Identity headers: `factory-cli/<version>` user agent (no platform
+ *   tokens), `x-client-version`, `x-factory-client: cli`,
+ *   `x-factory-request-surface: cli_tui`, `x-factory-org-id`, a per-turn
+ *   `x-factory-turn-id` with its `x-factory-turn-trigger`, and v4
+ *   `x-session-id` / `x-assistant-message-id` used for usage attribution; the
+ *   session id is derived per omp session and account. The SDK wires send
+ *   droid's exact header set (`droid-wire.ts`): no SDK telemetry
  *   (`X-Stainless-*`), `x-api-key` or Claude Code app headers.
  * - System identity: one Droid identity sentence precedes the caller's system
  *   prompt. The caller's prompt is unchanged except for omp's own identity
@@ -49,7 +51,6 @@ import type {
 	ToolCall,
 	ToolChoice,
 } from "@oh-my-pi/pi-ai/types";
-import { deterministicUuid } from "@oh-my-pi/pi-ai/utils/deterministic-id";
 import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
 import { toolNamesByWire } from "@oh-my-pi/pi-ai/utils/tool-names";
 import { buildModel } from "@oh-my-pi/pi-catalog/build";
@@ -67,13 +68,16 @@ import {
 	resolveFactoryDroidRotation,
 } from "../registry/registry";
 import {
+	FACTORY_DROID_CLIENT_VERSION,
+	FACTORY_DROID_REQUEST_SURFACE,
+	FACTORY_DROID_USER_AGENT,
 	type FactoryDroidWire,
-	factoryDroidClientHeaders,
 	factoryDroidOrgIdFromToken,
 	factoryDroidWireBaseUrl,
 	jwtClaims,
 	resolveFactoryDroidInferenceRegion,
 } from "../wire";
+import { droidPayloadHook, droidUuid, droidWireFetch } from "./droid-wire";
 import { streamFactoryDroidGemini } from "./gemini";
 import { DROID_SYSTEM_PREFIX, withoutOmpIdentity } from "./identity";
 import { encodeFactoryDroidCompletionsToolName, factoryDroidToolNameCodec } from "./tool-names";
@@ -148,13 +152,20 @@ function scopeToAccount(
 	const live = roster?.orgId === orgId ? roster?.routes.get(registry.id) : undefined;
 	const upstream = requireUpstream((live?.rotation ?? eligible).find(provider => eligible.includes(provider)));
 	const limits = factoryDroidRegionalLimits(registry.policy, inferenceRegion);
-	if (model.contextWindow != null && limits.contextWindow != null && limits.contextWindow < model.contextWindow) {
+	// The window this extension listed for the selected row. omp's catalog
+	// rules may widen a listed window (omp 19.8.4 lists gpt-5.4 at 1M while
+	// Factory serves 922k); only a row listed for a wider region is a mismatch.
+	const listedWindow =
+		model.contextWindow != null && registry.policy.limits.contextWindow != null
+			? Math.min(model.contextWindow, registry.policy.limits.contextWindow)
+			: model.contextWindow;
+	if (listedWindow != null && limits.contextWindow != null && limits.contextWindow < listedWindow) {
 		// No authoritative count exists for this exact request: prior-turn usage
 		// cannot prove the appended history fits, and tokenization belongs to the
 		// caller's context-management layer.
 		throw new AIError.ConfigurationError(
 			`Factory Droid ${model.id} now has a ${limits.contextWindow}-token context window in ${inferenceRegion}, ` +
-				`smaller than the selected model's ${model.contextWindow}. Rediscover and select the regional model ` +
+				`smaller than the selected model's ${listedWindow}. Rediscover and select the regional model ` +
 				"so context management can check or compact the history before retrying.",
 		);
 	}
@@ -257,9 +268,9 @@ function selectEffort(
 }
 
 /**
- * The proxy expects v4-shaped ids; the omp session id is a UUIDv7-style
- * timestamp id. It maps through a deterministic v4 shape seeded by the session
- * and the account serving it (WorkOS user and Factory organization): stable
+ * droid sends random UUIDv4 session ids; the omp session id is a UUIDv7-style
+ * timestamp id. It maps through a deterministic v4 seeded by the session and
+ * the account serving it (WorkOS user and Factory organization): stable
  * across one account's turns, so its prompt cache keeps hitting, and distinct
  * when the host rotates to another stored account, so two accounts never share
  * a session id, prompt cache key or safety identifier.
@@ -267,40 +278,76 @@ function selectEffort(
 export function factoryDroidSessionUuid(sessionId: string, key: FactoryDroidKey, orgId: string | undefined): string {
 	const sub = jwtClaims(key.token)?.sub;
 	const account = typeof sub === "string" && sub ? sub : key.token;
-	return deterministicUuid(`${sessionId}\n${account}\n${orgId ?? ""}`);
+	return droidUuid(`${sessionId}\n${account}\n${orgId ?? ""}`);
 }
 
 /**
- * Identity headers every wire sends, plus the wire-specific extras observed
- * on the CLI's own traffic:
+ * droid's `x-factory-turn-id`: one v4 id per user turn, shared by every
+ * request the turn makes (tool-call follow-ups included). A turn starts at
+ * the latest user message, so the id is seeded by the session and that
+ * message's position.
+ */
+export function factoryDroidTurnId(sessionUuid: string, messages: Context["messages"]): string {
+	let turn = -1;
+	for (let index = messages.length - 1; index >= 0; index--) {
+		if (messages[index].role === "user") {
+			turn = index;
+			break;
+		}
+	}
+	const turnId = droidUuid(`${sessionUuid}\nturn\n${turn}`);
+	CURRENT_TURNS.delete(sessionUuid);
+	CURRENT_TURNS.set(sessionUuid, turnId);
+	if (CURRENT_TURNS.size > MAX_TRACKED_SESSIONS) CURRENT_TURNS.delete(CURRENT_TURNS.keys().next().value as string);
+	return turnId;
+}
+
+/**
+ * The latest turn id per session uuid, most recent last. droid's image tool
+ * calls run inside a chat turn and carry that turn's id.
+ */
+const CURRENT_TURNS = new Map<string, string>();
+const MAX_TRACKED_SESSIONS = 64;
+
+/** `x-factory-turn-trigger` of a turn the user started in the interactive UI (`droid exec` sends `exec`). */
+const FACTORY_DROID_TURN_TRIGGER = "user_app";
+
+/**
+ * Identity headers every wire sends, spelled as droid's Gemini client sends
+ * them; the SDK wires re-spell them through `droidWireFetch`:
  * - every inference call declares how its upstream was chosen
- *   (`x-provider-routing-source`): `session_lock` once the session has a
- *   locked upstream, otherwise `configured_order` when live routing chose the
+ *   (`x-provider-routing-source`): `session_lock` once the session has been
+ *   served a turn, otherwise `configured_order` when live routing chose the
  *   rotation and `registry_default` when it did not.
- * - completions/responses add `Accept` and, where the route names one, the
- *   `OpenAI-Platform` org hint.
+ * - OpenAI-family routes add the `OpenAI-Platform` org hint where the route
+ *   names one.
+ * - side requests name their kind (`x-message-call-type`, e.g. `tool-call`).
  */
 function buildIdentityHeaders(input: {
 	upstream: string;
 	routingSource: "session_lock" | "configured_order" | "registry_default";
 	sessionUuid: string;
 	requestId: string;
+	turnId: string;
 	orgId?: string;
-	wire: FactoryDroidWire;
 	openaiPlatformHeader?: string;
+	callType?: string;
 }): Record<string, string> {
-	const headers: Record<string, string> = {
-		...factoryDroidClientHeaders(input.orgId),
+	return {
+		"User-Agent": FACTORY_DROID_USER_AGENT,
+		"X-Client-Version": FACTORY_DROID_CLIENT_VERSION,
+		"X-Factory-Client": "cli",
+		...(input.orgId ? { "X-Factory-Org-Id": input.orgId } : {}),
+		"X-Factory-Request-Surface": FACTORY_DROID_REQUEST_SURFACE,
+		...(input.openaiPlatformHeader ? { "OpenAI-Platform": input.openaiPlatformHeader } : {}),
 		"x-api-provider": input.upstream,
+		"x-assistant-message-id": input.requestId,
+		"x-factory-turn-id": input.turnId,
+		"x-factory-turn-trigger": FACTORY_DROID_TURN_TRIGGER,
+		...(input.callType ? { "x-message-call-type": input.callType } : {}),
 		"x-provider-routing-source": input.routingSource,
 		"x-session-id": input.sessionUuid,
-		"x-assistant-message-id": input.requestId,
 	};
-	if (input.wire === "openai-completions" || input.wire === "openai-responses") {
-		headers.Accept = "application/json";
-		if (input.openaiPlatformHeader) headers["OpenAI-Platform"] = input.openaiPlatformHeader;
-	}
-	return headers;
 }
 
 /** Set a header, replacing any spelling of the same name. */
@@ -556,9 +603,11 @@ function streamMessagesWire(a: Attempt, inner: Model<"anthropic-messages">): Ass
 			}) satisfies NonNullable<AnthropicOptions["onSseEvent"]>)
 		: undefined;
 	const effortBeta = a.route.compat?.effortBeta;
+	const wireFetch = droidWireFetch(a.forwarded.fetch, "anthropic-messages", a.options?.headers);
 	return streamAnthropic(inner, a.context, {
 		...a.forwarded,
-		fetch: effortBeta === undefined ? a.forwarded.fetch : effortBetaFetch(a.forwarded.fetch, effortBeta),
+		fetch: effortBeta === undefined ? wireFetch : effortBetaFetch(wireFetch, effortBeta),
+		onPayload: droidPayloadHook("anthropic-messages", a.options?.onPayload),
 		signal: fallbackAbort
 			? a.forwarded.signal
 				? AbortSignal.any([a.forwarded.signal, fallbackAbort.signal])
@@ -568,13 +617,10 @@ function streamMessagesWire(a: Attempt, inner: Model<"anthropic-messages">): Ass
 		// The non-OAuth client keeps Factory's system channel intact and sends
 		// its WorkOS bearer token in Authorization.
 		isOAuth: false,
-		// droid's Anthropic SDK client sends neither Claude Code header.
-		omitClaudeCodeAppHeaders: true,
 		anthropicPrefixMismatchBehavior: options?.anthropicPrefixMismatchBehavior,
 		omitDemotedReasoning: options?.omitDemotedReasoning,
 		anthropicCompaction: options?.anthropicCompaction,
-		userProfileId: options?.userProfileId,
-		metadata: options?.metadata,
+		// droid sends no `metadata` and no user profile header.
 		taskBudget: options?.taskBudget,
 		fallbackCreditRedemption: options?.fallbackCreditRedemption,
 		anthropicSlowMode: options?.anthropicSlowMode,
@@ -582,9 +628,14 @@ function streamMessagesWire(a: Attempt, inner: Model<"anthropic-messages">): Ass
 		effort: outputEffort as AnthropicOptions["effort"],
 		// Token budgets come from the route's ladder; adaptive thinking has none.
 		thinkingBudgetTokens: adaptive || effort === undefined ? undefined : inner.thinking?.effortBudgets?.[effort],
-		// The shared transport defaults supported models to "summarized"; only
-		// an explicit hide is forwarded.
-		thinkingDisplay: options?.hideThinkingSummary ? "omitted" : undefined,
+		// droid asks for progress updates on the models that offer them and
+		// summaries elsewhere (the shared transport's default); an explicit
+		// hide is forwarded.
+		thinkingDisplay: options?.hideThinkingSummary
+			? "omitted"
+			: inner.compat.supportsThinkingDisplayUpdates
+				? "updates"
+				: undefined,
 		// Native sends the interleaved beta only while a thinking config is on
 		// the wire, and strips it once the history stops being thinking-led.
 		interleavedThinking:
@@ -613,8 +664,9 @@ function streamResponsesWire(a: Attempt, inner: Model<"openai-responses">): Assi
 	const tools = a.context.tools?.map(tool => ({ ...tool, strict: false }));
 	return streamOpenAIResponses(inner, tools ? { ...a.context, tools } : a.context, {
 		...a.forwarded,
+		fetch: droidWireFetch(a.forwarded.fetch, "openai-responses", a.options?.headers),
+		onPayload: droidPayloadHook("openai-responses", a.options?.onPayload),
 		sessionId: sessionUuid,
-		omitStainlessTimeoutHeader: true,
 		reasoning: effort,
 		// Hosts without reasoning-summary support get the shared resolver's
 		// explicit null instead of the "auto" default.
@@ -711,14 +763,14 @@ function streamCompletionsWire(a: Attempt, inner: Model<"openai-completions">): 
 			...a.forwarded,
 			fetch:
 				synthetic === undefined
-					? a.forwarded.fetch
+					? droidWireFetch(a.forwarded.fetch, "openai-completions", options?.headers)
 					: syntheticReasoningFetch(
-							a.forwarded.fetch,
+							droidWireFetch(a.forwarded.fetch, "openai-completions", options?.headers),
 							typeof reasoningField === "string" ? reasoningField : "reasoning_content",
 							synthetic,
 						),
+			onPayload: droidPayloadHook("openai-completions", options?.onPayload),
 			sessionId: a.sessionUuid,
-			omitStainlessTimeoutHeader: true,
 			temperature: options?.temperature ?? FACTORY_DROID_COMPLETIONS_TEMPERATURE,
 			topP: options?.topP,
 			topK: options?.topK,
@@ -794,23 +846,23 @@ export async function factoryDroidImageRoute(
 	}
 	const roster = await accountRoster(key, fetchImpl);
 	const scope = scopeToAccount(model, registry, wire, key, roster);
-	const requestId = crypto.randomUUID();
 	const policy = registry.routes[scope.upstream]?.request ?? {};
+	const requestId = crypto.randomUUID();
+	const sessionUuid = sessionId ? factoryDroidSessionUuid(sessionId, key, scope.orgId) : requestId;
 	return {
 		wire,
 		baseUrl: scope.baseUrl,
+		// droid's GenerateImage tool call: a one-shot side request of the turn
+		// that called it, under that turn's id.
 		headers: buildIdentityHeaders({
 			upstream: scope.upstream,
-			routingSource: policy.routingSessionLock
-				? "session_lock"
-				: scope.configured
-					? "configured_order"
-					: "registry_default",
-			sessionUuid: sessionId ? factoryDroidSessionUuid(sessionId, key, scope.orgId) : requestId,
-			requestId,
+			routingSource: scope.configured ? "configured_order" : "registry_default",
+			sessionUuid,
+			requestId: `oneshot-assistant-${Date.now()}`,
+			turnId: CURRENT_TURNS.get(sessionUuid) ?? requestId,
 			orgId: scope.orgId,
-			wire,
 			openaiPlatformHeader: policy.openaiPlatformHeader,
+			callType: "tool-call",
 		}),
 		identity: DROID_SYSTEM_PREFIX,
 	};
@@ -858,16 +910,15 @@ export function streamFactoryDroid(
 			forwarded.headers = buildIdentityHeaders({
 				upstream: scope.upstream,
 				// The upstream locks for the session once a turn has been served.
-				routingSource:
-					route.policy.routingSessionLock || context.messages.some(message => message.role === "assistant")
-						? "session_lock"
-						: scope.configured
-							? "configured_order"
-							: "registry_default",
+				routingSource: context.messages.some(message => message.role === "assistant")
+					? "session_lock"
+					: scope.configured
+						? "configured_order"
+						: "registry_default",
 				sessionUuid,
 				requestId,
+				turnId: options?.sessionId ? factoryDroidTurnId(sessionUuid, context.messages) : requestId,
 				orgId: scope.orgId,
-				wire,
 				openaiPlatformHeader: route.policy.openaiPlatformHeader,
 			});
 			if (options?.headers) {

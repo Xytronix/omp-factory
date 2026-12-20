@@ -16,7 +16,7 @@ import { DAY_MS, HOUR_MS, parseIsoTimestamp, throwOnUsageAuthFailure, usageStatu
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { toNumber } from "@oh-my-pi/pi-catalog/utils";
 import { isRecord } from "@oh-my-pi/pi-utils";
-import { factoryDroidApiBaseUrl, factoryDroidClientHeaders } from "./wire";
+import { FACTORY_DROID_REQUEST_SURFACE, factoryDroidApiBaseUrl, factoryDroidClientHeaders } from "./wire";
 
 const WINDOW_DEFS = [
 	{ key: "fiveHour", id: "5h", label: "5 Hour", durationMs: 5 * HOUR_MS },
@@ -133,9 +133,9 @@ async function fetchFactoryDroidUsageReport(
 	try {
 		const response = await fetchImpl(`${factoryDroidApiBaseUrl(scope.region)}/api/billing/limits`, {
 			headers: {
-				Accept: "application/json",
 				Authorization: `Bearer ${accessToken}`,
 				...factoryDroidClientHeaders(scope.orgId),
+				"X-Factory-Request-Surface": FACTORY_DROID_REQUEST_SURFACE,
 			},
 			signal,
 		});

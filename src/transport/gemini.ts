@@ -398,8 +398,8 @@ function toGeminiContents(
 			if (part.functionCall && !part.thoughtSignature?.trim()) part.thoughtSignature = SKIP_THOUGHT_SIGNATURE;
 		}
 	}
-	// The CLI joins system blocks with a single newline into one part.
-	const system = (context.systemPrompt ?? []).join("\n");
+	// The CLI joins system blocks with a blank line into one part.
+	const system = (context.systemPrompt ?? []).join("\n\n");
 	return {
 		contents,
 		...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
@@ -472,10 +472,14 @@ export function streamFactoryDroidGemini(
 			const policy = options.requestPolicy ?? {};
 			const nativeReplay = policy.googleNativeReplay === true;
 			const { contents, systemInstruction } = toGeminiContents(model, context, nativeReplay);
+			const wireNames = toolNamesByWire(context.tools, sanitizeFactoryDroidToolName);
+			const tools = toGeminiTools(context.tools);
+			// droid's key order: tools ride between the system instruction and the generation config.
 			let body: Record<string, unknown> = {
 				model: model.requestModelId ?? model.id,
 				contents,
 				...(systemInstruction ? { systemInstruction } : {}),
+				...(tools ? { tools } : {}),
 				generationConfig: {
 					...(policy.googleOmitSampling
 						? {}
@@ -498,9 +502,6 @@ export function streamFactoryDroidGemini(
 								},
 				},
 			};
-			const wireNames = toolNamesByWire(context.tools, sanitizeFactoryDroidToolName);
-			const tools = toGeminiTools(context.tools);
-			if (tools) body.tools = tools;
 			const replacement = await options.onPayload?.(body, model, options.signal);
 			if (replacement !== undefined) body = replacement as Record<string, unknown>;
 
@@ -518,9 +519,9 @@ export function streamFactoryDroidGemini(
 
 			const response = await (options.fetch ?? fetch)(`${options.baseUrl}/generate`, {
 				method: "POST",
+				// No Accept: droid leaves Bun's `*/*` default, sent after its own headers.
 				headers: {
 					"Content-Type": "application/json",
-					Accept: "*/*",
 					...(options.apiKey ? { Authorization: `Bearer ${options.apiKey}` } : {}),
 					...options.headers,
 				},

@@ -60,20 +60,35 @@ export function factoryDroidWireBaseUrl(wire: FactoryDroidWire, region: string |
 	}
 }
 
+/** The droid CLI's user agent on inference: product token and version, no platform tokens. */
+export const FACTORY_DROID_USER_AGENT = `factory-cli/${FACTORY_DROID_CLIENT_VERSION}`;
+
 /**
- * Client identity headers every Factory request carries: inference, images,
- * discovery, usage and the login identity checks. Callers add their own auth,
- * `Accept`, routing and SDK headers.
- *
- * `X-Factory-Request-Surface: cli_tui` is the usage-attribution surface the
- * droid CLI's interactive terminal UI sends; `droid exec` sends `cli_exec`.
+ * Usage-attribution surface of the droid CLI's interactive terminal UI;
+ * `droid exec` sends `cli_exec`.
+ */
+export const FACTORY_DROID_REQUEST_SURFACE = "cli_tui";
+
+/**
+ * The user agent of droid's control-plane calls (whoami, feature flags,
+ * managed settings, billing, WorkOS). droid sets none there, so its runtime's
+ * default goes out: `Bun/<version>` of the Bun release that built the droid
+ * binary (`runtime` in `scripts/droid-release.json`). Compiled omp binaries
+ * replace Bun's default with `omp/<version>`, so it is set explicitly.
+ */
+export const FACTORY_DROID_RUNTIME_USER_AGENT = "Bun/1.4.5";
+
+/**
+ * Client headers droid sends on its control-plane calls (feature flags,
+ * managed settings, billing): its runtime's user agent and the client
+ * identity. Callers add auth and the route's own extras. droid sets no
+ * `Accept` there; Bun's `*\/*` default goes out.
  */
 export function factoryDroidClientHeaders(orgId: string | undefined): Record<string, string> {
 	return {
-		"User-Agent": `factory-cli/${FACTORY_DROID_CLIENT_VERSION}`,
+		"User-Agent": FACTORY_DROID_RUNTIME_USER_AGENT,
 		"X-Client-Version": FACTORY_DROID_CLIENT_VERSION,
 		"X-Factory-Client": "cli",
-		"X-Factory-Request-Surface": "cli_tui",
 		...(orgId ? { "X-Factory-Org-Id": orgId } : {}),
 	};
 }

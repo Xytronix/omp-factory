@@ -11,6 +11,7 @@ import { isRecord } from "@oh-my-pi/pi-utils";
 import { PROVIDER_ID } from "./constants";
 import { type FactoryDroidCredentials, rememberAccountScope, withAccountScope } from "./credentials";
 import {
+	FACTORY_DROID_RUNTIME_USER_AGENT,
 	factoryDroidApiBaseUrl,
 	factoryDroidClientHeaders,
 	jwtClaims,
@@ -53,7 +54,9 @@ async function postWorkOS(
 	for (const [key, value] of Object.entries(params)) if (value !== undefined) form.set(key, value);
 	const response = await fetchImpl(url, {
 		method: "POST",
-		headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+		// droid sets only the form type over its runtime's defaults (user agent,
+		// `Accept: */*`).
+		headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": FACTORY_DROID_RUNTIME_USER_AGENT },
 		body: form.toString(),
 		signal: boundedSignal(signal, WORKOS_TIMEOUT_MS),
 	});
@@ -123,9 +126,10 @@ async function lookupWorkOSOrganization(
 ): Promise<string | undefined> {
 	try {
 		const response = await context.fetch(`${factoryDroidApiBaseUrl(region)}/api/cli/org`, {
+			// Never observed from droid (its whoami already names the org); sent
+			// with its control-plane client headers and no Accept.
 			headers: {
 				Authorization: `Bearer ${credentials.access}`,
-				Accept: "application/json",
 				...factoryDroidClientHeaders(credentials.orgId),
 			},
 			signal: boundedSignal(context.signal, FACTORY_TIMEOUT_MS),
@@ -159,11 +163,12 @@ async function readWhoami(
 			: undefined;
 	try {
 		const response = await context.fetch(`${factoryDroidApiBaseUrl(identity.region)}/api/cli/whoami`, {
+			// droid's identity check after a token grant (login and refresh): the
+			// extended-identity flag over its runtime's user agent, without the
+			// org (whoami names it), client headers or Accept.
 			headers: {
 				Authorization: `Bearer ${identity.access}`,
-				Accept: "application/json",
-				...factoryDroidClientHeaders(identity.orgId),
-				// droid sends it on every whoami; Factory adds newer identity fields only for it.
+				"User-Agent": FACTORY_DROID_RUNTIME_USER_AGENT,
 				"X-Factory-Whoami-Extended": "true",
 			},
 			signal: boundedSignal(context.signal, FACTORY_TIMEOUT_MS),
