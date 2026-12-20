@@ -42,6 +42,14 @@ omp login factory-droid
 - Image generation with Factory's GPT Image and Gemini image models, when your organization allows it.
 - Each model's Standard Credits rate appears beside its price in the model picker, on omp versions that show a plan rate.
 
+### Optional: Droid tools plus a workspace MCP server
+
+```sh
+OMP_FACTORY_TOOL_NAMES=droid-mcp omp
+```
+
+With this setting, omp tools that have a Droid tool of the same role (`read`, `bash`, `edit`, `write`, `glob`, `grep`, `task`, `web_search`) still go out under Droid's names. Every other omp tool goes out as a tool of a local MCP server named `workspace` (for example `ast_grep` as `workspace___ast_grep`); MCP tools omp already has keep their own names. A call to a `workspace` tool is forwarded locally to omp and runs exactly like any other omp tool call, with omp's approvals, cancellation and history. Nothing else is installed or contacted: no Droid CLI runs, and requests carry the same sign-in and headers as without the setting. omp's prompts keep naming tools the omp way. Unset, tools are named as described above.
+
 ## Development
 
 ```sh

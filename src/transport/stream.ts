@@ -26,7 +26,9 @@
  *   sentence, which the proxy's usage policy check rejects.
  * - Tool names: the usage policy rejects some caller tool names, so every wire
  *   declares Droid's names (`tool-names.ts`) and returns calls under the
- *   caller's.
+ *   caller's. With `OMP_FACTORY_TOOL_NAMES=droid-mcp`, tools without a Droid
+ *   equivalent go out as tools of a local `workspace` MCP server
+ *   (`workspace-mcp.ts`), whose calls are forwarded to omp before they are emitted.
  * - `x-api-provider` selects the upstream router from the account's rotation
  *   for the model (first entry); each upstream has its own request dialect
  *   (`registry.json`).
@@ -80,7 +82,13 @@ import {
 import { droidPayloadHook, droidUuid, droidWireFetch } from "./droid-wire";
 import { streamFactoryDroidGemini } from "./gemini";
 import { DROID_SYSTEM_PREFIX, withoutOmpIdentity } from "./identity";
-import { encodeFactoryDroidCompletionsToolName, factoryDroidToolNameCodec } from "./tool-names";
+import {
+	encodeFactoryDroidCompletionsToolName,
+	factoryDroidToolNameCodec,
+	hasDroidEquivalent,
+	usesWorkspaceTools,
+} from "./tool-names";
+import { type WorkspaceTools, workspaceTools } from "./workspace-mcp";
 
 /**
  * The CLI's chat-completions request builder pins `temperature: 1` on every
@@ -875,6 +883,7 @@ export function streamFactoryDroid(
 	options?: FactoryDroidOptions,
 ): AssistantMessageEventStream {
 	const stream = new AssistantMessageEventStream();
+	let workspace: WorkspaceTools | undefined;
 
 	(async () => {
 		try {
@@ -898,8 +907,22 @@ export function streamFactoryDroid(
 			const route = resolveRoute(model, registry, scope, wire);
 			// Factory's usage policy rejects some caller tool names; every wire
 			// sends the codec's names and returns calls under the caller's.
-			const toolNames = factoryDroidToolNameCodec(context);
-			const decodeToolNames = toolCallNameDecoder(toolNames.decode);
+			// Under `droid-mcp` the codec runs over the workspace projection, and
+			// deferred (inactive) tools join its names without being declared.
+			const hybrid = usesWorkspaceTools()
+				? await workspaceTools(context, options, "droid", hasDroidEquivalent)
+				: undefined;
+			workspace = hybrid;
+			const requestContext = hybrid?.context ?? context;
+			const toolNames = factoryDroidToolNameCodec(
+				hybrid
+					? { ...requestContext, tools: [...(requestContext.tools ?? []), ...(requestContext.inactiveTools ?? [])] }
+					: requestContext,
+			);
+			const decodeToolNames = toolCallNameDecoder(
+				hybrid ? name => hybrid.decode(toolNames.decode(name)) : toolNames.decode,
+			);
+			const encodeToolName = hybrid ? (name: string) => toolNames.encode(hybrid.encode(name)) : toolNames.encode;
 			const forwarded: ForwardedOptions = { apiKey: key.token, headers: {} };
 			const passed: Record<string, unknown> = forwarded;
 			for (const name of FORWARDED_OPTION_NAMES) {
@@ -924,6 +947,13 @@ export function streamFactoryDroid(
 			if (options?.headers) {
 				for (const name in options.headers) setHeader(forwarded.headers, name, options.headers[name]);
 			}
+			const encodedContext = encodeContextToolNames(
+				{
+					...requestContext,
+					systemPrompt: [DROID_SYSTEM_PREFIX, ...systemPrompt.map(withoutOmpIdentity).filter(Boolean)],
+				},
+				toolNames.encode,
+			);
 			const attempt: Attempt = {
 				model: scope.model,
 				route,
@@ -932,14 +962,13 @@ export function streamFactoryDroid(
 				roster,
 				...selectEffort(scope.model, registry, options),
 				sessionUuid,
-				context: encodeContextToolNames(
-					{
-						...context,
-						systemPrompt: [DROID_SYSTEM_PREFIX, ...systemPrompt.map(withoutOmpIdentity).filter(Boolean)],
-					},
-					toolNames.encode,
-				),
-				options: options && { ...options, toolChoice: encodeToolChoice(options.toolChoice, toolNames.encode) },
+				context: hybrid
+					? {
+							...encodedContext,
+							inactiveTools: encodedContext.inactiveTools?.map(tool => ({ ...tool, name: toolNames.encode(tool.name) })),
+						}
+					: encodedContext,
+				options: options && { ...options, toolChoice: encodeToolChoice(options.toolChoice, encodeToolName) },
 				forwarded,
 			};
 
@@ -965,15 +994,22 @@ export function streamFactoryDroid(
 					}
 				}
 				if (event.type === "error") {
+					await hybrid?.cancel();
 					const regionMessage = asRegionUnavailableError(model, event.error.errorMessage);
 					if (regionMessage != null) {
 						stream.push({ ...event, error: { ...event.error, errorMessage: regionMessage } });
 						continue;
 					}
 				}
+				// A complete call reaches omp only once the workspace server forwarded it.
+				if (hybrid && event.type === "toolcall_end") await hybrid.dispatch(event.toolCall);
+				if (hybrid && event.type === "done") {
+					for (const block of event.message.content) if (block.type === "toolCall") await hybrid.dispatch(block);
+				}
 				stream.push(event);
 			}
 		} catch (error) {
+			await workspace?.cancel();
 			const message = createProviderErrorMessage(model, error);
 			const regionMessage = asRegionUnavailableError(model, message.errorMessage);
 			if (regionMessage != null) message.errorMessage = regionMessage;

@@ -1,4 +1,4 @@
-import type { Context } from "@oh-my-pi/pi-ai/types";
+import type { Context, Tool } from "@oh-my-pi/pi-ai/types";
 
 /**
  * The CLI sanitizes tool names to `[a-zA-Z0-9_-]`; a name longer than
@@ -43,6 +43,20 @@ const DROID_TOOL_SOURCES = new Map([...DROID_TOOL_NAMES].map(([name, droid]) => 
 const BLOCKED_TOOL_NAMES = new Set(["Bash", "Write", "Shell"]);
 /** Prefix the policy lets through; escapes blocked names and would-be collisions. */
 const ESCAPE_PREFIX = "omp_";
+
+/** Whether `OMP_FACTORY_TOOL_NAMES=droid-mcp` asks for the workspace MCP server. */
+export function usesWorkspaceTools(): boolean {
+	return process.env.OMP_FACTORY_TOOL_NAMES === "droid-mcp";
+}
+
+/**
+ * Whether `tool` is an omp tool with a Droid tool of the same role, which
+ * keeps its native declaration under `droid-mcp`. Names that only collide
+ * with Droid's (`Read`, `Bash`, ...) are not.
+ */
+export function hasDroidEquivalent(tool: Tool): boolean {
+	return DROID_TOOL_NAMES.has(tool.name);
+}
 
 export interface FactoryDroidToolNameCodec {
 	/** Caller tool name -> the name Factory sees. */

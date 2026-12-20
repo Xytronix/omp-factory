@@ -1,5 +1,5 @@
-import { describe, expect, it } from "bun:test";
-import type { Context } from "@oh-my-pi/pi-ai/types";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
+import type { Context, ProviderSessionState } from "@oh-my-pi/pi-ai/types";
 import { FACTORY_DROID_CLIENT_VERSION } from "../src/wire";
 import {
 	anthropicText,
@@ -173,5 +173,91 @@ describe("regional context window", () => {
 		});
 		expect(message.errorMessage).toContain("200000-token context window in eu");
 		expect(captured).toHaveLength(0);
+	});
+});
+
+describe("OMP_FACTORY_TOOL_NAMES=droid-mcp", () => {
+	const mixed = [
+		...(tools ?? []),
+		{ name: "ast_grep", description: "Search syntax", parameters: { type: "object", properties: { pattern: { type: "string" } } } },
+		{ name: "mcp__github__search", description: "Search GitHub", parameters: { type: "object", properties: { q: { type: "string" } } } },
+	] as Context["tools"];
+	const declaredNames = (request: CapturedRequest) => (request.body.tools as Array<{ name: string }>).map(tool => tool.name);
+	let states: Map<string, ProviderSessionState>[] = [];
+	const sessionState = () => {
+		const state = new Map<string, ProviderSessionState>();
+		states.push(state);
+		return state;
+	};
+
+	beforeEach(() => {
+		process.env.OMP_FACTORY_TOOL_NAMES = "droid-mcp";
+	});
+	afterEach(() => {
+		delete process.env.OMP_FACTORY_TOOL_NAMES;
+		for (const state of states) for (const entry of state.values()) entry.close();
+		states = [];
+	});
+
+	it("keeps Droid names and MCP tools, offers the rest through workspace, and returns calls under omp's names", async () => {
+		const context: Context = { ...hello, tools: mixed };
+		const before = structuredClone(context);
+		const captured: CapturedRequest[] = [];
+		const message = await run(
+			factoryModel("claude-haiku-4-5-20251001"),
+			context,
+			factoryFetch(captured, anthropicToolCall("workspace___ast_grep", { pattern: "foo($A)" })),
+			{ providerSessionState: sessionState(), sessionId: "session-mixed" },
+		);
+		expect(message.errorMessage).toBeUndefined();
+		expect(declaredNames(captured[0]).sort()).toEqual(["Execute", "Read", "mcp__github__search", "workspace___ast_grep"]);
+		const call = message.content.find(block => block.type === "toolCall");
+		expect(call).toMatchObject({ type: "toolCall", id: "toolu_1", name: "ast_grep", arguments: { pattern: "foo($A)" } });
+		expect(context).toEqual(before);
+	});
+
+	it("names forced choices by their encoded names", async () => {
+		const captured: CapturedRequest[] = [];
+		const state = sessionState();
+		for (const [choice, sent] of [
+			["ast_grep", "workspace___ast_grep"],
+			["read", "Read"],
+		]) {
+			await run(factoryModel("claude-haiku-4-5-20251001"), { ...hello, tools: mixed }, factoryFetch(captured, anthropicText("ok")), {
+				providerSessionState: state,
+				sessionId: "session-choice",
+				toolChoice: { type: "tool", name: choice },
+			});
+			expect(captured.at(-1)?.body.tool_choice).toMatchObject({ type: "tool", name: sent });
+		}
+	});
+
+	it("replays workspace calls and results under their projected names with ids and arguments intact", async () => {
+		const state = sessionState();
+		const first: CapturedRequest[] = [];
+		const turn = await run(
+			factoryModel("claude-haiku-4-5-20251001"),
+			{ ...hello, tools: mixed },
+			factoryFetch(first, anthropicToolCall("workspace___ast_grep", { pattern: "x" })),
+			{ providerSessionState: state, sessionId: "session-replay" },
+		);
+		const context: Context = {
+			tools: mixed,
+			messages: [
+				...hello.messages,
+				turn,
+				{ role: "toolResult", toolCallId: "toolu_1", toolName: "ast_grep", content: [{ type: "text", text: "a.ts" }], isError: false, timestamp: 2 },
+			],
+		} as unknown as Context;
+		const captured: CapturedRequest[] = [];
+		const message = await run(factoryModel("claude-haiku-4-5-20251001"), context, factoryFetch(captured, anthropicText("done")), {
+			providerSessionState: state,
+			sessionId: "session-replay",
+		});
+		expect(message.errorMessage).toBeUndefined();
+		const body = JSON.stringify(captured[0].body);
+		expect(body).toContain('{"type":"tool_use","id":"toolu_1","name":"workspace___ast_grep","input":{"pattern":"x"}');
+		expect(body).toContain('"tool_use_id":"toolu_1"');
+		expect(body).not.toContain('"name":"ast_grep"');
 	});
 });

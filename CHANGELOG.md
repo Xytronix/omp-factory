@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7
+
+- New opt-in `OMP_FACTORY_TOOL_NAMES=droid-mcp`: omp tools with a Droid counterpart go out under Droid's names as before, and every other tool goes out as `workspace___<name>`, a tool of a local `workspace` MCP server the extension runs inside omp. Calls still run in omp with its approvals, cancellation and session history, and MCP tools omp already has keep their names. omp's prompts keep naming tools the omp way in this mode.
+- Unset, tools are named as before.
+
 ## 0.1.6
 
 - Requests now match the current droid CLI release, 1.38.0: they report client version 1.38.0, and every route sends the headers droid sends there, with the same names and capitalisation and nothing else. The Anthropic and OpenAI routes no longer carry the extra headers omp adds for other providers, or the user metadata omp passes along.
