@@ -13,7 +13,7 @@
  */
 import * as AIError from "@oh-my-pi/pi-ai/error";
 import type { GeneratedImage, ImageGenerationOptions, ImageGenerationRequest, ImageGenerationResult } from "@oh-my-pi/pi-ai/images";
-import { googleStreamChunkError } from "@oh-my-pi/pi-ai/providers/google-shared";
+import { googleStreamChunkError } from "./compat/google-shared";
 import type { GenerateContentResponse } from "@oh-my-pi/pi-ai/providers/google-types";
 import type { Api, Model, Usage } from "@oh-my-pi/pi-ai/types";
 import { calculateCost } from "@oh-my-pi/pi-catalog/models";
