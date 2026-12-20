@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+- Every Factory request now presents the same client identity: account discovery, usage and the login identity checks send the `factory-cli` user agent and client headers that chat and image requests already sent.
+- Several omp processes no longer lose each other's account records. Recording one account's region and organization updates only that account in `accounts.json`, so another account's record, or the inference region and WorkOS organization of the same account, is kept.
+- When omp switches to another stored Factory account inside a session, requests carry a session id, prompt cache key and safety identifier of their own instead of the previous account's. One account keeps the same values for the whole session, so its prompt cache still hits.
+- An image prompt Factory's usage policy refuses fails once instead of being retried with a refreshed token and on every other stored account.
+
 ## 0.1.4
 
 - The provider loads again on omp 19.8.4 and newer. Those versions stopped exporting several helpers the extension used, so it refused to register; it now carries its own copies.

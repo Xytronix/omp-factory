@@ -16,7 +16,8 @@
  * - Identity headers: `factory-cli/<version>` user agent, `X-Client-Version`,
  *   `X-Factory-Client: cli`, `X-Factory-Request-Surface: cli_tui`,
  *   `X-Factory-Org-Id`, and v4-shaped `x-session-id` /
- *   `x-assistant-message-id` used for usage attribution. No SDK telemetry
+ *   `x-assistant-message-id` used for usage attribution; the session id is
+ *   derived per omp session and account. No SDK telemetry
  *   (`X-Stainless-*`), `x-api-key` or Claude Code app headers.
  * - System identity: one Droid identity sentence precedes the caller's system
  *   prompt. The caller's prompt is unchanged except for omp's own identity
@@ -66,11 +67,11 @@ import {
 	resolveFactoryDroidRotation,
 } from "../registry/registry";
 import {
-	FACTORY_DROID_CLIENT_VERSION,
 	type FactoryDroidWire,
 	factoryDroidClientHeaders,
 	factoryDroidOrgIdFromToken,
 	factoryDroidWireBaseUrl,
+	jwtClaims,
 	resolveFactoryDroidInferenceRegion,
 } from "../wire";
 import { streamFactoryDroidGemini } from "./gemini";
@@ -256,6 +257,20 @@ function selectEffort(
 }
 
 /**
+ * The proxy expects v4-shaped ids; the omp session id is a UUIDv7-style
+ * timestamp id. It maps through a deterministic v4 shape seeded by the session
+ * and the account serving it (WorkOS user and Factory organization): stable
+ * across one account's turns, so its prompt cache keeps hitting, and distinct
+ * when the host rotates to another stored account, so two accounts never share
+ * a session id, prompt cache key or safety identifier.
+ */
+export function factoryDroidSessionUuid(sessionId: string, key: FactoryDroidKey, orgId: string | undefined): string {
+	const sub = jwtClaims(key.token)?.sub;
+	const account = typeof sub === "string" && sub ? sub : key.token;
+	return deterministicUuid(`${sessionId}\n${account}\n${orgId ?? ""}`);
+}
+
+/**
  * Identity headers every wire sends, plus the wire-specific extras observed
  * on the CLI's own traffic:
  * - every inference call declares how its upstream was chosen
@@ -275,7 +290,6 @@ function buildIdentityHeaders(input: {
 	openaiPlatformHeader?: string;
 }): Record<string, string> {
 	const headers: Record<string, string> = {
-		"User-Agent": `factory-cli/${FACTORY_DROID_CLIENT_VERSION}`,
 		...factoryDroidClientHeaders(input.orgId),
 		"x-api-provider": input.upstream,
 		"x-provider-routing-source": input.routingSource,
@@ -792,7 +806,7 @@ export async function factoryDroidImageRoute(
 				: scope.configured
 					? "configured_order"
 					: "registry_default",
-			sessionUuid: sessionId ? deterministicUuid(sessionId) : requestId,
+			sessionUuid: sessionId ? factoryDroidSessionUuid(sessionId, key, scope.orgId) : requestId,
 			requestId,
 			orgId: scope.orgId,
 			wire,
@@ -826,11 +840,8 @@ export function streamFactoryDroid(
 			const wire = registry?.policy.wire ?? "openai-completions";
 			const roster = await accountRoster(key, options?.fetch);
 			const scope = scopeToAccount(model, registry, wire, key, roster);
-			// The proxy expects v4-shaped ids; the omp session id is a UUIDv7-style
-			// timestamp id, so it maps through a deterministic v4 shape that stays
-			// stable per session.
 			const requestId = crypto.randomUUID();
-			const sessionUuid = options?.sessionId ? deterministicUuid(options.sessionId) : requestId;
+			const sessionUuid = options?.sessionId ? factoryDroidSessionUuid(options.sessionId, key, scope.orgId) : requestId;
 			const systemPrompt = context.systemPrompt ?? [];
 			const route = resolveRoute(model, registry, scope, wire);
 			// Factory's usage policy rejects some caller tool names; every wire

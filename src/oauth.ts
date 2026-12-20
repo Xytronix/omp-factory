@@ -10,7 +10,12 @@ import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { isRecord } from "@oh-my-pi/pi-utils";
 import { PROVIDER_ID } from "./constants";
 import { type FactoryDroidCredentials, rememberAccountScope, withAccountScope } from "./credentials";
-import { factoryDroidApiBaseUrl, jwtClaims, resolveFactoryDroidInferenceRegion } from "./wire";
+import {
+	factoryDroidApiBaseUrl,
+	factoryDroidClientHeaders,
+	jwtClaims,
+	resolveFactoryDroidInferenceRegion,
+} from "./wire";
 
 /** Factory's public WorkOS client; its access token authorizes the Factory LLM proxy. */
 export const WORKOS_CLIENT_ID = "client_01HNM792M5G5G1A2THWPXKFMXB";
@@ -118,7 +123,11 @@ async function lookupWorkOSOrganization(
 ): Promise<string | undefined> {
 	try {
 		const response = await context.fetch(`${factoryDroidApiBaseUrl(region)}/api/cli/org`, {
-			headers: { Authorization: `Bearer ${credentials.access}`, Accept: "application/json" },
+			headers: {
+				Authorization: `Bearer ${credentials.access}`,
+				Accept: "application/json",
+				...factoryDroidClientHeaders(credentials.orgId),
+			},
 			signal: boundedSignal(context.signal, FACTORY_TIMEOUT_MS),
 		});
 		if (!response.ok) return undefined;
@@ -153,7 +162,7 @@ async function readWhoami(
 			headers: {
 				Authorization: `Bearer ${identity.access}`,
 				Accept: "application/json",
-				...(identity.orgId ? { "X-Factory-Org-Id": identity.orgId } : {}),
+				...factoryDroidClientHeaders(identity.orgId),
 				// droid sends it on every whoami; Factory adds newer identity fields only for it.
 				"X-Factory-Whoami-Extended": "true",
 			},

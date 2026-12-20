@@ -45,6 +45,7 @@ export const HOST_REQUIREMENTS: readonly HostRequirement[] = [
 		[
 			"ConfigurationError",
 			"GoogleApiError",
+			"isAuthRetryableError",
 			"isUsageLimitStatus",
 			"summarizeHtmlErrorBody",
 			"LoginCancelledError",

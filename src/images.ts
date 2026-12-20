@@ -55,13 +55,30 @@ function errorMessage(rawText: string): string {
 	return rawText;
 }
 
+/** Code Factory's usage policy check answers with: a 403 about the request, not the credential. */
+const CONTENT_POLICY_REJECTED = "content_policy_rejected";
+
 async function rejectUnlessOk(model: Model<Api>, response: Response): Promise<void> {
 	if (response.ok) return;
+	const text = await response.text();
 	throw new AIError.ProviderHttpError(
-		`${model.provider}/${model.id} image request failed (${response.status}): ${errorMessage(await response.text())}`,
+		`${model.provider}/${model.id} image request failed (${response.status}): ${errorMessage(text)}`,
 		response.status,
-		{ headers: response.headers },
+		{
+			headers: response.headers,
+			...(response.status === 403 && text.includes(CONTENT_POLICY_REJECTED) && { code: CONTENT_POLICY_REJECTED }),
+		},
 	);
+}
+
+/**
+ * The host's credential-retry classifier minus Factory's policy refusal. The
+ * refusal judges the prompt, so a refreshed token or another stored account
+ * gets the same 403; the request fails once instead of replaying per account.
+ */
+export function isFactoryDroidImageAuthError(error: unknown): boolean {
+	if (error instanceof AIError.ProviderHttpError && error.code === CONTENT_POLICY_REJECTED) return false;
+	return AIError.isAuthRetryableError(error);
 }
 
 /** Reject references the proxy would refuse, before any bytes leave. */
@@ -254,7 +271,7 @@ export async function generateFactoryDroidImage(
 			}
 			return openAIImageResult(parsed, fetchImpl, options.signal);
 		},
-		{ signal: options.signal },
+		{ signal: options.signal, isAuthError: isFactoryDroidImageAuthError },
 	);
 	if (result.images.length > 0) {
 		const { blockReason: _blockReason, ...images } = result;

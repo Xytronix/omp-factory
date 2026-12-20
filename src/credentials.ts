@@ -43,22 +43,84 @@ function accountsFile(): string {
 	return path.join(process.env.OMP_FACTORY_STATE_DIR || path.join(getAgentDir(), "omp-factory"), "accounts.json");
 }
 
-let accounts: Map<string, AccountRecord> | undefined;
+/** Lock retries before a write is skipped; a held lock is released within milliseconds. */
+const LOCK_ATTEMPTS = 200;
+const LOCK_RETRY_MS = 10;
+/** A lock older than this was left by a process that died while holding it. */
+const STALE_LOCK_MS = 10_000;
 
-function loadAccounts(): Map<string, AccountRecord> {
-	if (accounts) return accounts;
-	accounts = new Map();
+/** The records last read, with the file and modification time they came from. */
+let cache: { file: string; mtimeMs: number | undefined; records: Map<string, AccountRecord> } | undefined;
+
+function modifiedAt(file: string): number | undefined {
 	try {
-		const parsed: unknown = JSON.parse(fs.readFileSync(accountsFile(), "utf8"));
+		return fs.statSync(file).mtimeMs;
+	} catch {
+		return undefined;
+	}
+}
+
+function readAccountsFile(file: string): Map<string, AccountRecord> {
+	const records = new Map<string, AccountRecord>();
+	try {
+		const parsed: unknown = JSON.parse(fs.readFileSync(file, "utf8"));
 		if (parsed && typeof parsed === "object") {
 			for (const [key, value] of Object.entries(parsed)) {
-				if (value && typeof value === "object") accounts.set(key, value as AccountRecord);
+				if (value && typeof value === "object") records.set(key, value as AccountRecord);
 			}
 		}
 	} catch {
 		// No record yet, or an unreadable one: the stored credential fields apply.
 	}
-	return accounts;
+	return records;
+}
+
+/** Recorded scopes; read again once another process rewrote the file. */
+function loadAccounts(): Map<string, AccountRecord> {
+	const file = accountsFile();
+	const mtimeMs = modifiedAt(file);
+	if (cache?.file === file && cache.mtimeMs === mtimeMs) return cache.records;
+	cache = { file, mtimeMs, records: readAccountsFile(file) };
+	return cache.records;
+}
+
+/** Run `update` holding `<file>.lock`; undefined when another holder kept it past every retry. */
+function withAccountsLock<T>(file: string, update: () => T): T | undefined {
+	const lock = `${file}.lock`;
+	for (let attempt = 0; attempt < LOCK_ATTEMPTS; attempt++) {
+		let fd: number;
+		try {
+			fd = fs.openSync(lock, "wx", 0o600);
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+			const lockedAt = modifiedAt(lock);
+			if (lockedAt !== undefined && Date.now() - lockedAt > STALE_LOCK_MS) {
+				fs.rmSync(lock, { force: true });
+				continue;
+			}
+			Bun.sleepSync(LOCK_RETRY_MS);
+			continue;
+		}
+		try {
+			return update();
+		} finally {
+			fs.closeSync(fd);
+			fs.rmSync(lock, { force: true });
+		}
+	}
+	return undefined;
+}
+
+/** Replace `file` in one step, so a concurrent reader sees the old or the new records, never a partial write. */
+function writeAccountsFile(file: string, records: Map<string, AccountRecord>): void {
+	const temp = `${file}.${process.pid}.${crypto.randomUUID()}.tmp`;
+	try {
+		fs.writeFileSync(temp, `${JSON.stringify(Object.fromEntries(records), null, "\t")}\n`, { mode: 0o600 });
+		fs.renameSync(temp, file);
+	} catch (error) {
+		fs.rmSync(temp, { force: true });
+		throw error;
+	}
 }
 
 /** The WorkOS user a credential belongs to; refreshes rotate tokens but keep it. */
@@ -67,33 +129,54 @@ function accountKey(credentials: Pick<OAuthCredentials, "accountId" | "email">):
 }
 
 /**
+ * `update` over the recorded fields it leaves unset. A credential carrying
+ * only the stock fields keeps the recorded inference region and WorkOS
+ * organization; another Factory organization starts a fresh record.
+ */
+function mergeRecord(previous: AccountRecord | undefined, update: AccountRecord): AccountRecord {
+	if (!previous || (previous.orgId && update.orgId && previous.orgId !== update.orgId)) return update;
+	return { ...previous, ...update };
+}
+
+function sameRecord(a: AccountRecord | undefined, b: AccountRecord): boolean {
+	return (
+		a?.orgId === b.orgId &&
+		a?.region === b.region &&
+		a?.inferenceRegion === b.inferenceRegion &&
+		a?.activeOrganizationId === b.activeOrganizationId
+	);
+}
+
+/**
  * Record the scope a login or refresh resolved, so the next request and
- * refresh see it even when the host stored only the stock fields.
+ * refresh see it even when the host stored only the stock fields. Several omp
+ * processes share the file: the write re-reads it under a lock and changes
+ * only this account's record.
  */
 export function rememberAccountScope(credentials: FactoryDroidCredentials): void {
 	const key = accountKey(credentials);
 	if (!key) return;
-	const records = loadAccounts();
-	const record: AccountRecord = {
+	const update: AccountRecord = {
 		...(credentials.orgId && { orgId: credentials.orgId }),
 		...(credentials.region && { region: credentials.region }),
 		...(credentials.inferenceRegion && { inferenceRegion: credentials.inferenceRegion }),
 		...(credentials.activeOrganizationId && { activeOrganizationId: credentials.activeOrganizationId }),
 	};
-	const previous = records.get(key);
-	if (
-		previous?.orgId === record.orgId &&
-		previous?.region === record.region &&
-		previous?.inferenceRegion === record.inferenceRegion &&
-		previous?.activeOrganizationId === record.activeOrganizationId
-	) {
-		return;
-	}
-	records.set(key, record);
+	const known = loadAccounts().get(key);
+	if (sameRecord(known, mergeRecord(known, update))) return;
 	try {
 		const file = accountsFile();
 		fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
-		fs.writeFileSync(file, `${JSON.stringify(Object.fromEntries(records), null, "\t")}\n`, { mode: 0o600 });
+		withAccountsLock(file, () => {
+			const records = readAccountsFile(file);
+			const previous = records.get(key);
+			const merged = mergeRecord(previous, update);
+			if (!sameRecord(previous, merged)) {
+				records.set(key, merged);
+				writeAccountsFile(file, records);
+			}
+			cache = { file, mtimeMs: modifiedAt(file), records };
+		});
 	} catch {
 		// Best effort: the scope is resolved again on the next refresh.
 	}

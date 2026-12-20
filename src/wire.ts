@@ -61,14 +61,16 @@ export function factoryDroidWireBaseUrl(wire: FactoryDroidWire, region: string |
 }
 
 /**
- * Client identity headers shared by discovery, usage and inference requests.
- * Callers add their own auth, `Accept`, routing and SDK headers.
+ * Client identity headers every Factory request carries: inference, images,
+ * discovery, usage and the login identity checks. Callers add their own auth,
+ * `Accept`, routing and SDK headers.
  *
  * `X-Factory-Request-Surface: cli_tui` is the usage-attribution surface the
  * droid CLI's interactive terminal UI sends; `droid exec` sends `cli_exec`.
  */
 export function factoryDroidClientHeaders(orgId: string | undefined): Record<string, string> {
 	return {
+		"User-Agent": `factory-cli/${FACTORY_DROID_CLIENT_VERSION}`,
 		"X-Client-Version": FACTORY_DROID_CLIENT_VERSION,
 		"X-Factory-Client": "cli",
 		"X-Factory-Request-Surface": "cli_tui",
