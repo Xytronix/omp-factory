@@ -17,6 +17,11 @@ import { SOURCE_ONLY_MODULES } from "../src/host-root";
 const fixture = path.join(import.meta.dir, "fixtures", `omp-${TESTED_OMP_VERSION}-bundled-modules.txt`);
 const bundled = new Set(fs.readFileSync(fixture, "utf8").split("\n").filter(Boolean));
 const sourceOnly = new Set<string>(SOURCE_ONLY_MODULES);
+/**
+ * Loaded only on hosts that ship a built-in `factory-droid` provider, whose
+ * binaries serve its modules; hosts without one never import this file.
+ */
+const BUILT_IN_ONLY_FILE = "host-builtin.ts";
 
 /** Every runtime `@oh-my-pi/*` import in the extension source; type-only imports are erased. */
 function hostImports(): Map<string, string[]> {
@@ -37,7 +42,12 @@ describe("host modules", () => {
 	it(`imports only modules the compiled omp ${TESTED_OMP_VERSION} binary serves`, () => {
 		const imports = hostImports();
 		expect(imports.size).toBeGreaterThan(0);
-		const unserved = [...imports].filter(([specifier]) => !bundled.has(specifier) && !sourceOnly.has(specifier));
+		const unserved = [...imports].filter(
+			([specifier, files]) =>
+				!bundled.has(specifier) &&
+				!sourceOnly.has(specifier) &&
+				!files.every(file => file === BUILT_IN_ONLY_FILE),
+		);
 		expect(unserved).toEqual([]);
 	});
 

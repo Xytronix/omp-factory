@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- The provider loads again on omp 19.8.4 and newer. Those versions stopped exporting several helpers the extension used, so it refused to register; it now carries its own copies.
+
 ## 0.1.3
 
 - Each model carries its Standard Credits rate, with Factory's dated rate changes, as its plan rate; omp versions that read a model's plan rate show it beside the price in the model picker (`2×`). Older omp versions ignore it.
