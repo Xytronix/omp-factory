@@ -16,6 +16,21 @@ describe("registry", () => {
 });
 
 describe("plan rate", () => {
+	it.each([
+		["claude-opus-5-6", 1.6],
+		["claude-sonnet-5-6", 0.8],
+	] as const)("%s uses its own org policy and mandatory reasoning", async (id, rate) => {
+		expect(SEED_MODELS.filter(model => model.id === id)).toMatchObject([{
+			planRate: { rate },
+			thinking: { requiresEffort: true, defaultLevel: "medium", efforts: ["low", "medium", "high", "xhigh", "max"] },
+		}]);
+		const roster = await fetchAccountRoster(
+			key(),
+			factoryFetch([], [], { settings: { settings: { modelPolicy: { blockedModelIds: [id] } } } }),
+		);
+		expect(roster?.routes.has(id)).toBe(false);
+	});
+
 	it("shows the Standard Credits rate and its dated changes as the plan rate", () => {
 		expect(toModelConfig(registryModel("gpt-5.6-sol")!)).toMatchObject({
 			planRate: {

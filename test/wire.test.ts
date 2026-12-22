@@ -22,6 +22,14 @@ const tools: Context["tools"] = [
 ] as Context["tools"];
 
 describe("wire selection", () => {
+	it.each(["claude-opus-5-6", "claude-sonnet-5-6"])("%s sends its own id and default effort", async id => {
+		const captured: CapturedRequest[] = [];
+		const message = await run(factoryModel(id), hello, factoryFetch(captured, anthropicText("ok", id)));
+		expect(message.errorMessage).toBeUndefined();
+		expect(captured[0].url).toBe("https://api.factory.ai/api/llm/a/v1/messages");
+		expect(captured[0].body).toMatchObject({ model: id, output_config: { effort: "medium" } });
+	});
+
 	it.each([
 		["claude-haiku-4-5-20251001", "https://api.factory.ai/api/llm/a/v1/messages", "anthropic", "registry_default", anthropicText("ok", "claude-haiku-4-5-20251001")],
 		["gpt-6-luna-fast", "https://api.factory.ai/api/llm/o/v1/responses", "openai", "registry_default", responsesChunks("ok")],

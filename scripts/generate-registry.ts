@@ -132,6 +132,32 @@ const models = factoryDroidRegistry().map(entry => {
 	});
 });
 
+// https://docs.factory.com/models: both 5.6 models require effort (medium
+// by default), like Opus 5.5. Keep each family's prices and route order.
+const opus = models.find(model => model.id === "claude-opus-5-5");
+if (!opus) throw new Error("Missing Claude adaptive reasoning profile");
+for (const family of ["opus", "sonnet"]) {
+	const id = `claude-${family}-5-6`;
+	if (models.some(model => model.id === id)) continue;
+	const index = models.findIndex(model => model.id === `claude-${family}-5-5`);
+	if (index < 0) throw new Error(`Missing Claude ${family} profile`);
+	const base = models[index];
+	const routes: Record<string, unknown> = {};
+	for (const upstream of base.policy.rotation) {
+		// The older model's refusal fallback is not a 5.6 route.
+		const { fallbacks: _, ...route } = opus.routes[upstream] as Record<string, unknown>;
+		routes[upstream] = route;
+	}
+	models.splice(index, 0, {
+		...base,
+		id,
+		name: base.name.replace("5.5", "5.6"),
+		thinking: opus.thinking,
+		policy: { ...base.policy, entitlement: { requiresExplicitOptIn: false } },
+		routes,
+	});
+}
+
 const registry = {
 	clientVersion: release.version,
 	requests: requests.table,
