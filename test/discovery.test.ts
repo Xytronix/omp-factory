@@ -19,6 +19,9 @@ describe("plan rate", () => {
 	it.each([
 		["claude-opus-5-6", 1.6, "claude_opus_5_6"],
 		["claude-sonnet-5-6", 0.8, "claude_sonnet_5_6"],
+		["gpt-6.3-astra", 3.2, "gpt_6_3_astra"],
+		["gpt-6.2-sol-ultrafast", 2.4, "gpt_6_2_sol_ultrafast"],
+		["ergo-1.0", 0.4, "amazon_ergo_1_0"],
 	] as const)("%s needs its own flag, org policy and mandatory reasoning", async (id, rate, flag) => {
 		expect(toModelConfig(registryModel(id)!)).toMatchObject({
 			planRate: { rate },

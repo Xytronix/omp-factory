@@ -89,17 +89,22 @@ function asProviderPayload(payload: GeminiNativeContentPayload): AssistantMessag
 /** Factory's Gemini endpoint speaks native generateContent SSE at `/api/llm/g/v1/generate`. */
 
 /**
- * OMP effort → Gemini thinkingLevel (low/minimal→LOW, medium→MEDIUM when
- * supported, xhigh→the Gemini API's lowercase `xhigh`, else HIGH). `xhigh`
- * arrives only for ladders that expose it.
+ * OMP effort → Gemini thinkingLevel (low→LOW, minimal and medium→MINIMAL and
+ * MEDIUM when the model takes the full level set, else LOW and HIGH, xhigh→the
+ * Gemini API's lowercase `xhigh`, else HIGH). `minimal` and `xhigh` arrive only
+ * for ladders that expose them.
  */
-function geminiThinkingLevel(effort: Effort | undefined, supportsMedium: boolean): "LOW" | "MEDIUM" | "HIGH" | "xhigh" {
+function geminiThinkingLevel(
+	effort: Effort | undefined,
+	fullLevels: boolean,
+): "MINIMAL" | "LOW" | "MEDIUM" | "HIGH" | "xhigh" {
 	switch (effort) {
-		case "low":
 		case "minimal":
+			return fullLevels ? "MINIMAL" : "LOW";
+		case "low":
 			return "LOW";
 		case "medium":
-			return supportsMedium ? "MEDIUM" : "HIGH";
+			return fullLevels ? "MEDIUM" : "HIGH";
 		case "xhigh":
 			return "xhigh";
 		default:

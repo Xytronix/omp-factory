@@ -2,7 +2,14 @@
 
 ## Unreleased
 
-- Claude Opus 5.6 (1.6×) and Claude Sonnet 5.6 (0.8×) are available on accounts Factory has enabled them for.
+- These models are available on accounts Factory has enabled them for:
+  - Claude Opus 5.6 (1.6×) and Claude Sonnet 5.6 (0.8×).
+  - GPT-6.3 Astra (3.2×) and its Fast Mode (6.4×).
+  - GPT-6.2 Astra (3.2×), its Fast Mode (6.4×) and Ultra Fast (9.6×).
+  - GPT-6.2 Sol (0.8×), its Fast Mode (1.6×) and Ultra Fast (2.4×).
+  - Gemini Helium (0.6×) and Ergo 1.0 (0.4×).
+  - From Droid Core: GLM-5.4 (0.56×), Mistral 5 Flash (0.084×), Mistral 5 Nano (0.042×) and MiniMax M3.1 Flash (0.06×).
+- DeepSeek V4.1 Flash 1214 shows its published rate of 0.1× instead of 0.12×.
 
 ## 0.1.8
 
