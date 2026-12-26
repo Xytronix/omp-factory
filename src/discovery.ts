@@ -38,20 +38,29 @@ interface FactoryModelPolicy {
 	isFastModelsAllowed?: boolean;
 }
 
-function canonicalPolicyId(id: string): string {
-	return FACTORY_DROID_REGISTRY.find(model => model.id === id || model.policy.policyAliases.includes(id))?.id ?? id;
+/**
+ * Models a policy entry applies to: the one it names and those listing it as
+ * an alias. As in the CLI, an image model follows an alias only while the
+ * policy does not name that model itself.
+ */
+function policyModelIds(id: string, named?: ReadonlySet<string>): string[] {
+	const ids = FACTORY_DROID_REGISTRY.filter(
+		model =>
+			model.id === id || (model.policy.policyAliases.includes(id) && !(model.policy.image && named?.has(model.id))),
+	).map(model => model.id);
+	return ids.length > 0 ? ids : [id];
 }
 
 function readModelPolicy(body: unknown): FactoryModelPolicy | null {
 	if (!isRecord(body) || !isRecord(body.settings)) return null;
 	const policy = body.settings.modelPolicy;
 	if (!isRecord(policy)) return null;
-	const ids = (key: "allowedModelIds" | "blockedModelIds" | "requireExplicitOptInModelIds"): string[] | undefined => {
+	const listed = (key: "allowedModelIds" | "blockedModelIds" | "requireExplicitOptInModelIds"): string[] | undefined => {
 		const value = policy[key];
-		return Array.isArray(value)
-			? [...new Set(value.filter((v): v is string => typeof v === "string").map(canonicalPolicyId))]
-			: undefined;
+		return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : undefined;
 	};
+	const named = new Set([...(listed("allowedModelIds") ?? []), ...(listed("blockedModelIds") ?? [])]);
+	const ids = (key: Parameters<typeof listed>[0]) => listed(key)?.flatMap(id => policyModelIds(id, named));
 	return {
 		allowAllFactoryModels:
 			typeof policy.allowAllFactoryModels === "boolean" ? policy.allowAllFactoryModels : undefined,
@@ -78,7 +87,9 @@ function readImageSettings(body: unknown): FactoryImageSettings | null {
 	return {
 		enabled: imageGenerationEnabled !== false,
 		...(Array.isArray(imageGenerationAllowedModelIds) && {
-			allowedModelIds: imageGenerationAllowedModelIds.filter((id): id is string => typeof id === "string"),
+			allowedModelIds: imageGenerationAllowedModelIds
+				.filter((id): id is string => typeof id === "string")
+				.flatMap(id => policyModelIds(id)),
 		}),
 	};
 }

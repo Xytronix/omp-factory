@@ -151,6 +151,10 @@
 			"responsesSafetyIdentifier": true,
 			"responsesToolChoiceAuto": true,
 			"responsesServiceTier": "priority"
+		},
+		{
+			"googleThinking": "level",
+			"googleOmitSampling": true
 		}
 	],
 	"compats": [
@@ -7003,7 +7007,7 @@
 					"peakWindows": []
 				}
 			},
-			"contextWindow": 1048576,
+			"contextWindow": 983040,
 			"maxTokens": 65536,
 			"thinking": {
 				"mode": "google-level",
@@ -7691,9 +7695,9 @@
 				"image"
 			],
 			"cost": {
-				"input": 0,
-				"output": 0,
-				"cacheRead": 0,
+				"input": 0.21,
+				"output": 0.6,
+				"cacheRead": 0.025,
 				"cacheWrite": 0
 			},
 			"contextWindow": 524288,
@@ -7747,9 +7751,9 @@
 				"image"
 			],
 			"cost": {
-				"input": 0,
-				"output": 0,
-				"cacheRead": 0,
+				"input": 0.105,
+				"output": 0.3,
+				"cacheRead": 0.0125,
 				"cacheWrite": 0
 			},
 			"contextWindow": 524288,
@@ -7978,9 +7982,9 @@
 				"image"
 			],
 			"cost": {
-				"input": 0,
-				"output": 0,
-				"cacheRead": 0,
+				"input": 1.4,
+				"output": 4.4,
+				"cacheRead": 0.18,
 				"cacheWrite": 0
 			},
 			"contextWindow": 908928,
@@ -8583,7 +8587,8 @@
 			"id": "muse-spark-1.2",
 			"name": "Muse Spark 1.2",
 			"input": [
-				"text"
+				"text",
+				"image"
 			],
 			"cost": {
 				"cacheRead": 0.15,
@@ -8641,10 +8646,10 @@
 				"text"
 			],
 			"cost": {
-				"input": 0,
-				"output": 0,
-				"cacheRead": 0,
-				"cacheWrite": 0
+				"input": 1,
+				"output": 3,
+				"cacheRead": 0.03,
+				"cacheWrite": 1.25
 			},
 			"contextWindow": 1015800,
 			"maxTokens": 32768,
@@ -9130,9 +9135,9 @@
 				"image"
 			],
 			"cost": {
-				"input": 0,
-				"output": 0,
-				"cacheRead": 0,
+				"input": 0.15,
+				"output": 0.6,
+				"cacheRead": 0.015,
 				"cacheWrite": 0
 			},
 			"contextWindow": 868928,
@@ -9766,6 +9771,98 @@
 					"request": 6,
 					"compat": 42,
 					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "gemini-nano-banana-3",
+			"name": "Gemini Nano Banana 3",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"high"
+				],
+				"requiresEffort": true
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"routingFamily": "google",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"google": {
+					"request": 28
+				}
+			}
+		},
+		{
+			"id": "gemini-nano-banana-2.1",
+			"name": "Gemini Nano Banana 2.1",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0,
+				"output": 0,
+				"cacheRead": 0,
+				"cacheWrite": 0
+			},
+			"contextWindow": null,
+			"maxTokens": null,
+			"thinking": {
+				"mode": "google-level",
+				"efforts": [
+					"low",
+					"high"
+				],
+				"requiresEffort": true
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "google-generate",
+				"rotation": [
+					"google"
+				],
+				"regionUpstreams": 6,
+				"euLimits": {},
+				"routingFamily": "google",
+				"policyAliases": [
+					"gemini-3-pro-image-preview"
+				],
+				"entitlement": {
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": true
+			},
+			"routes": {
+				"google": {
+					"request": 13
 				}
 			}
 		},

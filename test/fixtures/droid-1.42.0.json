@@ -472,6 +472,24 @@
 			"instruction": "You are Droid, an AI software engineering agent built by Factory. Produce a single image that faithfully matches the description in the user message, and respond with the generated image itself, not a text description of it. Follow the description literally: render any quoted text exactly as written and only once, in the typography it describes; use any aspect ratio, orientation, or format it names (for example a 9:16 vertical poster or a 21:9 wide shot); and keep diagrams, labels, and real-world details factually accurate. Treat exclusions such as \"no text\" or \"no watermark\" as hard constraints and leave those areas clean. Do not ask clarifying questions."
 		}
 	},
+	"geminiImageBodies": [
+		{
+			"model": "gemini-nano-banana-3",
+			"edit": false,
+			"generationConfig": { "responseModalities": ["TEXT", "IMAGE"] }
+		},
+		{
+			"model": "gemini-nano-banana-3",
+			"edit": true,
+			"generationConfig": { "responseModalities": ["TEXT", "IMAGE"] }
+		},
+		{
+			"model": "gemini-nano-banana-2.1",
+			"edit": true,
+			"generationConfig": { "temperature": 1, "topP": 0.95, "topK": 64, "responseModalities": ["TEXT", "IMAGE"] }
+		}
+	],
+	"geminiImageEditInstruction": "You are Droid, an AI software engineering agent built by Factory. Produce a single image that applies the description in the user message to the images that follow it, and respond with the edited image itself, not a text description of it. Treat those images as the subject to change and keep everything the description does not mention, including identity, pose, composition, camera angle, lighting, style, and any existing text. Unless the description asks for a different size or layout, keep the exact aspect ratio and framing of Image 1 and keep every unchanged element, including text, at the same position and size. The images are numbered in the order they follow the message, starting at Image 1; when the description gives an image a role (for example the pose, the style, or the background), use that image only for that role. Render any quoted text exactly as written and only once. Do not ask clarifying questions.",
 	"control": {
 		"whoami": {
 			"source": "cap-login.json",

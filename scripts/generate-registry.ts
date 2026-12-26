@@ -350,6 +350,8 @@ const added: AddedModel[] = [
 		maxTokens: 64000,
 		efforts: ["low", "high", "max"],
 		defaultLevel: "high",
+		// https://docs.mistral.ai/inference/pricing
+		cost: { input: 0.21, output: 0.6, cacheRead: 0.025, cacheWrite: 0 },
 		rates: { input: 0.084, output: 2.8571, cacheRead: 0.119 },
 		flag: "mistral_5_flash",
 		us: [],
@@ -363,6 +365,7 @@ const added: AddedModel[] = [
 		maxTokens: 64000,
 		efforts: ["low", "high", "max"],
 		defaultLevel: "high",
+		cost: { input: 0.105, output: 0.3, cacheRead: 0.0125, cacheWrite: 0 },
 		rates: { input: 0.042, output: 2.8571, cacheRead: 0.119 },
 		flag: "mistral_5_nano",
 		us: [],
@@ -377,6 +380,8 @@ const added: AddedModel[] = [
 		maxTokens: 131072,
 		efforts: ["low", "high", "max"],
 		defaultLevel: "max",
+		// https://www.baseten.co/pricing
+		cost: { input: 1.4, output: 4.4, cacheRead: 0.18, cacheWrite: 0 },
 		rates: { input: 0.56, output: 3.15 },
 		flag: "glm_5_4",
 		us: [],
@@ -390,6 +395,8 @@ const added: AddedModel[] = [
 		maxTokens: 131072,
 		efforts: FULL,
 		defaultLevel: "max",
+		// https://docs.fireworks.ai/serverless/pricing
+		cost: { input: 0.15, output: 0.6, cacheRead: 0.015, cacheWrite: 0 },
 		rates: { input: 0.06, output: 4, cacheRead: 0.1 },
 		flag: "minimax_m3_1_flash",
 		us: [],
@@ -405,6 +412,9 @@ const added: AddedModel[] = [
 		maxTokens: 32768,
 		efforts: FULL,
 		defaultLevel: "medium",
+		// Bedrock's global cross-region price, which Factory's rate follows:
+		// https://aws.amazon.com/products/ergo/pricing/
+		cost: { input: 1, output: 3, cacheRead: 0.03, cacheWrite: 1.25 },
 		rates: { input: 0.4, output: 3, cacheRead: 0.03 },
 		flag: "amazon_ergo_1_0",
 		us: ["bedrock_openai"],
@@ -452,6 +462,37 @@ for (const model of added) {
 		},
 		routes,
 	});
+}
+
+// droid 1.42.0's Gemini image models, sent like Gemini 3 Pro Image except that
+// Nano Banana 3 takes no sampling parameters. Factory publishes no credit rate
+// for them. 2.1 replaced Gemini 3 Pro Image, and policies naming the old id apply to it.
+const oldImage = models.findIndex(({ id }) => id === "gemini-3-pro-image-preview");
+if (oldImage < 0) throw new Error("Missing Gemini 3 Pro Image profile");
+const imageRoute = models[oldImage].routes.google as { request: number };
+const imageRow = (id: string, name: string, policyAliases: string[], request: number) => ({
+	...models[oldImage],
+	id,
+	name,
+	policy: { ...models[oldImage].policy, creditRates: undefined, policyAliases },
+	routes: { google: { ...imageRoute, request } },
+});
+models.splice(
+	oldImage,
+	0,
+	imageRow(
+		"gemini-nano-banana-3",
+		"Gemini Nano Banana 3",
+		[],
+		requests.ref({ ...(requests.table[imageRoute.request] as object), googleOmitSampling: true }) as number,
+	),
+	imageRow("gemini-nano-banana-2.1", "Gemini Nano Banana 2.1", ["gemini-3-pro-image-preview"], imageRoute.request),
+);
+
+// Facts the pinned catalog has wrong for droid 1.42.0.
+for (const model of models) {
+	if (model.id === "muse-spark-1.2") model.input = ["text", "image"];
+	if (model.id === "gemini-4-neon") model.contextWindow = 983040;
 }
 
 const registry = {

@@ -111,7 +111,7 @@ function validateReferences(model: Model<Api>, request: ImageGenerationRequest, 
 /** The CLI's Gemini image system instruction: identity, then the generate or edit directive. */
 function geminiImageInstruction(identity: string, edit: boolean): string {
 	const directive = edit
-		? "Produce a single image that applies the description in the user message to the images that follow it. Treat those images as the subject to change and keep everything the description does not mention."
+		? "Produce a single image that applies the description in the user message to the images that follow it, and respond with the edited image itself, not a text description of it. Treat those images as the subject to change and keep everything the description does not mention, including identity, pose, composition, camera angle, lighting, style, and any existing text. Unless the description asks for a different size or layout, keep the exact aspect ratio and framing of Image 1 and keep every unchanged element, including text, at the same position and size. The images are numbered in the order they follow the message, starting at Image 1; when the description gives an image a role (for example the pose, the style, or the background), use that image only for that role. Render any quoted text exactly as written and only once."
 		: 'Produce a single image that faithfully matches the description in the user message, and respond with the generated image itself, not a text description of it. Follow the description literally: render any quoted text exactly as written and only once, in the typography it describes; use any aspect ratio, orientation, or format it names (for example a 9:16 vertical poster or a 21:9 wide shot); and keep diagrams, labels, and real-world details factually accurate. Treat exclusions such as "no text" or "no watermark" as hard constraints and leave those areas clean.';
 	return `${identity} ${directive} Do not ask clarifying questions.`;
 }
@@ -207,12 +207,8 @@ export async function generateFactoryDroidImage(
 							},
 						],
 						systemInstruction: { parts: [{ text: geminiImageInstruction(route.identity, inputImages.length > 0) }] },
-						// droid 1.38.0 sends this sampling on its older Gemini image model
-						// (gemini-nano-banana-2.1); its newest one drops it.
 						generationConfig: {
-							temperature: 1,
-							topP: 0.95,
-							topK: 64,
+							...(route.omitSampling ? {} : { temperature: 1, topP: 0.95, topK: 64 }),
 							responseModalities: ["TEXT", "IMAGE"],
 							...(request.aspectRatio || request.imageSize
 								? { imageConfig: { aspectRatio: request.aspectRatio, imageSize: request.imageSize } }

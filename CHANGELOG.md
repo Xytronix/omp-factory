@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The image models Nano Banana 3 and Nano Banana 2.1 are available when your organization allows image generation. A policy that names Gemini 3 Pro Image also applies to Nano Banana 2.1, unless it names Nano Banana 2.1 itself.
+- Gemini image edits keep more of the original picture: the request now carries droid 1.42.0's full edit instructions.
+- GLM-5.4, Mistral 5 Flash, Mistral 5 Nano, MiniMax M3.1 Flash and Ergo 1.0 show their list price instead of $0.
+- Muse Spark 1.2 accepts images.
+- Gemini 4 Neon's context window is 983,040 tokens, as in droid, instead of 1,048,576.
+
 ## 0.1.9
 
 - These models are available on accounts Factory has enabled them for:

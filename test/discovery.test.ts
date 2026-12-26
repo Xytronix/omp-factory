@@ -123,4 +123,28 @@ describe("live roster", () => {
 			globalThis.fetch = original;
 		}
 	});
+
+	// droid 1.42.0's behaviour with an organization policy written before Nano Banana 2.1.
+	it.each([
+		["blocked old id", { modelPolicy: { blockedModelIds: ["gemini-3-pro-image-preview"] } }, ["gemini-nano-banana-3"]],
+		[
+			"allowed old id",
+			{ modelPolicy: { allowedModelIds: ["gemini-3-pro-image-preview"] } },
+			["gemini-nano-banana-2.1", "gemini-3-pro-image-preview"],
+		],
+		[
+			"2.1 allowed beside a blocked old id",
+			{ modelPolicy: { allowedModelIds: ["gemini-nano-banana-2.1"], blockedModelIds: ["gemini-3-pro-image-preview"] } },
+			["gemini-nano-banana-2.1"],
+		],
+		[
+			"old id in the image allowlist",
+			{ imageGenerationAllowedModelIds: ["gemini-3-pro-image-preview"] },
+			["gemini-nano-banana-2.1", "gemini-3-pro-image-preview"],
+		],
+	] as const)("applies Gemini 3 Pro Image policies to Nano Banana 2.1 only: %s", async (_, settings, expected) => {
+		const roster = await fetchAccountRoster(key(), factoryFetch([], [], { settings: { settings } }));
+		const gemini = [...(roster?.routes.keys() ?? [])].filter(id => id.startsWith("gemini-") && registryModel(id)?.policy.image);
+		expect(gemini).toEqual([...expected]);
+	});
 });

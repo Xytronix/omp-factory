@@ -836,6 +836,8 @@ export interface FactoryDroidImageRoute {
 	headers: Record<string, string>;
 	/** Droid identity the proxy requires: the Images `instructions` field or the Gemini system instruction. */
 	identity: string;
+	/** The Gemini image model takes no sampling parameters. */
+	omitSampling: boolean;
 }
 
 /**
@@ -875,6 +877,7 @@ export async function factoryDroidImageRoute(
 			callType: "tool-call",
 		}),
 		identity: DROID_SYSTEM_PREFIX,
+		omitSampling: policy.googleOmitSampling === true,
 	};
 }
 

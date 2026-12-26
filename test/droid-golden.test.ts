@@ -169,7 +169,7 @@ describe("turn ids and routing source", () => {
 	});
 });
 
-const IMAGE_MODELS = { "openai-responses": "gpt-image-2.6-flare", "google-generate": "gemini-3-pro-image-preview" } as const;
+const IMAGE_MODELS = { "openai-responses": "gpt-image-2.6-flare", "google-generate": "gemini-nano-banana-2.1" } as const;
 
 describe("image requests match droid's", () => {
 	it.each(Object.entries(IMAGE_MODELS))("%s: header set, values and body", async (wire, id) => {
@@ -202,6 +202,30 @@ describe("image requests match droid's", () => {
 			expect(image.body.generationConfig).toEqual(droid.generationConfig);
 			expect(image.body.systemInstruction).toEqual({ parts: [{ text: droid.instruction }] });
 		}
+	});
+
+	it.each(golden.geminiImageBodies)("$model body, edit $edit", async ({ model, edit, generationConfig }) => {
+		const sent: Sent[] = [];
+		const fetchImpl = recordingFetch(sent, [
+			JSON.stringify({
+				candidates: [{ content: { role: "model", parts: [{ inlineData: { mimeType: "image/png", data: "aGk=" } }] }, finishReason: "STOP" }],
+			}),
+		]);
+		await generateFactoryDroidImage(
+			factoryModel(model),
+			{ prompt: "make it blue", ...(edit && { inputImages: [{ mimeType: "image/png", data: "aGk=" }] }) },
+			{ apiKey: JSON.stringify({ token: WORKOS_TOKEN, orgId: "org-1" }), fetch: fetchImpl } as ImageGenerationOptions,
+		);
+		const parts = edit ? [{ text: "make it blue" }, { inlineData: { mimeType: "image/png", data: "aGk=" } }] : [{ text: "make it blue" }];
+		const instruction = edit ? golden.geminiImageEditInstruction : golden.images["google-generate"].instruction;
+		expect(sent[0].url).toEndWith("/api/llm/g/v1/generate");
+		expect(header(sent[0], "x-api-provider")).toBe("google");
+		expect(sent[0].body).toEqual({
+			model,
+			contents: [{ role: "user", parts }],
+			systemInstruction: { parts: [{ text: instruction }] },
+			generationConfig,
+		});
 	});
 });
 
