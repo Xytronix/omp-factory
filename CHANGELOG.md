@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.9
 
 - These models are available on accounts Factory has enabled them for:
   - Claude Opus 5.6 (1.6×) and Claude Sonnet 5.6 (0.8×).
