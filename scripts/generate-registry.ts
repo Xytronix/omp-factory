@@ -132,6 +132,38 @@ const models = factoryDroidRegistry().map(entry => {
 	});
 });
 
+// droid 1.42.0 serves both 5.6 models with Opus 5.5's mandatory effort and wire
+// profile, each behind its own flag and without a Snowflake route. Anthropic
+// refusals fall back to the same family's 5.5; the pinned catalog predates them.
+const opus = models.find(model => model.id === "claude-opus-5-5");
+if (!opus) throw new Error("Missing Claude adaptive reasoning profile");
+for (const family of ["opus", "sonnet"]) {
+	const id = `claude-${family}-5-6`;
+	if (models.some(model => model.id === id)) continue;
+	const previous = `claude-${family}-5-5`;
+	const index = models.findIndex(model => model.id === previous);
+	if (index < 0) throw new Error(`Missing Claude ${family} profile`);
+	const base = models[index];
+	const rotation = base.policy.rotation.filter(upstream => upstream !== "snowflake");
+	const routes: Record<string, unknown> = {};
+	for (const upstream of rotation) {
+		const { fallbacks: _, ...route } = opus.routes[upstream] as Record<string, unknown>;
+		routes[upstream] = upstream === "anthropic" ? { ...route, fallbacks: [previous] } : route;
+	}
+	models.splice(index, 0, {
+		...base,
+		id,
+		name: base.name.replace("5.5", "5.6"),
+		thinking: opus.thinking,
+		policy: {
+			...base.policy,
+			rotation,
+			entitlement: { requiresExplicitOptIn: false, featureFlag: `claude_${family}_5_6` },
+		},
+		routes,
+	});
+}
+
 // droid 1.42.0 serves the 1214 checkpoint like 1017, on Baseten alone and behind
 // its own flag; the pinned catalog predates it.
 const flash1017 = models.findIndex(model => model.id === "deepseek-v4.1-flash-1017");

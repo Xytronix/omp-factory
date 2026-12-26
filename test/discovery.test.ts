@@ -16,6 +16,24 @@ describe("registry", () => {
 });
 
 describe("plan rate", () => {
+	it.each([
+		["claude-opus-5-6", 1.6, "claude_opus_5_6"],
+		["claude-sonnet-5-6", 0.8, "claude_sonnet_5_6"],
+	] as const)("%s needs its own flag, org policy and mandatory reasoning", async (id, rate, flag) => {
+		expect(toModelConfig(registryModel(id)!)).toMatchObject({
+			planRate: { rate },
+			thinking: { requiresEffort: true, defaultLevel: "medium", efforts: ["low", "medium", "high", "xhigh", "max"] },
+		});
+		const listed = async (enabled: boolean, blockedModelIds: string[]) => {
+			const settings = { settings: { modelPolicy: { allowAllFactoryModels: true, blockedModelIds } } };
+			const roster = await fetchAccountRoster(key(), factoryFetch([], [], { flags: { [flag]: enabled }, settings }));
+			return roster?.routes.has(id);
+		};
+		expect(await listed(true, [])).toBe(true);
+		expect(await listed(false, [])).toBe(false);
+		expect(await listed(true, [id])).toBe(false);
+	});
+
 	it("shows the Standard Credits rate and its dated changes as the plan rate", () => {
 		expect(toModelConfig(registryModel("gpt-5.6-sol")!)).toMatchObject({
 			planRate: {

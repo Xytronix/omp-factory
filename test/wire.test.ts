@@ -12,6 +12,7 @@ import {
 	geminiChunks,
 	responsesChunks,
 	run,
+	workosJwt,
 } from "./helpers";
 
 const hello: Context = { messages: [{ role: "user", content: "say ok", timestamp: 1 }] };
@@ -22,6 +23,25 @@ const tools: Context["tools"] = [
 ] as Context["tools"];
 
 describe("wire selection", () => {
+	it.each([
+		["claude-opus-5-6", "claude-opus-5-5"],
+		["claude-sonnet-5-6", "claude-sonnet-5-5"],
+	])("%s sends its own id, default effort and refusal fallback to %s", async (id, fallback) => {
+		const captured: CapturedRequest[] = [];
+		const flags = { [fallback.replaceAll("-", "_")]: true };
+		// Rosters are cached per account, so each case signs in to its own.
+		const apiKey = JSON.stringify({ token: workosJwt({ external_org_id: `org-${id}`, sub: "user_1" }), orgId: `org-${id}` });
+		const message = await run(factoryModel(id), hello, factoryFetch(captured, anthropicText("ok", id), { flags }), { apiKey });
+		expect(message.errorMessage).toBeUndefined();
+		expect(captured[0].url).toBe("https://prem.factory.ai/api/llm/a/v1/messages");
+		expect(captured[0].body).toMatchObject({
+			model: id,
+			thinking: { type: "adaptive", display: "updates" },
+			output_config: { effort: "medium" },
+			fallbacks: [{ model: fallback }],
+		});
+	});
+
 	it.each([
 		["claude-haiku-4-5-20251001", "https://prem.factory.ai/api/llm/a/v1/messages", "anthropic", "registry_default", anthropicText("ok", "claude-haiku-4-5-20251001")],
 		["gpt-6-luna-fast", "https://prem.factory.ai/api/llm/o/v1/responses", "openai", "registry_default", responsesChunks("ok")],

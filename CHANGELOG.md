@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Claude Opus 5.6 (1.6×) and Claude Sonnet 5.6 (0.8×) are available on accounts Factory has enabled them for.
+
 ## 0.1.8
 
 - Chat and image requests go to `prem.factory.ai`, the host the current droid CLI (1.42.0) uses. Login, usage and model discovery stay on `api.factory.ai`, and EU accounts keep their EU host.

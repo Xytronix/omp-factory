@@ -3095,6 +3095,105 @@
 			}
 		},
 		{
+			"id": "claude-opus-5-6",
+			"name": "Opus 5.6",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.2,
+				"cacheWrite": 5,
+				"input": 4,
+				"output": 20
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 1.6,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"featureFlag": "claude_opus_5_6"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 1,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128,
+					"fallbacks": [
+						"claude-opus-5-5"
+					]
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 2,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 3,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 1,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
 			"id": "claude-opus-5-5",
 			"name": "Opus 5.5",
 			"input": [
@@ -3852,6 +3951,105 @@
 					"request": 4,
 					"compat": 20,
 					"thinking": 5,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				}
+			}
+		},
+		{
+			"id": "claude-sonnet-5-6",
+			"name": "Sonnet 5.6",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.1,
+				"cacheWrite": 2.5,
+				"input": 2,
+				"output": 10
+			},
+			"contextWindow": 872000,
+			"maxTokens": 128000,
+			"thinking": {
+				"mode": "anthropic-adaptive",
+				"efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"supportsDisplay": true,
+				"requiresEffort": true,
+				"defaultLevel": "medium"
+			},
+			"quotaTier": "standard",
+			"policy": {
+				"wire": "anthropic-messages",
+				"rotation": [
+					"anthropic",
+					"vertex_anthropic",
+					"bedrock_anthropic",
+					"azure_anthropic"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.8,
+					"output": 5,
+					"cacheRead": 0.05
+				},
+				"routingFamily": "anthropic",
+				"policyAliases": [],
+				"entitlement": {
+					"requiresExplicitOptIn": false,
+					"featureFlag": "claude_sonnet_5_6"
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"anthropic": {
+					"request": 0,
+					"compat": 1,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128,
+					"fallbacks": [
+						"claude-sonnet-5-5"
+					]
+				},
+				"vertex_anthropic": {
+					"request": 0,
+					"compat": 2,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"bedrock_anthropic": {
+					"request": 0,
+					"compat": 3,
+					"thinking": 3,
+					"promptCache": {
+						"short": 300,
+						"long": 3600
+					},
+					"toolCallNameMaxLength": 128
+				},
+				"azure_anthropic": {
+					"request": 0,
+					"compat": 1,
+					"thinking": 3,
 					"promptCache": {
 						"short": 300,
 						"long": 3600
