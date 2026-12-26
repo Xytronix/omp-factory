@@ -46,9 +46,19 @@ export function factoryDroidApiBaseUrl(region: string | undefined): string {
 	return region === "eu" ? "https://api.eu.factory.ai" : "https://api.factory.ai";
 }
 
+/**
+ * Host droid sends inference to. droid 1.42.0 takes it from whoami's
+ * `premBaseHostV2`, which names this host for global accounts; login, usage and
+ * flags stay on the API host. No EU account has been captured, so EU inference
+ * stays on the EU API host.
+ */
+function factoryDroidInferenceBaseUrl(region: string | undefined): string {
+	return region === "eu" ? factoryDroidApiBaseUrl(region) : "https://prem.factory.ai";
+}
+
 /** Per-wire base URL for an account region; the stream layer appends the path suffix. */
 export function factoryDroidWireBaseUrl(wire: FactoryDroidWire, region: string | undefined): string {
-	const host = factoryDroidApiBaseUrl(region);
+	const host = factoryDroidInferenceBaseUrl(region);
 	switch (wire) {
 		case "openai-completions":
 		case "openai-responses":

@@ -23,12 +23,12 @@ const tools: Context["tools"] = [
 
 describe("wire selection", () => {
 	it.each([
-		["claude-haiku-4-5-20251001", "https://api.factory.ai/api/llm/a/v1/messages", "anthropic", "registry_default", anthropicText("ok", "claude-haiku-4-5-20251001")],
-		["gpt-6-luna-fast", "https://api.factory.ai/api/llm/o/v1/responses", "openai", "registry_default", responsesChunks("ok")],
-		["kimi-k3", "https://api.factory.ai/api/llm/o/v1/chat/completions", "fireworks", "registry_default", completionsChunks("ok", "kimi-k3")],
+		["claude-haiku-4-5-20251001", "https://prem.factory.ai/api/llm/a/v1/messages", "anthropic", "registry_default", anthropicText("ok", "claude-haiku-4-5-20251001")],
+		["gpt-6-luna-fast", "https://prem.factory.ai/api/llm/o/v1/responses", "openai", "registry_default", responsesChunks("ok")],
+		["kimi-k3", "https://prem.factory.ai/api/llm/o/v1/chat/completions", "fireworks", "registry_default", completionsChunks("ok", "kimi-k3")],
 		// Like every route, Gemini's first request takes the registry order; droid
 		// sends `session_lock` only once a turn has been served.
-		["gemini-3.5-flash", "https://api.factory.ai/api/llm/g/v1/generate", "google", "registry_default", geminiChunks("ok")],
+		["gemini-3.5-flash", "https://prem.factory.ai/api/llm/g/v1/generate", "google", "registry_default", geminiChunks("ok")],
 	])("%s goes to its family's route and first upstream", async (id, url, upstream, routingSource, chunks) => {
 		const captured: CapturedRequest[] = [];
 		const message = await run(factoryModel(id), hello, factoryFetch(captured, chunks));

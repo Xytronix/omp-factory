@@ -1,6 +1,6 @@
 {
 	"name": "omp-factory",
-	"version": "0.1.7",
+	"version": "0.1.8",
 	"private": true,
 	"type": "module",
 	"description": "UNOFFICIAL: Factory Droid subscription provider (factory-droid) for omp. Factory may block third-party clients; using it can put the Factory account at risk.",

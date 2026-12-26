@@ -1,5 +1,5 @@
 {
-	"clientVersion": "1.38.0",
+	"clientVersion": "1.42.0",
 	"requests": [
 		{
 			"anthropicThinking": "adaptive-summarized",
@@ -7644,6 +7644,62 @@
 					"request": 20,
 					"compat": 31,
 					"thinking": 22,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "deepseek-v4.1-flash-1214",
+			"name": "DeepSeek V4.1 Flash 1214",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.006,
+				"cacheWrite": 0,
+				"input": 0.3,
+				"output": 1.2
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.12,
+					"output": 4,
+					"cacheRead": 0.024
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "deepseek_v4_1_flash_1214",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 17,
+					"compat": 35,
+					"thinking": 23,
 					"toolCallNameMaxLength": 64
 				}
 			}

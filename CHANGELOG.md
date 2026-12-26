@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8
+
+- Chat and image requests go to `prem.factory.ai`, the host the current droid CLI (1.42.0) uses. Login, usage and model discovery stay on `api.factory.ai`, and EU accounts keep their EU host.
+- Requests report client version 1.42.0.
+- DeepSeek V4.1 Flash 1214 (Droid Core) is available.
+
 ## 0.1.7
 
 - New opt-in `OMP_FACTORY_TOOL_NAMES=droid-mcp`: omp tools with a Droid counterpart go out under Droid's names as before, and every other tool goes out as `workspace___<name>`, a tool of a local `workspace` MCP server the extension runs inside omp. Calls still run in omp with its approvals, cancellation and session history, and MCP tools omp already has keep their names. omp's prompts keep naming tools the omp way in this mode.

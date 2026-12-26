@@ -132,6 +132,8 @@ function isFactoryEndpoint(baseUrl: string | undefined, wire: FactoryDroidWire):
 		trimmed === "https://api.factory.ai" ||
 		trimmed === "https://api.eu.factory.ai" ||
 		trimmed === factoryDroidWireBaseUrl(wire, "global") ||
+		// Rows cached before inference moved off the API host.
+		trimmed === factoryDroidWireBaseUrl(wire, "eu").replace("https://api.eu.", "https://api.") ||
 		trimmed === factoryDroidWireBaseUrl(wire, "eu")
 	);
 }

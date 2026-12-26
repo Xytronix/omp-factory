@@ -1,6 +1,6 @@
 /**
- * Chat and image requests against droid 1.38.0's captured requests
- * (`fixtures/droid-1.38.0.json`): exact header names in droid's spelling (Bun
+ * Chat and image requests against droid's captured requests
+ * (`fixtures/droid-1.42.0.json`): exact header names in droid's spelling (Bun
  * sorts the headers a request sets, so the set fixes the wire order), their
  * fixed values, top-level body key order, turn ids, routing source and the
  * Anthropic beta list per model.
@@ -11,7 +11,7 @@ import type { Context } from "@oh-my-pi/pi-ai/types";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { generateFactoryDroidImage } from "../src/images";
 import { registryModel } from "../src/registry/registry";
-import golden from "./fixtures/droid-1.38.0.json" with { type: "json" };
+import golden from "./fixtures/droid-1.42.0.json" with { type: "json" };
 import {
 	anthropicText,
 	assistantTurn,

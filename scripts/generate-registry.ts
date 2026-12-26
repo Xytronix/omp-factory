@@ -132,6 +132,24 @@ const models = factoryDroidRegistry().map(entry => {
 	});
 });
 
+// droid 1.42.0 serves the 1214 checkpoint like 1017, on Baseten alone and behind
+// its own flag; the pinned catalog predates it.
+const flash1017 = models.findIndex(model => model.id === "deepseek-v4.1-flash-1017");
+if (!models.some(model => model.id === "deepseek-v4.1-flash-1214")) {
+	const base = models[flash1017];
+	models.splice(flash1017, 0, {
+		...base,
+		id: "deepseek-v4.1-flash-1214",
+		name: "DeepSeek V4.1 Flash 1214",
+		policy: {
+			...base.policy,
+			rotation: ["baseten"],
+			entitlement: { ...base.policy.entitlement, featureFlag: "deepseek_v4_1_flash_1214" },
+		},
+		routes: { baseten: base.routes.baseten },
+	});
+}
+
 const registry = {
 	clientVersion: release.version,
 	requests: requests.table,

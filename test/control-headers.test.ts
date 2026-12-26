@@ -1,6 +1,6 @@
 /**
- * Factory's control-plane calls against droid 1.38.0's captured requests
- * (`fixtures/droid-1.38.0.json`): the exact header names droid sets, in its
+ * Factory's control-plane calls against droid's captured requests
+ * (`fixtures/droid-1.42.0.json`): the exact header names droid sets, in its
  * spelling, and their values. Bun sorts the headers a request sets by name and
  * appends its own, so the set and its spelling fix the wire order. droid sets
  * no user agent here and its runtime's default (`Bun/<version>`) goes out;
@@ -17,7 +17,7 @@ import { fetchAccountRoster } from "../src/discovery";
 import { loginFactoryDroid, refreshFactoryDroidToken } from "../src/oauth";
 import { factoryDroidUsageProvider } from "../src/usage";
 import { FACTORY_DROID_RUNTIME_USER_AGENT } from "../src/wire";
-import golden from "./fixtures/droid-1.38.0.json" with { type: "json" };
+import golden from "./fixtures/droid-1.42.0.json" with { type: "json" };
 import { workosJwt } from "./helpers";
 
 let stateDir: string;
