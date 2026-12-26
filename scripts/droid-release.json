@@ -1,16 +1,16 @@
 {
-	"version": "1.38.0",
+	"version": "1.42.0",
 	"source": "https://app.factory.ai/cli",
 	"linuxX64": {
-		"archive": "https://downloads.factory.ai/factory-cli/releases/1.38.0/droid-linux-x86_64.tar.gz",
-		"archiveSha256": "7811dc1f7412191b01115217ec92ecbfc08f621f3e3cc2263ec2166964cbaa82",
-		"binarySha256": "33667c61d99fbdd65246d1cb6fae5d4cff20a2e1fc274a142dcd4a60cefd63a8",
+		"archive": "https://downloads.factory.ai/factory-cli/releases/1.42.0/droid-linux-x86_64.tar.gz",
+		"archiveSha256": "0569455d2a6b0a9f163f6f56d770860fa1187b2407c44d02f13695c80f64710c",
+		"binarySha256": "6e8bb71e50d5ebc6e0ee1899652b6d2e640ca8ce40bb775a1027fdbecfc67109",
 		"elfBuildId": "72e2fffeda09817f52eba46022d252540f83b533",
-		"bytes": 180390064,
+		"bytes": 183756976,
 		"runtime": "bun-v1.4.5"
 	},
 	"anthropic": {
 		"contextManagement": false,
-		"thinkingDisplayUpdates": ["claude-fable-5", "claude-fable-5.1", "claude-opus-5-5", "claude-opus-5-5-fast"]
+		"thinkingDisplayUpdates": ["claude-fable-5", "claude-fable-5.1", "claude-opus-5-5", "claude-opus-5-5-fast", "claude-opus-5-6", "claude-sonnet-5-6"]
 	}
 }

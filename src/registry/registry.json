@@ -1,5 +1,5 @@
 {
-	"clientVersion": "1.38.0",
+	"clientVersion": "1.42.0",
 	"requests": [
 		{
 			"anthropicThinking": "adaptive-summarized",
@@ -3129,8 +3129,7 @@
 					"anthropic",
 					"vertex_anthropic",
 					"bedrock_anthropic",
-					"azure_anthropic",
-					"snowflake"
+					"azure_anthropic"
 				],
 				"regionUpstreams": 2,
 				"euLimits": {},
@@ -3142,7 +3141,8 @@
 				"routingFamily": "anthropic",
 				"policyAliases": [],
 				"entitlement": {
-					"requiresExplicitOptIn": false
+					"requiresExplicitOptIn": false,
+					"featureFlag": "claude_opus_5_6"
 				},
 				"defaultReasoningOff": false,
 				"image": false
@@ -3156,7 +3156,10 @@
 						"short": 300,
 						"long": 3600
 					},
-					"toolCallNameMaxLength": 128
+					"toolCallNameMaxLength": 128,
+					"fallbacks": [
+						"claude-opus-5-5"
+					]
 				},
 				"vertex_anthropic": {
 					"request": 0,
@@ -3181,16 +3184,6 @@
 				"azure_anthropic": {
 					"request": 0,
 					"compat": 1,
-					"thinking": 3,
-					"promptCache": {
-						"short": 300,
-						"long": 3600
-					},
-					"toolCallNameMaxLength": 128
-				},
-				"snowflake": {
-					"request": 1,
-					"compat": 7,
 					"thinking": 3,
 					"promptCache": {
 						"short": 300,
@@ -4013,7 +4006,8 @@
 				"routingFamily": "anthropic",
 				"policyAliases": [],
 				"entitlement": {
-					"requiresExplicitOptIn": false
+					"requiresExplicitOptIn": false,
+					"featureFlag": "claude_sonnet_5_6"
 				},
 				"defaultReasoningOff": false,
 				"image": false
@@ -4027,7 +4021,10 @@
 						"short": 300,
 						"long": 3600
 					},
-					"toolCallNameMaxLength": 128
+					"toolCallNameMaxLength": 128,
+					"fallbacks": [
+						"claude-sonnet-5-5"
+					]
 				},
 				"vertex_anthropic": {
 					"request": 0,
@@ -7845,6 +7842,62 @@
 					"request": 20,
 					"compat": 31,
 					"thinking": 22,
+					"toolCallNameMaxLength": 64
+				}
+			}
+		},
+		{
+			"id": "deepseek-v4.1-flash-1214",
+			"name": "DeepSeek V4.1 Flash 1214",
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"cacheRead": 0.006,
+				"cacheWrite": 0,
+				"input": 0.3,
+				"output": 1.2
+			},
+			"contextWindow": 908928,
+			"maxTokens": 131072,
+			"thinking": {
+				"mode": "effort",
+				"efforts": [
+					"low",
+					"high",
+					"max"
+				],
+				"requiresEffort": false,
+				"defaultLevel": "high"
+			},
+			"quotaTier": "core",
+			"policy": {
+				"wire": "openai-completions",
+				"rotation": [
+					"baseten"
+				],
+				"regionUpstreams": 2,
+				"euLimits": {},
+				"creditRates": {
+					"input": 0.12,
+					"output": 4,
+					"cacheRead": 0.024
+				},
+				"routingFamily": "factory",
+				"policyAliases": [],
+				"entitlement": {
+					"featureFlag": "deepseek_v4_1_flash_1214",
+					"requiresExplicitOptIn": false
+				},
+				"defaultReasoningOff": false,
+				"image": false
+			},
+			"routes": {
+				"baseten": {
+					"request": 17,
+					"compat": 35,
+					"thinking": 23,
 					"toolCallNameMaxLength": 64
 				}
 			}

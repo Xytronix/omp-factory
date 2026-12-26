@@ -132,29 +132,53 @@ const models = factoryDroidRegistry().map(entry => {
 	});
 });
 
-// https://docs.factory.com/models: both 5.6 models require effort (medium
-// by default), like Opus 5.5. Keep each family's prices and route order.
+// droid 1.42.0 serves both 5.6 models with Opus 5.5's mandatory effort and wire
+// profile, each behind its own flag and without a Snowflake route. Anthropic
+// refusals fall back to the same family's 5.5; the pinned catalog predates them.
 const opus = models.find(model => model.id === "claude-opus-5-5");
 if (!opus) throw new Error("Missing Claude adaptive reasoning profile");
 for (const family of ["opus", "sonnet"]) {
 	const id = `claude-${family}-5-6`;
 	if (models.some(model => model.id === id)) continue;
-	const index = models.findIndex(model => model.id === `claude-${family}-5-5`);
+	const previous = `claude-${family}-5-5`;
+	const index = models.findIndex(model => model.id === previous);
 	if (index < 0) throw new Error(`Missing Claude ${family} profile`);
 	const base = models[index];
+	const rotation = base.policy.rotation.filter(upstream => upstream !== "snowflake");
 	const routes: Record<string, unknown> = {};
-	for (const upstream of base.policy.rotation) {
-		// The older model's refusal fallback is not a 5.6 route.
+	for (const upstream of rotation) {
 		const { fallbacks: _, ...route } = opus.routes[upstream] as Record<string, unknown>;
-		routes[upstream] = route;
+		routes[upstream] = upstream === "anthropic" ? { ...route, fallbacks: [previous] } : route;
 	}
 	models.splice(index, 0, {
 		...base,
 		id,
 		name: base.name.replace("5.5", "5.6"),
 		thinking: opus.thinking,
-		policy: { ...base.policy, entitlement: { requiresExplicitOptIn: false } },
+		policy: {
+			...base.policy,
+			rotation,
+			entitlement: { requiresExplicitOptIn: false, featureFlag: `claude_${family}_5_6` },
+		},
 		routes,
+	});
+}
+
+// droid 1.42.0 serves the 1214 checkpoint like 1017, on Baseten alone and behind
+// its own flag; the pinned catalog predates it.
+const flash1017 = models.findIndex(model => model.id === "deepseek-v4.1-flash-1017");
+if (!models.some(model => model.id === "deepseek-v4.1-flash-1214")) {
+	const base = models[flash1017];
+	models.splice(flash1017, 0, {
+		...base,
+		id: "deepseek-v4.1-flash-1214",
+		name: "DeepSeek V4.1 Flash 1214",
+		policy: {
+			...base.policy,
+			rotation: ["baseten"],
+			entitlement: { ...base.policy.entitlement, featureFlag: "deepseek_v4_1_flash_1214" },
+		},
+		routes: { baseten: base.routes.baseten },
 	});
 }
 

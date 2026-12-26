@@ -1,5 +1,5 @@
 {
-	"droid": "1.38.0",
+	"droid": "1.42.0",
 	"chat": {
 		"anthropic-messages": {
 			"source": "cap-login.json",
@@ -19,7 +19,7 @@
 				],
 				[
 					"User-Agent",
-					"factory-cli/1.38.0"
+					"factory-cli/1.42.0"
 				],
 				[
 					"anthropic-beta",
@@ -39,7 +39,7 @@
 				],
 				[
 					"x-client-version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"x-factory-client",
@@ -107,7 +107,7 @@
 				],
 				[
 					"User-Agent",
-					"factory-cli/1.38.0"
+					"factory-cli/1.42.0"
 				],
 				[
 					"openai-platform",
@@ -123,7 +123,7 @@
 				],
 				[
 					"x-client-version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"x-factory-client",
@@ -194,7 +194,7 @@
 				],
 				[
 					"User-Agent",
-					"factory-cli/1.38.0"
+					"factory-cli/1.42.0"
 				],
 				[
 					"x-api-provider",
@@ -206,7 +206,7 @@
 				],
 				[
 					"x-client-version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"x-factory-client",
@@ -262,11 +262,11 @@
 				],
 				[
 					"User-Agent",
-					"factory-cli/1.38.0"
+					"factory-cli/1.42.0"
 				],
 				[
 					"X-Client-Version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"X-Factory-Client",
@@ -333,7 +333,7 @@
 				],
 				[
 					"User-Agent",
-					"factory-cli/1.38.0"
+					"factory-cli/1.42.0"
 				],
 				[
 					"openai-platform",
@@ -349,7 +349,7 @@
 				],
 				[
 					"x-client-version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"x-factory-client",
@@ -407,11 +407,11 @@
 				],
 				[
 					"User-Agent",
-					"factory-cli/1.38.0"
+					"factory-cli/1.42.0"
 				],
 				[
 					"X-Client-Version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"X-Factory-Client",
@@ -501,7 +501,7 @@
 				],
 				[
 					"X-Client-Version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"X-Factory-Client",
@@ -531,7 +531,7 @@
 				],
 				[
 					"X-Client-Version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"X-Factory-Client",
@@ -565,7 +565,7 @@
 				],
 				[
 					"X-Client-Version",
-					"1.38.0"
+					"1.42.0"
 				],
 				[
 					"X-Factory-Client",
