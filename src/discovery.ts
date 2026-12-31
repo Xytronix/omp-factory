@@ -8,10 +8,12 @@
  */
 import type { ProviderModelConfig } from "@oh-my-pi/pi-coding-agent";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
+import { calculateCost } from "@oh-my-pi/pi-catalog/models";
 import { isRecord } from "@oh-my-pi/pi-utils";
-import { type FactoryDroidKey, parseFactoryDroidKey } from "./credentials";
+import { type FactoryDroidKey, parseFactoryDroidKey, requireFactoryOrganization } from "./credentials";
 import {
 	FACTORY_DROID_REGISTRY,
+	type FactoryDroidCost,
 	type FactoryDroidRegistryModel,
 	factoryDroidRegionalLimits,
 	resolveFactoryDroidRotation,
@@ -215,10 +217,12 @@ export async function fetchAccountRoster(
 	key: FactoryDroidKey,
 	fetchImpl: FetchImpl = fetch,
 ): Promise<AccountRoster | null> {
-	if (!key.token) return null;
+	// droid names its organization on both calls.
+	if (!key.token || !key.orgId) return null;
 	const client = { Authorization: `Bearer ${key.token}`, ...factoryDroidClientHeaders(key.orgId) };
 	const apiBaseUrl = factoryDroidApiBaseUrl(key.region);
 	const region = resolveFactoryDroidInferenceRegion(key);
+	const signal = AbortSignal.timeout(ROSTER_TIMEOUT_MS);
 	let flags: Record<string, boolean>;
 	let policy: FactoryModelPolicy | null;
 	let routing: FactoryProviderRouting | null;
@@ -229,9 +233,11 @@ export async function fetchAccountRoster(
 			// for its computer-model and MCP-proxy fields.
 			fetchImpl(`${apiBaseUrl}/api/feature-flags`, {
 				headers: { ...client, "x-provider-routing-refresh": "1" },
+				signal,
 			}),
 			fetchImpl(`${apiBaseUrl}/api/organization/managed-settings`, {
 				headers: { ...client, "x-factory-computer-oidc-models": "1", "x-factory-mcp-proxy": "1" },
+				signal,
 			}).catch(() => null),
 		]);
 		if (!flagsResponse.ok) return null;
@@ -258,6 +264,8 @@ export async function fetchAccountRoster(
 
 /** A successful roster is reused this long, as omp reuses a provider's model list. */
 const ROSTER_TTL_MS = 2 * 60 * 60 * 1000;
+/** Longest wait for the account endpoints; a request then goes out by the registry's route order. */
+const ROSTER_TIMEOUT_MS = 10_000;
 /** A failed fetch is retried after this long. */
 const ROSTER_RETRY_MS = 5 * 60 * 1000;
 
@@ -288,6 +296,40 @@ export function accountRoster(key: FactoryDroidKey, fetchImpl: FetchImpl = fetch
 	return entry.roster;
 }
 
+/** The model a new session starts on when omp picks this provider itself. */
+const DEFAULT_MODEL_ID = "kimi-k3";
+
+/** Apis whose turns keep their thinking on the Gemini route; `adoptFactoryReplay` drops every other turn's. */
+const GEMINI_REPLAY_APIS = ["google-generative-ai", "google-vertex", "google-gemini-cli"];
+
+/** Whether this omp takes the long-context price as a list of tiers; pricing a request throws there on a single tier. */
+const HOST_LISTS_PRICE_TIERS = (() => {
+	const tier = { inputThreshold: 1, input: 1, output: 1, cacheRead: 1, cacheWrite: 1 };
+	const usage = { input: 2, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 2 };
+	try {
+		calculateCost(
+			{ cost: { ...tier, longContext: tier } } as unknown as Parameters<typeof calculateCost>[0],
+			{ ...usage, cost: { ...usage, total: 0 } } as unknown as Parameters<typeof calculateCost>[1],
+		);
+		return false;
+	} catch {
+		return true;
+	}
+})();
+
+/**
+ * A model's list price as of `now`. omp drops the dated schedule of an extension's row, so the card in force is
+ * picked here, each time the list is built.
+ */
+export function listPrice(cost: FactoryDroidCost, now = Date.now()): ProviderModelConfig["cost"] {
+	const { timeBased, longContext, ...base } = cost;
+	const cards = isRecord(timeBased) && Array.isArray(timeBased.effectiveRates) ? timeBased.effectiveRates : [];
+	const due = cards.findLast(card => card.effectiveFrom <= now);
+	const { effectiveFrom: _from, longContext: dueTier, ...rates } = due ?? { ...base, longContext };
+	const row = dueTier ? { ...rates, longContext: HOST_LISTS_PRICE_TIERS ? [dueTier] : dueTier } : rates;
+	return row as ProviderModelConfig["cost"];
+}
+
 /** The model row omp lists for a registry model in an account's inference region. */
 export function toModelConfig(model: FactoryDroidRegistryModel, scope: AccountScope = {}): ProviderModelConfig {
 	const limits = factoryDroidRegionalLimits(model.policy, resolveFactoryDroidInferenceRegion(scope));
@@ -300,19 +342,35 @@ export function toModelConfig(model: FactoryDroidRegistryModel, scope: AccountSc
 			api: model.policy.wire === "google-generate" ? "google-generative-ai" : "openai-images",
 			kind: "image" as ProviderModelConfig["kind"],
 		}),
-		// Chat rows on a shared wire send that api's requests: omp counts, budgets and warms them as it. The
-		// Gemini route's own request shape matches no built-in api. An omp without `wireApi` leaves it unread.
-		...(!model.policy.image && model.policy.wire !== "google-generate" && { wireApi: model.policy.wire }),
+		// Chat rows on a shared wire send that api's requests: omp counts and budgets them as it. The Gemini
+		// route's own request shape matches no built-in api, so it only says which turns keep their thinking. omp
+		// records a turn under the shared transport that carried it, which `replayApis` names.
+		// An omp without these fields leaves them unread.
+		...(!model.policy.image &&
+			(model.policy.wire === "google-generate"
+				? { replayApis: GEMINI_REPLAY_APIS }
+				: { wireApi: model.policy.wire, replayApis: [model.policy.wire] })),
+		// omp would otherwise borrow the answer from another provider's model of the same name.
+		...(!model.policy.image && { supportsTools: true }),
+		...(model.id === DEFAULT_MODEL_ID && { isProviderDefault: true }),
+		// How long Factory's upstreams keep a prompt cache. No refresh is declared, so omp never pays to keep one warm.
+		...promptCacheOf(model),
 		reasoning: model.thinking !== undefined,
 		...(model.thinking ? { thinking: model.thinking } : {}),
 		input: [...model.input],
-		cost: { ...model.cost },
+		cost: listPrice(model.cost),
 		// The Standard Credits rate the model picker shows beside the price (`2×`). An omp without
 		// `planRate` leaves the field unread.
 		...planRateOf(model),
 		contextWindow: limits.contextWindow ?? model.contextWindow,
 		maxTokens: limits.maxTokens ?? model.maxTokens,
 	};
+}
+
+/** `{ promptCache }` in seconds per retention tier, the same on every upstream that declares it. */
+function promptCacheOf(model: FactoryDroidRegistryModel): object {
+	const promptCache = Object.values(model.routes).find(route => route.promptCache)?.promptCache;
+	return promptCache ? { promptCache: { ...promptCache } } : {};
 }
 
 /** `{ planRate }` from the registry's Standard Credits rate; empty for a model without one. */
@@ -340,6 +398,7 @@ export async function fetchFactoryDroidModels(apiKey: string | undefined): Promi
 	// caching the offline rows as this provider's list after a login.
 	if (!apiKey) throw new Error("No Factory Droid login; run `omp login factory-droid` to list the account's models");
 	const key = parseFactoryDroidKey(apiKey);
+	requireFactoryOrganization(key);
 	const roster = await accountRoster(key);
 	if (!roster) throw new Error("Factory feature flags could not be read; the Factory model list was not refreshed");
 	return FACTORY_DROID_REGISTRY.filter(model => roster.routes.has(model.id)).map(model => toModelConfig(model, key));

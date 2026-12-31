@@ -9,6 +9,7 @@
  * token refresh, so the inference region and the WorkOS organization a
  * refresh selected are also recorded in `<agentDir>/omp-factory/accounts.json`.
  */
+import * as AIError from "@oh-my-pi/pi-ai/error";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { OAuthCredentials } from "@oh-my-pi/pi-ai/oauth/types";
@@ -226,7 +227,8 @@ export function parseFactoryDroidKey(raw: string): FactoryDroidKey {
 			if (parsed && typeof parsed === "object" && "token" in parsed && typeof parsed.token === "string") {
 				const region = "region" in parsed && typeof parsed.region === "string" ? parsed.region : undefined;
 				const inferenceRegion = "inferenceRegion" in parsed ? parsed.inferenceRegion : undefined;
-				const orgId = "orgId" in parsed && typeof parsed.orgId === "string" ? parsed.orgId : undefined;
+				const orgId =
+					"orgId" in parsed && typeof parsed.orgId === "string" ? parsed.orgId : factoryDroidOrgIdFromToken(parsed.token);
 				return {
 					token: parsed.token.trim(),
 					...(region && { region }),
@@ -250,4 +252,15 @@ export function parseFactoryDroidKey(raw: string): FactoryDroidKey {
 		...(recorded?.inferenceRegion && { inferenceRegion: recorded.inferenceRegion }),
 		...((orgId ?? recorded?.orgId) && { orgId: orgId ?? recorded?.orgId }),
 	};
+}
+
+/**
+ * Refuse a key that names no organization: droid signs in to one and names it
+ * on every request, so a request without it is not one droid could send.
+ */
+export function requireFactoryOrganization(key: FactoryDroidKey): void {
+	if (key.orgId) return;
+	throw new AIError.ConfigurationError(
+		"This key names no Factory organization. Remove the Factory key from models.yml and run `omp login factory-droid`.",
+	);
 }

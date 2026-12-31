@@ -16,7 +16,15 @@ import { DAY_MS, HOUR_MS, parseIsoTimestamp, throwOnUsageAuthFailure, usageStatu
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { toNumber } from "@oh-my-pi/pi-catalog/utils";
 import { isRecord } from "@oh-my-pi/pi-utils";
-import { FACTORY_DROID_REQUEST_SURFACE, factoryDroidApiBaseUrl, factoryDroidClientHeaders } from "./wire";
+import {
+	FACTORY_DROID_REQUEST_SURFACE,
+	factoryDroidApiBaseUrl,
+	factoryDroidClientHeaders,
+	factoryDroidOrgIdFromToken,
+} from "./wire";
+
+/** Id of the extra usage balance row, the one limit that is not a quota window. */
+export const EXTRA_BALANCE_LIMIT_ID = "factory-droid:extra-balance";
 
 const WINDOW_DEFS = [
 	{ key: "fiveHour", id: "5h", label: "5 Hour", durationMs: 5 * HOUR_MS },
@@ -87,7 +95,8 @@ export function parseFactoryDroidUsage(payload: unknown, fetchedAt = Date.now())
 			limits.push({
 				id: `factory-droid:${pool.key}:${windowDef.id}`,
 				label: `${pool.label} ${windowDef.label} window`,
-				scope: { provider: "factory-droid", windowId: window.id },
+				// `meter` keeps the two pools apart in omp's usage totals; an omp without it ignores the field.
+				scope: { provider: "factory-droid", windowId: window.id, meter: pool.key } as UsageLimit["scope"],
 				window,
 				amount,
 				status: usageStatus(usedFraction),
@@ -99,7 +108,7 @@ export function parseFactoryDroidUsage(payload: unknown, fetchedAt = Date.now())
 	if (balanceCents !== undefined && balanceCents > 0) {
 		const balanceUsd = balanceCents / 100;
 		limits.push({
-			id: "factory-droid:extra-balance",
+			id: EXTRA_BALANCE_LIMIT_ID,
 			label: "Extra usage balance",
 			scope: { provider: "factory-droid" },
 			amount: {
@@ -152,7 +161,8 @@ async function fetchFactoryDroidUsageReport(
 }
 
 export const factoryDroidUsageProvider: UsageProvider = {
-	cacheVersion: 4,
+	// Differs from the version of the provider omp once had built in, whose cached reports lack `meter`.
+	cacheVersion: 5,
 	id: "factory-droid",
 	supports(params: UsageFetchParams): boolean {
 		if (params.provider !== "factory-droid") return false;
@@ -164,7 +174,14 @@ export const factoryDroidUsageProvider: UsageProvider = {
 		const { credential } = params;
 		if (credential.type !== "oauth" || !credential.accessToken) return null;
 
-		const report = await fetchFactoryDroidUsageReport(credential.accessToken, ctx.fetch, params.signal, credential);
+		const orgId = credential.orgId ?? factoryDroidOrgIdFromToken(credential.accessToken);
+		// droid names its organization on this call.
+		if (!orgId) return null;
+
+		const report = await fetchFactoryDroidUsageReport(credential.accessToken, ctx.fetch, params.signal, {
+			region: credential.region,
+			orgId,
+		});
 		if (!report) {
 			ctx.logger?.warn("Factory Droid usage request failed", { provider: params.provider });
 			return null;

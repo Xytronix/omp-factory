@@ -1,7 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { BUILT_IN_API, PROVIDER_API, PROVIDER_ID } from "../src/constants";
-import { builtInSendsDroidToolNames, sendsDroidToolNames } from "../src/host-builtin";
 import { activateFactoryExtension, type HostBuiltIn } from "../src/index";
 
 interface Activation {
@@ -14,6 +13,7 @@ async function activate(builtIn: HostBuiltIn): Promise<Activation> {
 	const log = (level: string) => (message: string) => result.logs.push({ level, message });
 	const pi = {
 		logger: { info: log("info"), warn: log("warn"), error: log("error"), debug: log("debug") },
+		on() {},
 		registerProvider: (name: string, config: { api?: unknown; stream?: unknown; streamSimple?: unknown }) =>
 			result.registered.push({
 				name,
@@ -59,13 +59,18 @@ describe("activation", () => {
 	});
 });
 
-describe("built-in tool-name fix detection", () => {
-	it("finds no fix in the tested omp release, whose built-in Factory refuses", () => {
-		expect(builtInSendsDroidToolNames()).toBe(false);
+// An omp without a built-in provider lacks the module this check reads.
+const hostBuiltIn = await import("../src/host-builtin").catch(() => undefined);
+
+describe.skipIf(!hostBuiltIn)("built-in tool-name fix detection", () => {
+	it("finds the fix exactly where the built-in renames the tools Factory refuses", async () => {
+		const names = await import("@oh-my-pi/pi-ai/providers/factory-droid/tool-names" as string);
+		const encoded = names.factoryDroidToolNameCodec?.({ messages: [], tools: [{ name: "bash" }] }).encode("bash");
+		expect(hostBuiltIn!.builtInSendsDroidToolNames()).toBe(encoded === "Execute");
 	});
 
 	it("recognizes a built-in that exports the per-request tool-name codec", () => {
-		expect(sendsDroidToolNames({ factoryDroidToolNameCodec: () => ({}) })).toBe(true);
-		expect(sendsDroidToolNames({ sanitizeFactoryDroidToolName: (name: string) => name })).toBe(false);
+		expect(hostBuiltIn!.sendsDroidToolNames({ factoryDroidToolNameCodec: () => ({}) })).toBe(true);
+		expect(hostBuiltIn!.sendsDroidToolNames({ sanitizeFactoryDroidToolName: (name: string) => name })).toBe(false);
 	});
 });

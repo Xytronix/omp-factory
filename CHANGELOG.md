@@ -1,12 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.1.10
 
+- Factory is told when a session on one of its models is running or idle, and new sessions get a short title from Claude Haiku 5.5 on your Factory account, which uses a few credits. Both are on by default; `OMP_FACTORY_SESSION_SYNC=0` turns both off.
 - The image models Nano Banana 3 and Nano Banana 2.1 are available when your organization allows image generation. A policy that names Gemini 3 Pro Image also applies to Nano Banana 2.1, unless it names Nano Banana 2.1 itself.
 - Gemini image edits keep more of the original picture: the request now carries droid 1.42.0's full edit instructions.
 - GLM-5.4, Mistral 5 Flash, Mistral 5 Nano, MiniMax M3.1 Flash and Ergo 1.0 show their list price instead of $0.
 - Muse Spark 1.2 accepts images.
 - Gemini 4 Neon's context window is 983,040 tokens, as in droid, instead of 1,048,576.
+- With several signed-in accounts, each model uses the account with the most credits left in its own pool, Droid Core or Standard. A spent pool only pauses the models that draw on it. This needs an omp version that lets extensions choose accounts.
+- Models your organization blocks disappear from the list once it has been fetched, and you can sign in to several organizations with one Factory user. Both need a newer omp version.
+- omp's log says once which of these features your omp version lacks.
+- Images are kept under Factory's request size limit on every omp version, so requests with many screenshots are no longer refused.
+- Token counts and request sizes include the earlier reasoning a model really gets back, on omp versions that support it.
+- Prices follow announced price changes, and GPT-5.4 lists its real context window of 922,000 tokens on omp versions that support it.
+- Qwen3.8 Max can use tools.
+- Cancelling a request while the account's model routes load now stops at once and counts as cancelled, not as an error. Factory's account service can delay a request by 10 seconds at most.
+- GPT requests no longer carry an output limit, as in droid.
+- Custom headers are no longer sent. Requests carry only droid's headers with droid's values, whatever a caller, a setting or another extension sets, and omp no longer opens idle connections to Factory under its own user agent.
+- GPT models edit files with droid's `ApplyPatch` tool: one patch can change, create, delete and move several files, and is applied whole or not at all. Your own `edit.mode` or `edit.modelVariants` setting still decides when you have one. `edit.mode: sloppy` brings the previous behaviour back.
+- Factory models listed in `models.yml` go through the extension once you are signed in, and `remoteCompaction` there no longer sends to Factory. A Factory key without an organization is refused with a message.
+- Claude requests no longer ask for features droid never announces: hidden thinking, task budgets, context management and one-hour cache lifetimes outside the system prompt.
 
 ## 0.1.9
 

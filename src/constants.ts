@@ -21,6 +21,14 @@ export const PROVIDER_API = "factory-droid-ext";
  */
 export const BUILT_IN_API = "factory-droid-agent";
 
+/**
+ * Base URL of the provider's rows. The transport picks Factory's host per
+ * account and never sends here; a request that omp builds itself for a row
+ * (`api` or `transport` set in `models.yml`, before `rows.ts` could route it)
+ * fails to resolve instead of reaching Factory with omp's own headers.
+ */
+export const PROVIDER_BASE_URL = "https://factory-droid.invalid";
+
 /** Login display name. */
 export const PROVIDER_NAME = "Factory Droid (unofficial)";
 

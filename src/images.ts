@@ -19,10 +19,11 @@ import type { Api, Model, Usage } from "@oh-my-pi/pi-ai/types";
 import { calculateCost } from "@oh-my-pi/pi-catalog/models";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import { isRecord, readSseJson } from "@oh-my-pi/pi-utils";
-import { parseFactoryDroidKey } from "./credentials";
+import { parseFactoryDroidKey, requireFactoryOrganization } from "./credentials";
 import { hostRoot } from "./host-root";
 import { droidSdkHeaders } from "./transport/droid-wire";
 import { factoryDroidImageRoute } from "./transport/stream";
+import { FACTORY_DROID_RUNTIME_USER_AGENT } from "./wire";
 
 /** Reference images Factory's JSON edits contract accepts per request. */
 export const FACTORY_DROID_MAX_EDIT_IMAGES = 16;
@@ -157,7 +158,8 @@ async function openAIImageResult(
 				mimeType: typeof item.media_type === "string" ? item.media_type : "image/png",
 			});
 		} else if (typeof item.url === "string" && item.url.length > 0) {
-			const response = await fetchImpl(item.url, { signal });
+			// droid sets no user agent on plain fetches, so its runtime's default goes out.
+			const response = await fetchImpl(item.url, { headers: { "User-Agent": FACTORY_DROID_RUNTIME_USER_AGENT }, signal });
 			if (!response.ok) {
 				throw new AIError.ProviderHttpError(`Image download failed (${response.status})`, response.status, {
 					headers: response.headers,
@@ -183,7 +185,8 @@ export async function generateFactoryDroidImage(
 		options.apiKey,
 		async (rawKey): Promise<ImageGenerationResult & { blockReason?: string }> => {
 			const key = parseFactoryDroidKey(rawKey);
-			const route = await factoryDroidImageRoute(model, key, options.sessionId, options.fetch);
+			requireFactoryOrganization(key);
+			const route = await factoryDroidImageRoute(model, key, options.sessionId, options.fetch, options.signal);
 			validateReferences(model, request, route.wire === "openai-responses" && inputImages.length > 0);
 			// Model headers stay off the wire, as on chat: droid sends only its own.
 			const headers = {

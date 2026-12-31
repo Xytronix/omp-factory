@@ -22,6 +22,9 @@ export function encodeFactoryDroidCompletionsToolName(name: string, maxLength: n
 	return name.length > maxLength ? sanitizeFactoryDroidToolName(name, maxLength) : name;
 }
 
+/** Wire name of omp's `edit` tool in `apply_patch` mode. */
+export const PATCH_TOOL_NAME = "apply_patch";
+
 /**
  * Factory's usage policy check answers `403 content_policy_rejected` for any
  * request declaring a tool named exactly (case-sensitively) one of these keys
@@ -37,6 +40,8 @@ const DROID_TOOL_NAMES = new Map([
 	["grep", "Grep"],
 	["task", "Task"],
 	["web_search", "WebSearch"],
+	// Not refused: the name omp's `edit` goes by as a patch tool, which droid gives GPT models.
+	[PATCH_TOOL_NAME, "ApplyPatch"],
 ]);
 const DROID_TOOL_SOURCES = new Map([...DROID_TOOL_NAMES].map(([name, droid]) => [droid, name]));
 /** Blocked names with no Droid equivalent of their own. */
@@ -75,7 +80,10 @@ export interface FactoryDroidToolNameCodec {
  */
 export function factoryDroidToolNameCodec(context: Context): FactoryDroidToolNameCodec {
 	const names = new Set<string>();
-	for (const tool of context.tools ?? []) names.add(tool.name);
+	for (const tool of context.tools ?? []) {
+		names.add(tool.name);
+		if (tool.customWireName !== undefined) names.add(tool.customWireName);
+	}
 	for (const message of context.messages) {
 		if (message.role === "toolResult") names.add(message.toolName);
 		else if (message.role === "assistant") {

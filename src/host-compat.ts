@@ -85,7 +85,7 @@ export const HOST_REQUIREMENTS: readonly HostRequirement[] = [
 		usageShared,
 		["DAY_MS", "HOUR_MS", "WEEK_MS", "parseIsoTimestamp", "throwOnUsageAuthFailure", "usageStatus"],
 	],
-	["@oh-my-pi/pi-ai/utils/abort", abort, ["createAbortSourceTracker"]],
+	["@oh-my-pi/pi-ai/utils/abort", abort, ["createAbortSourceTracker", "raceWithSignal"]],
 	["@oh-my-pi/pi-ai/utils/event-stream", eventStream, ["AssistantMessageEventStream"]],
 	[
 		"@oh-my-pi/pi-ai/utils/idle-iterator",

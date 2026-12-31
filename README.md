@@ -39,8 +39,37 @@ omp login factory-droid
 - Every model is sent on the route Factory serves it on (Claude, GPT, Gemini or the chat-completions models), to the upstream your account's routing picks, with the request settings that route expects.
 - The model list follows your account: feature flags, the organization's model policy and its region.
 - omp's own identity line is not sent, and tools Factory's policy refuses by name (`read`, `bash`, `edit`, ...) are sent under Droid's tool names; calls come back under omp's names.
+- GPT models edit files with omp's `apply_patch` mode, sent as Droid's `ApplyPatch` tool, unless you set `edit.mode`, a matching `edit.modelVariants` pattern, `PI_EDIT_VARIANT` or `PI_STRICT_EDIT_MODE` yourself. omp's `write` tool stays available beside it.
 - Image generation with Factory's GPT Image and Gemini image models, when your organization allows it.
 - Each model's Standard Credits rate appears beside its price in the model picker, on omp versions that show a plan rate.
+- With several accounts, each model uses the one with the most credits left in its own pool (Droid Core or Standard). The extra usage balance is shown but never chosen for you.
+- Custom headers are not sent. Whatever you, omp or another extension sets (`headers` in `models.yml`, environment variables, settings, hooks), requests carry only the headers the `droid` CLI sends, with its values. An Anthropic feature that needs a beta header `droid` does not send, such as task budgets, is therefore not available. Settings and hooks that ask for such a feature are ignored too: `omitThinking` does not hide Claude's thinking, and `providers.cacheRetention: long` keeps only the system prompt cached for an hour. The extension cannot stop omp from contacting Factory itself, with omp's own headers, when `models.yml` adds a Factory model of your own with an `apiKey` while you are not signed in, or sets `discovery` or `api: openai-completions` for Factory, so do not configure Factory there. While the extension stays inactive (see Install), omp's own provider decides which headers go out.
+- Prompt caches are never refreshed between requests, because a refresh would cost credits.
+
+The 19.9.1-xy.1 fork includes features that upstream 19.9.1 lacks: account choice by credits, hiding models your organization blocks, one login per organization of the same user, and exact token counts for earlier reasoning. On older versions the extension works without them and says so once in omp's log.
+
+### Session status and titles
+
+While you work on a Factory model, the extension tells Factory whether the session is running or idle, as `droid` does. It also asks Claude Haiku 5.5 on your Factory account for a short title from the first 1,000 characters of a new session's first message, and names the omp session with it. That is one extra small request per new session, and it uses credits. A session that already has a title keeps it, a title you set always wins, and `--no-title` stops the title request.
+
+The status update carries only the session's id, its status and omp's process id. It never contains messages. Subagents are not reported.
+
+Both are on by default. To turn both off, start omp with:
+
+```sh
+OMP_FACTORY_SESSION_SYNC=0 omp
+```
+
+If omp is killed, or the connection fails, Factory may keep showing the session as running. After `/clear` or `/fresh`, updates and titles stop until you switch to another session or start a new one.
+
+### Generating images
+
+omp never picks a Factory image model by itself. To generate images with Factory, set `modelRoles.image` in omp's `config.yml`:
+
+```yaml
+modelRoles:
+  image: factory-droid/gpt-image-2.6-sunburst
+```
 
 ### Optional: Droid tools plus a workspace MCP server
 

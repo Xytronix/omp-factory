@@ -11,13 +11,14 @@
  *   Headers a host adds for other providers (`x-app`,
  *   `anthropic-dangerous-direct-browser-access`, `X-Claude-Code-Session-Id`,
  *   `X-Stainless-*`, explicit `Connection` / `Accept-Encoding`) never reach
- *   the wire.
- * - `anthropic-beta` order and top-level body key order.
+ *   the wire, and neither do headers a caller sets.
+ * - `anthropic-beta` values and order, and top-level body key order.
  * - Responses: `instructions` carries the Droid identity sentence alone and
  *   the full system prompt leads `input` as a developer message.
  */
 import type { SimpleStreamOptions } from "@oh-my-pi/pi-ai/types";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
+import { isRecord } from "@oh-my-pi/pi-utils";
 import type { FactoryDroidWire } from "../wire";
 import { DROID_SYSTEM_PREFIX } from "./identity";
 
@@ -41,8 +42,6 @@ const SDK_HEADER_NAMES = [
 	"x-message-call-type",
 	"x-provider-routing-source",
 	"x-session-id",
-	// Never sent by droid, but a compressed body is undecodable without it.
-	"Content-Encoding",
 ];
 
 const WIRE_HEADER_NAMES: Record<FactoryDroidSdkWire, ReadonlyMap<string, string>> = {
@@ -57,8 +56,8 @@ function nameMap(names: readonly string[]): ReadonlyMap<string, string> {
 
 /**
  * droid's `anthropic-beta` order: thinking controls, then model-tier betas,
- * then the refusal-fallback pair, with tool streaming last. Betas droid never
- * sends keep their relative order just before tool streaming.
+ * then the refusal-fallback pair, with tool streaming last. droid sends no
+ * other beta.
  */
 const ANTHROPIC_BETA_ORDER = [
 	"thinking-display-updates-2026-08-18",
@@ -70,56 +69,39 @@ const ANTHROPIC_BETA_ORDER = [
 	"fallback-credit-2026-06-01",
 	"fine-grained-tool-streaming-2025-05-14",
 ];
-const UNKNOWN_BETA_RANK = ANTHROPIC_BETA_ORDER.length - 1.5;
 
-function betaRank(beta: string): number {
-	const rank = ANTHROPIC_BETA_ORDER.indexOf(beta);
-	return rank < 0 ? UNKNOWN_BETA_RANK : rank;
-}
-
-/** A beta header value in droid's order. */
-export function droidBetaOrder(value: string): string {
-	const betas = value
-		.split(",")
-		.map(beta => beta.trim())
-		.filter(Boolean);
-	return betas.sort((a, b) => betaRank(a) - betaRank(b)).join(",");
+/** The betas of a header value that droid sends, in droid's order. */
+function droidBetas(value: string): string {
+	const betas = new Set(value.split(",").map(beta => beta.trim()));
+	return ANTHROPIC_BETA_ORDER.filter(beta => betas.has(beta)).join(",");
 }
 
 /**
  * The request headers droid sends on an SDK wire: the allowed names in
- * droid's spelling, `Accept: application/json`, and every header the caller
- * set explicitly (`callerNames`, lower-case) under its own spelling.
+ * droid's spelling, and `Accept: application/json`.
  */
 export function droidSdkHeaders(
 	wire: FactoryDroidSdkWire,
 	source: ConstructorParameters<typeof Headers>[0],
-	callerNames: ReadonlyMap<string, string> = new Map(),
 ): Record<string, string> {
 	const names = WIRE_HEADER_NAMES[wire];
 	const headers: Record<string, string> = { Accept: "application/json" };
 	for (const [name, value] of new Headers(source)) {
-		const wireName = callerNames.get(name) ?? names.get(name);
-		if (wireName === undefined) continue;
-		if (name === "accept" && !callerNames.has(name)) continue;
-		headers[wireName] = name === "anthropic-beta" ? droidBetaOrder(value) : value;
+		const wireName = names.get(name);
+		if (wireName === undefined || name === "accept") continue;
+		const wireValue = name === "anthropic-beta" ? droidBetas(value) : value;
+		if (wireValue) headers[wireName] = wireValue;
 	}
 	return headers;
 }
 
 /** Wrap a transport's fetch so its requests carry droid's header set (`droidSdkHeaders`). */
-export function droidWireFetch(
-	base: FetchImpl | undefined,
-	wire: FactoryDroidSdkWire,
-	callerHeaders: Record<string, string> | undefined,
-): FetchImpl {
+export function droidWireFetch(base: FetchImpl | undefined, wire: FactoryDroidSdkWire): FetchImpl {
 	const send = base ?? fetch;
-	const callerNames = new Map<string, string>();
-	for (const name in callerHeaders) callerNames.set(name.toLowerCase(), name);
 	const wrapped = (input: Parameters<FetchImpl>[0], init?: Parameters<FetchImpl>[1]) =>
 		send(input, {
 			...init,
-			headers: droidSdkHeaders(wire, init?.headers ?? (input instanceof Request ? input.headers : undefined), callerNames),
+			headers: droidSdkHeaders(wire, init?.headers ?? (input instanceof Request ? input.headers : undefined)),
 		});
 	return wrapped as FetchImpl;
 }
@@ -178,6 +160,85 @@ function droidResponsesSystem(body: Record<string, unknown>): Record<string, unk
 		input: [{ role: "developer", content: [{ type: "input_text", text: instructions }] }, ...input],
 		instructions: DROID_SYSTEM_PREFIX,
 	};
+}
+
+/** What the route put in a Messages body before a caller's payload hook ran. */
+export interface PlannedMessagesFields {
+	thinking: Record<string, unknown> | undefined;
+	/** The body carried `output_config.effort`. */
+	effort: boolean;
+	/** The body names refusal fallbacks. */
+	fallbacks: boolean;
+	/** A fast tier: `speed` and its beta ride every request. */
+	fastMode: boolean;
+}
+
+/** Top-level Messages fields that need a beta droid never sends. */
+const FOREIGN_MESSAGES_FIELDS = [
+	"anthropic_beta",
+	"betas",
+	"compaction",
+	"container",
+	"context_management",
+	"diagnostics",
+	"mcp_servers",
+] as const;
+
+/**
+ * A Messages body without the fields whose beta the headers do not announce,
+ * whichever setting or payload hook asked for them. The one-hour cache
+ * lifetime needs no beta where droid uses it, on the system prompt; the API
+ * wants longer lifetimes first, so the tools before it carry no breakpoint and
+ * messages keep the default lifetime.
+ */
+export function droidMessagesBody(source: Record<string, unknown>, planned: PlannedMessagesFields): Record<string, unknown> {
+	const body = { ...source };
+	for (const name of FOREIGN_MESSAGES_FIELDS) delete body[name];
+	if (!planned.fastMode) delete body.speed;
+	if (!planned.fallbacks) delete body.fallbacks;
+	else if (Array.isArray(body.fallbacks)) body.fallbacks = body.fallbacks.map(entry => ({ model: entry.model }));
+	if (isRecord(body.output_config)) {
+		const { effort } = body.output_config;
+		if (planned.effort && effort != null) body.output_config = { effort };
+		else delete body.output_config;
+	}
+	if (isRecord(body.thinking) && (body.thinking.type === "adaptive" || body.thinking.type === "enabled")) {
+		const { display: _display, block_binding: _binding, ...thinking } = body.thinking;
+		const { display, block_binding } = planned.thinking ?? {};
+		body.thinking = {
+			...thinking,
+			...(display !== undefined && { display }),
+			...(block_binding !== undefined && { block_binding }),
+		};
+	}
+	const { system, tools, messages } = body;
+	if (Array.isArray(system)) {
+		body.system = system.map(block => withCacheControl(block, ({ type, ttl }) => ({ type, ...(ttl === "1h" && { ttl }) })));
+		const longLived = (body.system as unknown[]).some(block => isRecord(block) && isRecord(block.cache_control) && block.cache_control.ttl);
+		if (Array.isArray(tools)) body.tools = tools.map(tool => withCacheControl(tool, longLived ? undefined : defaultLifetime));
+	} else if (Array.isArray(tools)) {
+		body.tools = tools.map(tool => withCacheControl(tool, defaultLifetime));
+	}
+	if (Array.isArray(messages)) {
+		body.messages = messages.map(message => {
+			if (!isRecord(message) || !Array.isArray(message.content)) return message;
+			const content = message.content.map(block => withCacheControl(block, defaultLifetime));
+			return content.some((block, index) => block !== (message.content as unknown[])[index]) ? { ...message, content } : message;
+		});
+	}
+	return body;
+}
+
+const defaultLifetime = ({ type }: Record<string, unknown>) => ({ type });
+
+/** `block` with its cache breakpoint rewritten, or dropped without `rewrite`; a block without one is returned as is. */
+function withCacheControl(
+	block: unknown,
+	rewrite: ((control: Record<string, unknown>) => Record<string, unknown>) | undefined,
+): unknown {
+	if (!isRecord(block) || !isRecord(block.cache_control)) return block;
+	const { cache_control, ...rest } = block;
+	return rewrite ? { ...rest, cache_control: rewrite(cache_control as Record<string, unknown>) } : rest;
 }
 
 type PayloadHook = NonNullable<SimpleStreamOptions["onPayload"]>;

@@ -53,12 +53,15 @@ import type {
 	ToolCall,
 	ToolChoice,
 } from "@oh-my-pi/pi-ai/types";
+import { raceWithSignal } from "@oh-my-pi/pi-ai/utils/abort";
 import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
 import { toolNamesByWire } from "@oh-my-pi/pi-ai/utils/tool-names";
 import { buildModel } from "@oh-my-pi/pi-catalog/build";
 import type { Effort, StandardEffort } from "@oh-my-pi/pi-catalog/effort";
 import { requireSupportedEffort } from "@oh-my-pi/pi-catalog/model-thinking";
-import { type FactoryDroidKey, parseFactoryDroidKey } from "../credentials";
+import { isRecord } from "@oh-my-pi/pi-utils";
+import { PROVIDER_BASE_URL } from "../constants";
+import { type FactoryDroidKey, parseFactoryDroidKey, requireFactoryOrganization } from "../credentials";
 import { type AccountRoster, accountRoster } from "../discovery";
 import { hostRoot } from "../host-root";
 import {
@@ -69,23 +72,24 @@ import {
 	registryModel,
 	resolveFactoryDroidRotation,
 } from "../registry/registry";
+import { observeFactoryRequest } from "../session-requests";
 import {
 	FACTORY_DROID_CLIENT_VERSION,
 	FACTORY_DROID_REQUEST_SURFACE,
 	FACTORY_DROID_USER_AGENT,
 	type FactoryDroidWire,
-	factoryDroidOrgIdFromToken,
 	factoryDroidWireBaseUrl,
 	jwtClaims,
 	resolveFactoryDroidInferenceRegion,
 } from "../wire";
-import { droidPayloadHook, droidUuid, droidWireFetch } from "./droid-wire";
+import { droidMessagesBody, droidPayloadHook, droidUuid, droidWireFetch } from "./droid-wire";
 import { streamFactoryDroidGemini } from "./gemini";
 import { DROID_SYSTEM_PREFIX, withoutOmpIdentity } from "./identity";
 import {
 	encodeFactoryDroidCompletionsToolName,
 	factoryDroidToolNameCodec,
 	hasDroidEquivalent,
+	PATCH_TOOL_NAME,
 	usesWorkspaceTools,
 } from "./tool-names";
 import { type WorkspaceTools, workspaceTools } from "./workspace-mcp";
@@ -99,6 +103,8 @@ const FACTORY_DROID_COMPLETIONS_TEMPERATURE = 1;
 
 /** Anthropic beta that carries `output_config.effort`. */
 const EFFORT_BETA = "effort-2025-11-24";
+const THINKING_DISPLAY_UPDATES_BETA = "thinking-display-updates-2026-08-18";
+const THINKING_BINDING_CONTROLS_BETA = "thinking-binding-controls-2026-08-01";
 
 type FetchImpl = NonNullable<SimpleStreamOptions["fetch"]>;
 
@@ -124,11 +130,12 @@ interface AccountScope {
 	configured: boolean;
 }
 
-/** Whether `baseUrl` is one of Factory's own hosts (or unset), which follow the account's residency. */
+/** Whether `baseUrl` is the provider's own, unset, or one of Factory's hosts, which follow the account's residency. */
 function isFactoryEndpoint(baseUrl: string | undefined, wire: FactoryDroidWire): boolean {
 	if (!baseUrl) return true;
 	const trimmed = baseUrl.replace(/\/+$/, "");
 	return (
+		trimmed === PROVIDER_BASE_URL ||
 		trimmed === "https://api.factory.ai" ||
 		trimmed === "https://api.eu.factory.ai" ||
 		trimmed === factoryDroidWireBaseUrl(wire, "global") ||
@@ -151,7 +158,7 @@ function scopeToAccount(
 	key: FactoryDroidKey,
 	roster: AccountRoster | null,
 ): AccountScope {
-	const orgId = key.orgId ?? factoryDroidOrgIdFromToken(key.token);
+	const { orgId } = key;
 	// Custom gateways keep their URL; Factory's own hosts follow residency.
 	const baseUrl = isFactoryEndpoint(model.baseUrl, wire) ? factoryDroidWireBaseUrl(wire, key.region) : model.baseUrl;
 	if (!registry) {
@@ -243,8 +250,15 @@ function resolveRoute(
 		// whatever the host resolves for this provider and api.
 		route.inner = {
 			...built,
-			...(registered?.compat && { compat: { ...built.compat, ...registered.compat } as typeof built.compat }),
+			...(registered?.compat && {
+				// Only the registry's fast tiers send fast mode and its beta.
+				compat: { ...built.compat, fastMode: undefined, ...registered.compat } as typeof built.compat,
+			}),
 			...(registered?.thinking && { thinking: registered.thinking }),
+			// droid sends GPT models no output cap.
+			...(model.id.startsWith("gpt-") && { omitMaxOutputTokens: true }),
+			// droid's freeform ApplyPatch is only known from OpenAI's own upstream; the others get a JSON function.
+			...(wire === "openai-responses" && upstream === "openai" && { applyPatchToolType: "freeform" as const }),
 			...(registered?.promptCache && { promptCache: { ...registered.promptCache } as typeof built.promptCache }),
 		};
 	}
@@ -333,7 +347,7 @@ const FACTORY_DROID_TURN_TRIGGER = "user_app";
  *   names one.
  * - side requests name their kind (`x-message-call-type`, e.g. `tool-call`).
  */
-function buildIdentityHeaders(input: {
+export function buildIdentityHeaders(input: {
 	upstream: string;
 	routingSource: "session_lock" | "configured_order" | "registry_default";
 	sessionUuid: string;
@@ -358,13 +372,6 @@ function buildIdentityHeaders(input: {
 		"x-provider-routing-source": input.routingSource,
 		"x-session-id": input.sessionUuid,
 	};
-}
-
-/** Set a header, replacing any spelling of the same name. */
-function setHeader(headers: Record<string, string>, name: string, value: string): void {
-	const lower = name.toLowerCase();
-	for (const existing in headers) if (existing.toLowerCase() === lower) delete headers[existing];
-	headers[name] = value;
 }
 
 function effortField(effort: string | undefined): Record<string, unknown> {
@@ -411,13 +418,10 @@ function asRegionUnavailableError(model: Model<Api>, errorMessage: string | unde
 }
 
 /**
- * Wrap the request fetch to apply one change to the final request body or
- * headers. Bodies that are not JSON text pass through untouched.
+ * Wrap the request fetch to apply one change to the final request body.
+ * Bodies that are not JSON text pass through untouched.
  */
-function rewritingFetch(
-	base: FetchImpl | undefined,
-	rewrite: (body: Record<string, unknown>, headers: Headers) => boolean,
-): FetchImpl {
+function rewritingFetch(base: FetchImpl | undefined, rewrite: (body: Record<string, unknown>) => boolean): FetchImpl {
 	const send = base ?? fetch;
 	const wrapped = async (input: Parameters<FetchImpl>[0], init?: Parameters<FetchImpl>[1]) => {
 		if (typeof init?.body !== "string") return send(input, init);
@@ -428,32 +432,39 @@ function rewritingFetch(
 			return send(input, init);
 		}
 		if (body === null || typeof body !== "object" || Array.isArray(body)) return send(input, init);
-		const headers = new Headers(init.headers);
-		const changed = rewrite(body as Record<string, unknown>, headers);
-		return send(input, changed ? { ...init, headers, body: JSON.stringify(body) } : { ...init, headers });
+		return send(input, rewrite(body as Record<string, unknown>) ? { ...init, body: JSON.stringify(body) } : init);
 	};
 	return wrapped as FetchImpl;
 }
 
+/** Whether a Messages body carries `output_config.effort`. */
+function carriesEffort(body: unknown): boolean {
+	const outputConfig = isRecord(body) ? body.output_config : undefined;
+	return isRecord(outputConfig) && outputConfig.effort != null;
+}
+
 /**
- * The effort beta rides a Messages request exactly when the route says so
- * and the body carries `output_config.effort`; the shared transport's own
- * heuristic would otherwise add it where the proxy does not expect it.
+ * Keep the thinking betas the shared transport derives from the final body to
+ * the ones in `planned`. The effort beta rides exactly when `sendsEffortBeta`
+ * says so; the transport's own heuristic would otherwise add it where the
+ * proxy does not expect it.
  */
-function effortBetaFetch(base: FetchImpl | undefined, effortBeta: boolean): FetchImpl {
-	return rewritingFetch(base, (body, headers) => {
-		const outputConfig = body.output_config;
-		const carriesEffort =
-			outputConfig !== null && typeof outputConfig === "object" && "effort" in outputConfig && outputConfig.effort != null;
+function plannedBetaFetch(base: FetchImpl, planned: readonly string[], sendsEffortBeta: () => boolean): FetchImpl {
+	const unplanned = [EFFORT_BETA, THINKING_DISPLAY_UPDATES_BETA, THINKING_BINDING_CONTROLS_BETA].filter(
+		beta => !planned.includes(beta),
+	);
+	const wrapped = (input: Parameters<FetchImpl>[0], init?: Parameters<FetchImpl>[1]) => {
+		const headers = new Headers(init?.headers);
 		const betas = (headers.get("anthropic-beta") ?? "")
 			.split(",")
 			.map(beta => beta.trim())
-			.filter(beta => beta && beta !== EFFORT_BETA);
-		if (effortBeta && carriesEffort) betas.push(EFFORT_BETA);
+			.filter(beta => beta && !unplanned.includes(beta));
+		if (sendsEffortBeta()) betas.push(EFFORT_BETA);
 		if (betas.length > 0) headers.set("anthropic-beta", betas.join(","));
 		else headers.delete("anthropic-beta");
-		return false;
-	});
+		return base(input, { ...init, headers });
+	};
+	return wrapped as FetchImpl;
 }
 
 /**
@@ -508,6 +519,7 @@ const FORWARDED_OPTION_NAMES = [
 	"streamFirstEventTimeoutMs",
 	"waitForTerminalDrain",
 	"textToolCalls",
+	"textCallLacksIntent",
 	"stallSignal",
 	"onDiscardedAttempt",
 ] as const;
@@ -613,11 +625,35 @@ function streamMessagesWire(a: Attempt, inner: Model<"anthropic-messages">): Ass
 			}) satisfies NonNullable<AnthropicOptions["onSseEvent"]>)
 		: undefined;
 	const effortBeta = a.route.compat?.effortBeta;
-	const wireFetch = droidWireFetch(a.forwarded.fetch, "anthropic-messages", a.options?.headers);
+	const wireFetch = droidWireFetch(a.forwarded.fetch, "anthropic-messages");
+	// Betas follow the model and route as in droid, not what a setting or a
+	// payload hook does to the body.
+	let sendsEffort = false;
+	const callerPayloadHook = options?.onPayload;
+	const thinkingBetas =
+		a.disabled && inner.compat.disabledThinking !== "adaptive"
+			? []
+			: [
+					...(inner.compat.supportsThinkingDisplayUpdates ? [THINKING_DISPLAY_UPDATES_BETA] : []),
+					...(inner.compat.supportsThinkingBindingControls && inner.thinking?.prefixBinding
+						? [THINKING_BINDING_CONTROLS_BETA]
+						: []),
+				];
 	return streamAnthropic(inner, a.context, {
 		...a.forwarded,
-		fetch: effortBeta === undefined ? wireFetch : effortBetaFetch(wireFetch, effortBeta),
-		onPayload: droidPayloadHook("anthropic-messages", a.options?.onPayload),
+		fetch: plannedBetaFetch(wireFetch, thinkingBetas, () => effortBeta === true && sendsEffort),
+		onPayload: droidPayloadHook("anthropic-messages", async (payload, model, signal) => {
+			sendsEffort = carriesEffort(payload);
+			// Read before the hook runs: a hook may change the payload in place.
+			const planned = {
+				thinking: isRecord(payload) && isRecord(payload.thinking) ? { ...payload.thinking } : undefined,
+				effort: sendsEffort,
+				fallbacks: refusalFallbacks !== undefined,
+				fastMode: inner.compat.fastMode === true,
+			};
+			const body = (await callerPayloadHook?.(payload, model, signal)) ?? payload;
+			return isRecord(body) ? droidMessagesBody(body, planned) : body;
+		}),
 		signal: fallbackAbort
 			? a.forwarded.signal
 				? AbortSignal.any([a.forwarded.signal, fallbackAbort.signal])
@@ -630,34 +666,31 @@ function streamMessagesWire(a: Attempt, inner: Model<"anthropic-messages">): Ass
 		anthropicPrefixMismatchBehavior: options?.anthropicPrefixMismatchBehavior,
 		omitDemotedReasoning: options?.omitDemotedReasoning,
 		anthropicCompaction: options?.anthropicCompaction,
-		// droid sends no `metadata` and no user profile header.
-		taskBudget: options?.taskBudget,
-		fallbackCreditRedemption: options?.fallbackCreditRedemption,
+		// droid sends no `metadata`, no user profile header and no task budget
+		// (whose beta it never sends).
 		anthropicSlowMode: options?.anthropicSlowMode,
 		thinkingEnabled: !a.disabled,
 		effort: outputEffort as AnthropicOptions["effort"],
 		// Token budgets come from the route's ladder; adaptive thinking has none.
 		thinkingBudgetTokens: adaptive || effort === undefined ? undefined : inner.thinking?.effortBudgets?.[effort],
 		// droid asks for progress updates on the models that offer them and
-		// summaries elsewhere (the shared transport's default); an explicit
-		// hide is forwarded.
-		thinkingDisplay: options?.hideThinkingSummary
-			? "omitted"
-			: inner.compat.supportsThinkingDisplayUpdates
-				? "updates"
-				: undefined,
+		// summaries elsewhere (the shared transport's default). It never hides
+		// them, so `hideThinkingSummary` is not read.
+		thinkingDisplay: inner.compat.supportsThinkingDisplayUpdates ? "updates" : undefined,
 		// Native sends the interleaved beta only while a thinking config is on
 		// the wire, and strips it once the history stops being thinking-led.
 		interleavedThinking:
 			style === "budget-interleaved" && effort !== undefined && !shouldStripThinkingHistory(a.context.messages),
-		// Native refusal fallbacks send the chain and the fallback-credit beta
-		// even without a credit token; the transport adds server-side-fallback.
+		// Native refusal fallbacks send the chain and both fallback betas even
+		// without a credit token.
 		...(refusalFallbacks ? { fallbacks: refusalFallbacks } : {}),
 		betas: [
 			...(policy.anthropicToolStreamingBeta && a.context.tools?.length
 				? ["fine-grained-tool-streaming-2025-05-14"]
 				: []),
-			...(refusalFallbacks ? ["fallback-credit-2026-06-01"] : []),
+			// Sent even when `disableServerSideFallback` leaves the chain out: only the chain names a model to switch to.
+			...(fallbackModels.length > 0 ? ["server-side-fallback-2026-06-01", "fallback-credit-2026-06-01"] : []),
+			...thinkingBetas,
 		],
 		temperature: options?.temperature,
 		stopSequences: options?.stopSequences,
@@ -674,7 +707,7 @@ function streamResponsesWire(a: Attempt, inner: Model<"openai-responses">): Assi
 	const tools = a.context.tools?.map(tool => ({ ...tool, strict: false }));
 	return streamOpenAIResponses(inner, tools ? { ...a.context, tools } : a.context, {
 		...a.forwarded,
-		fetch: droidWireFetch(a.forwarded.fetch, "openai-responses", a.options?.headers),
+		fetch: droidWireFetch(a.forwarded.fetch, "openai-responses"),
 		onPayload: droidPayloadHook("openai-responses", a.options?.onPayload),
 		sessionId: sessionUuid,
 		reasoning: effort,
@@ -704,18 +737,36 @@ function streamResponsesWire(a: Attempt, inner: Model<"openai-responses">): Assi
 	});
 }
 
-/** Rename every tool the request carries: declarations, replayed calls and their results. */
+/**
+ * Rename every tool the request carries: declarations, replayed calls and their results.
+ * Only omp's patch tool stays a custom tool: droid sends no other, so `edit` in another mode
+ * is a JSON function, and so is a custom call of it that another provider recorded.
+ */
 export function encodeContextToolNames(context: Context, encode: (name: string) => string): Context {
 	return {
 		...context,
-		tools: context.tools?.map(tool => ({ ...tool, name: encode(tool.name) })),
+		tools: context.tools?.map(tool => ({
+			...tool,
+			name: encode(tool.name),
+			...(tool.customWireName === PATCH_TOOL_NAME
+				? { customWireName: encode(tool.customWireName) }
+				: tool.customFormat && { customFormat: undefined, customWireName: undefined }),
+		})),
 		messages: context.messages.map(message => {
 			if (message.role === "toolResult") return { ...message, toolName: encode(message.toolName) };
 			if (message.role !== "assistant") return message;
 			return {
 				...message,
 				content: message.content.map(block =>
-					block.type === "toolCall" ? { ...block, name: encode(block.name) } : block,
+					block.type === "toolCall"
+						? {
+								...block,
+								name: encode(block.name),
+								...(block.customWireName !== undefined && {
+									customWireName: block.customWireName === PATCH_TOOL_NAME ? encode(PATCH_TOOL_NAME) : undefined,
+								}),
+							}
+						: block,
 				),
 			};
 		}),
@@ -739,6 +790,7 @@ export function toolCallNameDecoder(decode: (name: string) => string): (event: A
 	const decodeCall = (block: ToolCall) => {
 		if (decoded.get(block) === block.name) return;
 		block.name = decode(block.name);
+		if (block.customWireName !== undefined) block.customWireName = decode(block.customWireName);
 		decoded.set(block, block.name);
 	};
 	const decodeMessage = (message: AssistantMessage) => {
@@ -773,9 +825,9 @@ function streamCompletionsWire(a: Attempt, inner: Model<"openai-completions">): 
 			...a.forwarded,
 			fetch:
 				synthetic === undefined
-					? droidWireFetch(a.forwarded.fetch, "openai-completions", options?.headers)
+					? droidWireFetch(a.forwarded.fetch, "openai-completions")
 					: syntheticReasoningFetch(
-							droidWireFetch(a.forwarded.fetch, "openai-completions", options?.headers),
+							droidWireFetch(a.forwarded.fetch, "openai-completions"),
 							typeof reasoningField === "string" ? reasoningField : "reasoning_content",
 							synthetic,
 						),
@@ -850,13 +902,14 @@ export async function factoryDroidImageRoute(
 	key: FactoryDroidKey,
 	sessionId: string | undefined,
 	fetchImpl?: FetchImpl,
+	signal?: AbortSignal,
 ): Promise<FactoryDroidImageRoute> {
 	const registry = registryModel(model.requestModelId ?? model.id);
 	const wire = registry?.policy.wire;
 	if (!registry?.policy.image || (wire !== "openai-responses" && wire !== "google-generate")) {
 		throw new AIError.ValidationError(`Factory Droid ${model.id} is not an image generation model`);
 	}
-	const roster = await accountRoster(key, fetchImpl);
+	const roster = await raceWithSignal(accountRoster(key, fetchImpl), signal);
 	const scope = scopeToAccount(model, registry, wire, key, roster);
 	const policy = registry.routes[scope.upstream]?.request ?? {};
 	const requestId = crypto.randomUUID();
@@ -904,7 +957,10 @@ export function streamFactoryDroid(
 			const key = parseFactoryDroidKey(rawKey);
 			const registry = registryModel(model.requestModelId ?? model.id);
 			const wire = registry?.policy.wire ?? "openai-completions";
-			const roster = await accountRoster(key, options?.fetch);
+			// A custom gateway may take a key of its own.
+			if (isFactoryEndpoint(model.baseUrl, wire)) requireFactoryOrganization(key);
+			// The roster is shared by every request of the account: a cancelled one stops waiting without ending the fetch.
+			const roster = await raceWithSignal(accountRoster(key, options?.fetch), options?.signal);
 			const scope = scopeToAccount(model, registry, wire, key, roster);
 			const requestId = crypto.randomUUID();
 			const sessionUuid = options?.sessionId ? factoryDroidSessionUuid(options.sessionId, key, scope.orgId) : requestId;
@@ -935,6 +991,8 @@ export function streamFactoryDroid(
 				if (value !== undefined) passed[name] = value;
 			}
 			forwarded.maxTokens = options?.maxTokens ?? scope.model.maxTokens ?? undefined;
+			const turnId = options?.sessionId ? factoryDroidTurnId(sessionUuid, context.messages) : requestId;
+			// `options.headers` is not read: droid's own headers are all that goes out.
 			forwarded.headers = buildIdentityHeaders({
 				upstream: scope.upstream,
 				// The upstream locks for the session once a turn has been served.
@@ -945,12 +1003,21 @@ export function streamFactoryDroid(
 						: "registry_default",
 				sessionUuid,
 				requestId,
-				turnId: options?.sessionId ? factoryDroidTurnId(sessionUuid, context.messages) : requestId,
+				turnId,
 				orgId: scope.orgId,
 				openaiPlatformHeader: route.policy.openaiPlatformHeader,
 			});
-			if (options?.headers) {
-				for (const name in options.headers) setHeader(forwarded.headers, name, options.headers[name]);
+			// A custom gateway's key is not Factory's to see.
+			if (options?.sessionId && isFactoryEndpoint(model.baseUrl, wire)) {
+				observeFactoryRequest({
+					sessionId: options.sessionId,
+					key: { ...key, orgId: scope.orgId },
+					sessionUuid,
+					turnId,
+					messages: context.messages,
+					signal: options.signal,
+					fetch: options.fetch ?? fetch,
+				});
 			}
 			const encodedContext = encodeContextToolNames(
 				{
@@ -1015,10 +1082,22 @@ export function streamFactoryDroid(
 			}
 		} catch (error) {
 			await workspace?.cancel();
-			const message = createProviderErrorMessage(model, error);
+			const result = await AIError.finalize(error, {
+				api: model.api,
+				provider: model.provider,
+				model: model.id,
+				signal: options?.signal,
+			});
+			const message: AssistantMessage = {
+				...createProviderErrorMessage(model, error),
+				stopReason: result.stopReason,
+				errorStatus: result.status,
+				errorId: result.id,
+				errorMessage: result.message,
+			};
 			const regionMessage = asRegionUnavailableError(model, message.errorMessage);
 			if (regionMessage != null) message.errorMessage = regionMessage;
-			stream.push({ type: "error", reason: "error", error: message });
+			stream.push({ type: "error", reason: result.stopReason, error: message });
 			stream.end();
 		}
 	})();

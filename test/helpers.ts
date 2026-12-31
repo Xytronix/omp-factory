@@ -1,6 +1,6 @@
 import type { AssistantMessage, Context, Model } from "@oh-my-pi/pi-ai/types";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
-import { PROVIDER_ID } from "../src/constants";
+import { PROVIDER_BASE_URL, PROVIDER_ID } from "../src/constants";
 import { toModelConfig } from "../src/discovery";
 import { registryModel } from "../src/registry/registry";
 import { streamFactoryDroid } from "../src/transport/stream";
@@ -66,7 +66,7 @@ export function factoryModel(id: string): Model {
 	const entry = registryModel(id);
 	if (!entry) throw new Error(`no registry model ${id}`);
 	const config = toModelConfig(entry);
-	return { ...config, provider: PROVIDER_ID, baseUrl: "https://api.factory.ai" } as Model;
+	return { ...config, provider: PROVIDER_ID, baseUrl: PROVIDER_BASE_URL } as Model;
 }
 
 /** Stream one request and collect its final message. */
