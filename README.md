@@ -60,7 +60,7 @@ Both features are enabled by default. Set these environment variables before sta
 
 | Variable | Effect |
 |---|---|
-| `OMP_FACTORY_TITLE_MODEL` | Factory Claude model ID for titles. Defaults to `claude-haiku-5-5` (Claude Haiku 5.5). For example, `claude-sonnet-5-5`. Unknown models, unsupported routes and Haiku 4.5 are never requested. |
+| `OMP_FACTORY_TITLE_MODEL` | Factory model ID for titles. Defaults to `gpt-6-luna` (GPT 6 Luna). Accepts any Factory text model your account can use, for example `claude-haiku-5-5` or `gemini-3.8-flash`. Unknown models and image models are never requested. If the model fails or takes longer than 10 seconds, Factory does not retry or try another model. |
 | `OMP_FACTORY_SESSION_TITLE=0` | Disable Factory title generation only. omp can still name sessions unless you use `--no-title`. |
 | `OMP_FACTORY_SESSION_STATUS=0` | Disable running and idle updates only. |
 | `OMP_FACTORY_SESSION_SYNC=0` | Disable both Factory features, regardless of the other settings. |

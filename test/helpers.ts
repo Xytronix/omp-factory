@@ -148,6 +148,24 @@ export function responsesChunks(text: string): string[] {
 	];
 }
 
+/** A complete Responses stream with one message item. */
+export function responsesText(text: string): string[] {
+	const item = { id: "msg_1", type: "message", role: "assistant" };
+	return [
+		JSON.stringify({ type: "response.output_item.added", output_index: 0, item: { ...item, content: [] } }),
+		JSON.stringify({ type: "response.output_text.delta", output_index: 0, item_id: item.id, delta: text }),
+		JSON.stringify({
+			type: "response.output_item.done",
+			output_index: 0,
+			item: { ...item, content: [{ type: "output_text", text, annotations: [] }] },
+		}),
+		JSON.stringify({
+			type: "response.completed",
+			response: { status: "completed", usage: { input_tokens: 9, output_tokens: 4, total_tokens: 13 } },
+		}),
+	];
+}
+
 export function geminiChunks(text: string): string[] {
 	return [
 		JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text }] } }] }),

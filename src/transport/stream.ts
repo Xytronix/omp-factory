@@ -112,6 +112,11 @@ type FetchImpl = NonNullable<SimpleStreamOptions["fetch"]>;
 export type FactoryDroidOptions = SimpleStreamOptions & {
 	/** Omit refusal fallbacks and reject responses served by another model before forwarding their content. */
 	disableServerSideFallback?: boolean;
+	/**
+	 * A one-shot request beside a session's chat, such as its title: sent under these ids and call
+	 * type, in a single HTTP attempt. Leave `sessionId` out, so it is not observed as a chat turn.
+	 */
+	sideRequest?: { callType: string; sessionUuid: string; turnId: string };
 };
 
 function requireUpstream(upstream: string | undefined): string {
@@ -523,6 +528,33 @@ const FORWARDED_OPTION_NAMES = [
 	"stallSignal",
 	"onDiscardedAttempt",
 ] as const;
+
+/**
+ * Limit a request to one HTTP attempt. The shared transports retry failed statuses, dropped
+ * connections, malformed streams and empty replies by themselves; here each of those ends the request.
+ */
+function sendOnce(forwarded: ForwardedOptions): void {
+	const send = forwarded.fetch ?? fetch;
+	const ended = new AbortController();
+	let sent = false;
+	const once = async (input: Parameters<FetchImpl>[0], init?: Parameters<FetchImpl>[1]) => {
+		if (sent) ended.abort();
+		ended.signal.throwIfAborted();
+		sent = true;
+		try {
+			const response = await send(input, { ...init, redirect: "error" });
+			if (!response.ok) ended.abort();
+			return response;
+		} catch (error) {
+			ended.abort();
+			throw error;
+		}
+	};
+	forwarded.fetch = once as FetchImpl;
+	forwarded.signal = forwarded.signal ? AbortSignal.any([forwarded.signal, ended.signal]) : ended.signal;
+	// Reported before the transport's backoff, which the abort cuts short.
+	forwarded.onProviderRetry = () => ended.abort();
+}
 
 /** One resolved request attempt, shared by every wire encoder. */
 interface Attempt {
@@ -962,8 +994,11 @@ export function streamFactoryDroid(
 			// The roster is shared by every request of the account: a cancelled one stops waiting without ending the fetch.
 			const roster = await raceWithSignal(accountRoster(key, options?.fetch), options?.signal);
 			const scope = scopeToAccount(model, registry, wire, key, roster);
-			const requestId = crypto.randomUUID();
-			const sessionUuid = options?.sessionId ? factoryDroidSessionUuid(options.sessionId, key, scope.orgId) : requestId;
+			const side = options?.sideRequest;
+			const requestId = side ? `oneshot-assistant-${Date.now()}` : crypto.randomUUID();
+			const sessionUuid =
+				side?.sessionUuid ??
+				(options?.sessionId ? factoryDroidSessionUuid(options.sessionId, key, scope.orgId) : requestId);
 			const systemPrompt = context.systemPrompt ?? [];
 			const route = resolveRoute(model, registry, scope, wire);
 			// Factory's usage policy rejects some caller tool names; every wire
@@ -991,7 +1026,9 @@ export function streamFactoryDroid(
 				if (value !== undefined) passed[name] = value;
 			}
 			forwarded.maxTokens = options?.maxTokens ?? scope.model.maxTokens ?? undefined;
-			const turnId = options?.sessionId ? factoryDroidTurnId(sessionUuid, context.messages) : requestId;
+			if (side) sendOnce(forwarded);
+			const turnId =
+				side?.turnId ?? (options?.sessionId ? factoryDroidTurnId(sessionUuid, context.messages) : requestId);
 			// `options.headers` is not read: droid's own headers are all that goes out.
 			forwarded.headers = buildIdentityHeaders({
 				upstream: scope.upstream,
@@ -1006,6 +1043,7 @@ export function streamFactoryDroid(
 				turnId,
 				orgId: scope.orgId,
 				openaiPlatformHeader: route.policy.openaiPlatformHeader,
+				callType: side?.callType,
 			});
 			// A custom gateway's key is not Factory's to see.
 			if (options?.sessionId && isFactoryEndpoint(model.baseUrl, wire)) {

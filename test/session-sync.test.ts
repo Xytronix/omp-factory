@@ -4,7 +4,7 @@ import type { AssistantMessage, Context, Model } from "@oh-my-pi/pi-ai/types";
 import type { FetchImpl } from "@oh-my-pi/pi-catalog/types";
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { registerSessionSync } from "../src/session-sync";
-import { anthropicChunks, type CapturedRequest, factoryFetch, factoryModel, responsesChunks, run, WORKOS_TOKEN, workosJwt } from "./helpers";
+import { anthropicText, type CapturedRequest, factoryFetch, factoryModel, geminiChunks, responsesChunks, responsesText, run, WORKOS_TOKEN, workosJwt } from "./helpers";
 
 const ENV_NAMES = ["OMP_FACTORY_SESSION_SYNC", "OMP_FACTORY_SESSION_STATUS", "OMP_FACTORY_SESSION_TITLE", "OMP_FACTORY_TITLE_MODEL", "PI_NO_TITLE"] as const;
 const savedEnv = ENV_NAMES.map(name => [name, process.env[name]] as const);
@@ -75,16 +75,16 @@ function session(options: SessionOptions = {}): TestSession {
 		},
 	};
 	const chat = factoryFetch(captured, responsesChunks("ok"));
-	const title = factoryFetch(
-		captured,
-		anthropicChunks([
-			{ type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "Parser fix" } },
-			{ type: "message_delta", delta: { stop_reason: "end_turn" }, usage: { output_tokens: 2 } },
-		]),
-	);
 	const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
 		if (new Headers(init?.headers).get("x-message-call-type") === "session-title-generation") {
-			const response = await title(input, init);
+			// A complete reply in the format of the route the title request took.
+			const url = String(input);
+			const chunks = url.endsWith("/messages")
+				? anthropicText("Parser fix", process.env.OMP_FACTORY_TITLE_MODEL)
+				: url.endsWith("/generate")
+					? geminiChunks("Parser fix")
+					: responsesText("Parser fix");
+			const response = await factoryFetch(captured, chunks)(input, init);
 			await options.titleGate;
 			return response;
 		}
@@ -117,17 +117,18 @@ function session(options: SessionOptions = {}): TestSession {
 	};
 }
 
-/** Turn the event loop until `done`; every request is answered in memory, so no clock is involved. */
+/** Turn the event loop until `done`; the first request on a route also loads its transport, so turns are not counted. */
 async function until(done: () => boolean): Promise<void> {
-	for (let turns = 0; !done(); turns++) {
-		if (turns > 1_000) throw new Error("the expected requests never came");
+	const deadline = Date.now() + 4_000;
+	while (!done()) {
+		if (Date.now() > deadline) throw new Error("the expected requests never came");
 		await setImmediate();
 	}
 }
 
 /** Turn the event loop often enough for an unwanted request or rename to show. */
 async function settle(): Promise<void> {
-	for (let turns = 0; turns < 50; turns++) await setImmediate();
+	for (let turns = 0; turns < 200; turns++) await setImmediate();
 }
 
 const states = (s: TestSession) => s.statuses().map(({ operation }) => operation.droidStatus);
@@ -170,7 +171,7 @@ it("reports running and idle by default, as droid does, and names a new session 
 	expect(s.statuses()).toHaveLength(2);
 	expect(s.titles()).toHaveLength(1);
 	expect(s.titles()[0].headers["x-session-id"]).toBe(String(sessionId));
-	expect(s.titles()[0].body.model).toBe("claude-haiku-5-5");
+	expect(s.titles()[0].body.model).toBe("gpt-6-luna");
 	expect(s.names).toEqual([{ name: "Parser fix", source: "auto" }]);
 });
 
@@ -200,9 +201,9 @@ it("keeps status independent from titles and leaves disabled titles unclaimed", 
 	expect(s.titles()).toEqual([]);
 });
 
-it("uses the configured model without sending status or racing concurrent prompts", async () => {
+it.each(["claude-sonnet-5-5", "gemini-3.8-flash"])("uses the configured %s without sending status or racing concurrent prompts", async configured => {
 	process.env.OMP_FACTORY_SESSION_STATUS = "0";
-	process.env.OMP_FACTORY_TITLE_MODEL = "claude-sonnet-5-5";
+	process.env.OMP_FACTORY_TITLE_MODEL = configured;
 	const gate = Promise.withResolvers<void>();
 	const s = session({ titleGate: gate.promise });
 	await s.start();
@@ -210,7 +211,7 @@ it("uses the configured model without sending status or racing concurrent prompt
 	await s.end();
 	gate.resolve();
 	await until(() => s.names.length === 1);
-	expect(s.titles().map(call => call.body.model)).toEqual(["claude-sonnet-5-5"]);
+	expect(s.titles().map(call => call.body.model)).toEqual([configured]);
 	expect(s.statuses()).toEqual([]);
 });
 
@@ -226,13 +227,14 @@ it("leaves titles to omp when it owns the request or lacks coordination", async 
 	}
 });
 
-it("never sends a retired Haiku or unsupported model, even on a second prompt", async () => {
-	for (const model of ["claude-haiku-4-5-20251001", "claude-haiku-4-5", "gpt-6-luna-fast", "unknown"]) {
+it("never requests a title from an unknown or image model, even on a second prompt", async () => {
+	for (const model of ["unknown", "gpt-image-2.6-flare"]) {
 		process.env.OMP_FACTORY_TITLE_MODEL = model;
 		const s = session();
 		await s.start();
 		await s.ask();
 		await s.ask();
+		await settle();
 		expect(s.titles()).toEqual([]);
 	}
 });
