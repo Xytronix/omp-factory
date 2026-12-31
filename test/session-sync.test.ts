@@ -6,7 +6,7 @@ import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { registerSessionSync } from "../src/session-sync";
 import { anthropicChunks, type CapturedRequest, factoryFetch, factoryModel, responsesChunks, run, WORKOS_TOKEN, workosJwt } from "./helpers";
 
-const ENV_NAMES = ["OMP_FACTORY_SESSION_SYNC", "PI_NO_TITLE"] as const;
+const ENV_NAMES = ["OMP_FACTORY_SESSION_SYNC", "OMP_FACTORY_SESSION_STATUS", "OMP_FACTORY_SESSION_TITLE", "OMP_FACTORY_TITLE_MODEL", "PI_NO_TITLE"] as const;
 const savedEnv = ENV_NAMES.map(name => [name, process.env[name]] as const);
 const model = factoryModel("gpt-6-luna-fast");
 const opening: Context = { messages: [{ role: "user", content: "fix the parser", attribution: "user", timestamp: 1 }] };
@@ -30,6 +30,7 @@ interface SessionOptions {
 	name?: string;
 	titleGate?: Promise<void>;
 	failStatus?: boolean;
+	claim?: (() => boolean) | null;
 }
 
 interface TestSession {
@@ -51,6 +52,7 @@ function session(options: SessionOptions = {}): TestSession {
 	const captured: CapturedRequest[] = [];
 	const names: { name: string; source: string }[] = [];
 	const state = { id: crypto.randomUUID() as string, name: options.name, idle: true, provider: model.provider as string };
+	const claimed = new Set<string>();
 	const ctx = {
 		agent: { kind: options.kind ?? "main" },
 		isIdle: () => state.idle,
@@ -60,6 +62,11 @@ function session(options: SessionOptions = {}): TestSession {
 		sessionManager: {
 			getSessionId: () => state.id,
 			getSessionName: () => state.name,
+			claimAutoTitle: options.claim === null ? undefined : options.claim ?? (() => {
+				if (claimed.has(state.id)) return false;
+				claimed.add(state.id);
+				return true;
+			}),
 			setSessionName: async (name: string, source: string) => {
 				names.push({ name, source });
 				state.name = name;
@@ -163,11 +170,14 @@ it("reports running and idle by default, as droid does, and names a new session 
 	expect(s.statuses()).toHaveLength(2);
 	expect(s.titles()).toHaveLength(1);
 	expect(s.titles()[0].headers["x-session-id"]).toBe(String(sessionId));
+	expect(s.titles()[0].body.model).toBe("claude-haiku-5-5");
 	expect(s.names).toEqual([{ name: "Parser fix", source: "auto" }]);
 });
 
 it("sends neither status nor title with OMP_FACTORY_SESSION_SYNC=0", async () => {
 	process.env.OMP_FACTORY_SESSION_SYNC = "0";
+	process.env.OMP_FACTORY_SESSION_STATUS = "1";
+	process.env.OMP_FACTORY_SESSION_TITLE = "1";
 	const s = session();
 	await s.start();
 	await s.ask();
@@ -175,6 +185,56 @@ it("sends neither status nor title with OMP_FACTORY_SESSION_SYNC=0", async () =>
 	await settle();
 	expect(s.handlers.size).toBe(0);
 	expect([s.statuses().length, s.titles().length, s.names.length]).toEqual([0, 0, 0]);
+});
+
+it("keeps status independent from titles and leaves disabled titles unclaimed", async () => {
+	process.env.OMP_FACTORY_SESSION_TITLE = "0";
+	let claims = 0;
+	const s = session({ claim: () => { claims++; return true; } });
+	await s.start();
+	await s.ask();
+	await s.end();
+	await until(() => s.statuses().length === 2);
+	expect(states(s)).toEqual(["running", "idle"]);
+	expect(claims).toBe(0);
+	expect(s.titles()).toEqual([]);
+});
+
+it("uses the configured model without sending status or racing concurrent prompts", async () => {
+	process.env.OMP_FACTORY_SESSION_STATUS = "0";
+	process.env.OMP_FACTORY_TITLE_MODEL = "claude-sonnet-5-5";
+	const gate = Promise.withResolvers<void>();
+	const s = session({ titleGate: gate.promise });
+	await s.start();
+	await Promise.all([s.ask(), s.ask()]);
+	await s.end();
+	gate.resolve();
+	await until(() => s.names.length === 1);
+	expect(s.titles().map(call => call.body.model)).toEqual(["claude-sonnet-5-5"]);
+	expect(s.statuses()).toEqual([]);
+});
+
+it("leaves titles to omp when it owns the request or lacks coordination", async () => {
+	for (const claim of [() => false, null]) {
+		const s = session({ claim });
+		await s.start();
+		await s.ask();
+		await s.end();
+		await until(() => s.statuses().length === 2);
+		expect(s.titles()).toEqual([]);
+		expect(s.names).toEqual([]);
+	}
+});
+
+it("never sends a retired Haiku or unsupported model, even on a second prompt", async () => {
+	for (const model of ["claude-haiku-4-5-20251001", "claude-haiku-4-5", "gpt-6-luna-fast", "unknown"]) {
+		process.env.OMP_FACTORY_TITLE_MODEL = model;
+		const s = session();
+		await s.start();
+		await s.ask();
+		await s.ask();
+		expect(s.titles()).toEqual([]);
+	}
 });
 
 it("ignores subagents, side requests, other providers' turns, custom gateways and cancelled requests", async () => {
@@ -262,9 +322,11 @@ it("drops a title that arrives after a rename, a session switch or a cancel", as
 			s.state.id = crypto.randomUUID();
 			return s.emit("session_switch", { reason: "new" });
 		},
+		() => { process.env.PI_NO_TITLE = "1"; },
 		() => cancel.abort(),
 	];
 	for (const interrupt of interruptions) {
+		delete process.env.PI_NO_TITLE;
 		const gate = Promise.withResolvers<void>();
 		const s = session({ titleGate: gate.promise });
 		await s.start();

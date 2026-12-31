@@ -14,13 +14,15 @@ const STATUS_TIMEOUT_MS = 5_000;
 /** omp gives `session_shutdown` handlers two seconds. */
 const SHUTDOWN_FLUSH_MS = 1_500;
 
-/** omp's session manager can record a title as generated; the extension API only records user titles. */
+/** Older hosts cannot arbitrate title requests. Leave naming to omp on those hosts. */
 interface AutoTitleManager {
+	claimAutoTitle(): boolean;
 	setSessionName(name: string, source: "auto"): Promise<boolean>;
 }
 
-function recordsAutoTitles(manager: object): manager is AutoTitleManager {
-	return "setSessionName" in manager && typeof manager.setSessionName === "function";
+function coordinatesTitles(manager: object): manager is AutoTitleManager {
+	return "claimAutoTitle" in manager && typeof manager.claimAutoTitle === "function" &&
+		"setSessionName" in manager && typeof manager.setSessionName === "function";
 }
 
 /** The user's opening text; undefined once the session has a reply, or when it opened without text. */
@@ -41,7 +43,6 @@ class SessionSync {
 	#sessionId: string | undefined;
 	/** Latest request of the Factory session last reported `running`. */
 	#running: FactorySessionRequest | undefined;
-	#titleTriedFor: string | undefined;
 	#title = new AbortController();
 	readonly #writerId = crypto.randomUUID();
 	#nextOpId = 0;
@@ -91,31 +92,34 @@ class SessionSync {
 		// A side request (a compaction, omp's own titles) can share the session id
 		// while no turn runs, or while the turn runs on another provider.
 		if (!ctx || ctx.isIdle() || ctx.model?.provider !== PROVIDER_ID || request.signal?.aborted) return;
-		const changed = this.#running?.sessionUuid !== request.sessionUuid;
-		// Another account took over, and each account has a Factory session of its own.
-		if (changed) this.idle();
-		this.#running = request;
-		if (changed) this.#report("running", request);
-		void this.#nameSession(ctx, request).catch(() => {
-			// The session keeps the title it has.
-		});
+		if (process.env.OMP_FACTORY_SESSION_STATUS !== "0") {
+			const changed = this.#running?.sessionUuid !== request.sessionUuid;
+			// Another account took over, and each account has a Factory session of its own.
+			if (changed) this.idle();
+			this.#running = request;
+			if (changed) this.#report("running", request);
+		}
+		if (process.env.OMP_FACTORY_SESSION_TITLE !== "0" && !process.env.PI_NO_TITLE) {
+			void this.#nameSession(ctx, request).catch(() => {
+				// The session keeps the title it has.
+			});
+		}
 	};
 
 	async #nameSession(ctx: ExtensionContext, request: FactorySessionRequest): Promise<void> {
 		const manager = ctx.sessionManager;
-		// omp sets PI_NO_TITLE for `--no-title`.
-		if (this.#titleTriedFor === request.sessionId || process.env.PI_NO_TITLE || manager.getSessionName()) return;
-		if (!recordsAutoTitles(manager)) return;
+		if (manager.getSessionId() !== request.sessionId || manager.getSessionName() || !coordinatesTitles(manager)) return;
 		const text = openingText(request.messages);
-		if (!text) return;
-		this.#titleTriedFor = request.sessionId;
+		// Claim synchronously, before any I/O. omp and other extension instances share the claim.
+		if (!text || !request.key.orgId || !manager.claimAutoTitle()) return;
 		const signal = request.signal ? AbortSignal.any([this.#title.signal, request.signal]) : this.#title.signal;
 		const title = await requestSessionTitle(
 			{ ...request.key, sessionUuid: request.sessionUuid, turnId: request.turnId, text, signal },
 			request.fetch,
 		);
 		// The user, or omp, may have named or left the session meanwhile.
-		if (!title || signal.aborted || manager.getSessionId() !== request.sessionId || manager.getSessionName()) return;
+		if (!title || signal.aborted || process.env.PI_NO_TITLE) return;
+		if (manager.getSessionId() !== request.sessionId || manager.getSessionName()) return;
 		await manager.setSessionName(title, "auto");
 	}
 

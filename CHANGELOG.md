@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11
+
+- Factory and omp now coordinate automatic session titles so only one of them requests the opening title. On older hosts without `claimAutoTitle`, omp handles naming. `--no-title` stops automatic naming, and a title you set takes precedence.
+- Set `OMP_FACTORY_TITLE_MODEL` to a supported Factory Claude model. The default is Claude Haiku 5.5. Haiku 4.5 is never used for titles.
+- Set `OMP_FACTORY_SESSION_TITLE=0` or `OMP_FACTORY_SESSION_STATUS=0` to disable either feature separately. Both are enabled by default. `OMP_FACTORY_SESSION_SYNC=0` still disables both.
+
 ## 0.1.10
 
 - Factory is told when a session on one of its models is running or idle, and new sessions get a short title from Claude Haiku 5.5 on your Factory account, which uses a few credits. Both are on by default; `OMP_FACTORY_SESSION_SYNC=0` turns both off.

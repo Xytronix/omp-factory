@@ -1,5 +1,16 @@
-import { expect, test } from "bun:test";
+import { afterEach, beforeEach, expect, test } from "bun:test";
 import { requestSessionTitle } from "../src/session-title";
+
+const saved = ["PI_NO_TITLE", "OMP_FACTORY_TITLE_MODEL"].map(key => [key, process.env[key]] as const);
+beforeEach(() => {
+	for (const [key] of saved) delete process.env[key];
+});
+afterEach(() => {
+	for (const [key, value] of saved) {
+		if (value === undefined) delete process.env[key];
+		else process.env[key] = value;
+	}
+});
 
 const input = {
 	sessionUuid: crypto.randomUUID(), turnId: crypto.randomUUID(), orgId: "org_test", token: "dummy",
@@ -29,6 +40,14 @@ test("title uses the active EU session, a bounded prompt and only the completed 
 	const body = await request!.text();
 	expect(body).not.toContain("private tail");
 	expect(JSON.parse(body)).toMatchObject({ model: "claude-haiku-5-5", tools: [], max_tokens: 32 });
+});
+
+test("--no-title prevents requests even when called directly with a configured model", async () => {
+	process.env.PI_NO_TITLE = "1";
+	process.env.OMP_FACTORY_TITLE_MODEL = "claude-sonnet-5-5";
+	let calls = 0;
+	await requestSessionTitle(input, async () => { calls++; return stream(stop); });
+	expect(calls).toBe(0);
 });
 
 test("no title request without an organization, first message or active signal", async () => {

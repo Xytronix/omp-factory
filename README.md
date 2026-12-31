@@ -50,11 +50,22 @@ The 19.9.1-xy.1 fork includes features that upstream 19.9.1 lacks: account choic
 
 ### Session status and titles
 
-While you work on a Factory model, the extension tells Factory whether the session is running or idle, as `droid` does. It also asks Claude Haiku 5.5 on your Factory account for a short title from the first 1,000 characters of a new session's first message, and names the omp session with it. That is one extra small request per new session, and it uses credits. A session that already has a title keeps it, a title you set always wins, and `--no-title` stops the title request.
+While you work on a Factory model, the extension reports whether the session is running or idle. On hosts that support `sessionManager.claimAutoTitle()`, it can also name a new session from the first 1,000 characters of your opening message. This uses credits on your Factory account. Factory and omp share one opening title request: whichever claims it first handles it, with no second request if Factory fails. Older hosts handle titles themselves.
+
+Factory never replaces a title you set. `--no-title` stops automatic naming without stopping status updates.
 
 The status update carries only the session's id, its status and omp's process id. It never contains messages. Subagents are not reported.
 
-Both are on by default. To turn both off, start omp with:
+Both features are enabled by default. Set these environment variables before starting omp:
+
+| Variable | Effect |
+|---|---|
+| `OMP_FACTORY_TITLE_MODEL` | Factory Claude model ID for titles. Defaults to `claude-haiku-5-5` (Claude Haiku 5.5). For example, `claude-sonnet-5-5`. Unknown models, unsupported routes and Haiku 4.5 are never requested. |
+| `OMP_FACTORY_SESSION_TITLE=0` | Disable Factory title generation only. omp can still name sessions unless you use `--no-title`. |
+| `OMP_FACTORY_SESSION_STATUS=0` | Disable running and idle updates only. |
+| `OMP_FACTORY_SESSION_SYNC=0` | Disable both Factory features, regardless of the other settings. |
+
+For example, to disable both Factory features:
 
 ```sh
 OMP_FACTORY_SESSION_SYNC=0 omp

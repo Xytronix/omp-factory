@@ -1,9 +1,10 @@
 import { readSseJson } from "@oh-my-pi/pi-utils";
 import type { FactoryDroidKey } from "./credentials";
+import { registryModel, resolveFactoryDroidRotation } from "./registry/registry";
 import { droidSdkHeaders } from "./transport/droid-wire";
 import { DROID_SYSTEM_PREFIX } from "./transport/identity";
 import { buildIdentityHeaders } from "./transport/stream";
-import { factoryDroidWireBaseUrl } from "./wire";
+import { factoryDroidWireBaseUrl, resolveFactoryDroidInferenceRegion } from "./wire";
 
 interface TitleRequest extends FactoryDroidKey {
 	sessionUuid: string;
@@ -17,17 +18,23 @@ interface TitleEvent {
 	delta?: { type?: string; text?: string; stop_reason?: string };
 }
 
-/** A separate, non-retrying Haiku request. Never send history, attachments or tool context. */
+/** One non-retrying Claude request. Never send history, attachments or tool context. */
 export async function requestSessionTitle(
 	input: TitleRequest,
 	send: (url: string, init: RequestInit) => Promise<Response>,
 ): Promise<string | undefined> {
 	const first = input.text.trim().slice(0, 1000);
-	if (!first || !input.orgId || input.signal.aborted) return;
+	if (!first || !input.orgId || input.signal.aborted || process.env.PI_NO_TITLE) return;
+	const model = process.env.OMP_FACTORY_TITLE_MODEL?.trim() || "claude-haiku-5-5";
+	if (model.startsWith("claude-haiku-4-5")) return;
+	const policy = registryModel(model)?.policy;
+	if (policy?.wire !== "anthropic-messages") return;
+	const [upstream] = resolveFactoryDroidRotation(policy, resolveFactoryDroidInferenceRegion(input));
+	if (!upstream) return;
 	const signal = AbortSignal.any([input.signal, AbortSignal.timeout(10_000)]);
 	const headers = droidSdkHeaders("anthropic-messages", {
 		...buildIdentityHeaders({
-			upstream: "anthropic",
+			upstream,
 			routingSource: "registry_default",
 			sessionUuid: input.sessionUuid,
 			turnId: input.turnId ?? crypto.randomUUID(),
@@ -48,7 +55,7 @@ export async function requestSessionTitle(
 			headers,
 			signal,
 			body: JSON.stringify({
-				model: "claude-haiku-5-5",
+				model,
 				max_tokens: 32,
 				messages: [{ role: "user", content: [{ type: "text", text }] }],
 				tools: [],
